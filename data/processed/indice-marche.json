@@ -1,10 +1,10 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-29",
  "groupes": {
   "V1 · <span class=\"title--section\">Présentation</span> <div class=\"content\"> <div class=\"inside\"> <p itemprop=\"description\">Maître du jeu.</p> </div> </div> </article> </div> <span id=\"reviews-anchor\"></span> <div class=\"product-review\" hx-get=\"/htmx/product-reviews/2251050?review_id=\" hx-trigger=\"intersect once\"> <div class=\"d-flex justify-content-center\"> <div class=\"spinner-border\" role=\"status\"> <span class=\"visually-hidden\">Loading...</span> </div> </div> </div> <div> <div class=\"bottom-add-to-cart\"> <a href=\"#product-aside\" class=\"btn btn-primary\">Acheter": {
-   "indice": 97.17,
+   "indice": 97.09,
    "livres": 1,
-   "annonces": 10,
+   "annonces": 5,
    "historique": [
     [
      "2026-11-15",
@@ -61,14 +61,18 @@
     [
      "2026-11-28",
      97.17
+    ],
+    [
+     "2026-11-29",
+     97.09
     ]
    ],
-   "indice_moyenne": 97.17
+   "indice_moyenne": 97.09
   },
   "V1 · Alkonost": {
    "indice": 82.5,
-   "livres": 11,
-   "annonces": 20,
+   "livres": 12,
+   "annonces": 21,
    "historique": [
     [
      "2026-10-17",
@@ -241,12 +245,16 @@
     [
      "2026-11-28",
      82.5
+    ],
+    [
+     "2026-11-29",
+     82.5
     ]
    ],
-   "indice_moyenne": 80.36
+   "indice_moyenne": 80.12
   },
   "V1 · Bragelonne": {
-   "indice": 133.07,
+   "indice": 131.27,
    "livres": 1,
    "annonces": 3,
    "historique": [
@@ -397,12 +405,16 @@
     [
      "2026-11-28",
      133.07
+    ],
+    [
+     "2026-11-29",
+     131.27
     ]
    ],
-   "indice_moyenne": 133.07
+   "indice_moyenne": 131.27
   },
   "V1 · CREE 75": {
-   "indice": 247.92,
+   "indice": 255.27,
    "livres": 1,
    "annonces": 2,
    "historique": [
@@ -469,12 +481,16 @@
     [
      "2026-11-28",
      247.92
+    ],
+    [
+     "2026-11-29",
+     255.27
     ]
    ],
-   "indice_moyenne": 247.92
+   "indice_moyenne": 255.27
   },
   "V1 · Elder Craft": {
-   "indice": 62.89,
+   "indice": 62.92,
    "livres": 2,
    "annonces": 7,
    "historique": [
@@ -645,9 +661,13 @@
     [
      "2026-11-28",
      62.89
+    ],
+    [
+     "2026-11-29",
+     62.92
     ]
    ],
-   "indice_moyenne": 67.19
+   "indice_moyenne": 67.44
   },
   "V1 · Enchanteurs et chevaliers .": {
    "indice": 129.05,
@@ -737,14 +757,18 @@
     [
      "2026-11-28",
      129.05
+    ],
+    [
+     "2026-11-29",
+     129.05
     ]
    ],
    "indice_moyenne": 129.05
   },
   "V1 · Gallimard": {
-   "indice": 96.91,
+   "indice": 96.73,
    "livres": 193,
-   "annonces": 4542,
+   "annonces": 4212,
    "historique": [
     [
      "2026-10-14",
@@ -840,99 +864,103 @@
     ],
     [
      "2026-11-07",
-     99.79
+     99.82
     ],
     [
      "2026-11-08",
-     99.79
+     99.82
     ],
     [
      "2026-11-09",
-     99.79
+     99.82
     ],
     [
      "2026-11-10",
-     99.79
+     99.82
     ],
     [
      "2026-11-11",
-     99.79
+     99.82
     ],
     [
      "2026-11-12",
-     99.79
+     99.82
     ],
     [
      "2026-11-13",
-     99.79
+     99.82
     ],
     [
      "2026-11-14",
-     99.79
+     99.82
     ],
     [
      "2026-11-15",
-     99.04
+     99.07
     ],
     [
      "2026-11-16",
-     98.62
+     98.66
     ],
     [
      "2026-11-17",
-     98.29
+     98.34
     ],
     [
      "2026-11-18",
-     98.02
+     98.08
     ],
     [
      "2026-11-19",
-     97.8
+     97.86
     ],
     [
      "2026-11-20",
-     97.8
+     97.86
     ],
     [
      "2026-11-21",
-     97.67
+     97.73
     ],
     [
      "2026-11-22",
-     97.52
+     97.58
     ],
     [
      "2026-11-23",
-     97.41
+     97.49
     ],
     [
      "2026-11-24",
-     97.32
+     97.39
     ],
     [
      "2026-11-25",
-     97.25
+     97.32
     ],
     [
      "2026-11-26",
-     97.12
+     97.21
     ],
     [
      "2026-11-27",
-     97.04
+     97.14
     ],
     [
      "2026-11-28",
-     96.91
+     96.94
+    ],
+    [
+     "2026-11-29",
+     96.73
     ]
    ],
-   "indice_moyenne": 81.13
+   "indice_moyenne": 80.96
   },
   "V1 · Hachette": {
    "indice": 96.77,
    "livres": 7,
-   "annonces": 65,
+   "annonces": 67,
    "historique": [
     [
      "2026-10-17",
@@ -1105,12 +1133,16 @@
     [
      "2026-11-28",
      96.77
+    ],
+    [
+     "2026-11-29",
+     96.77
     ]
    ],
-   "indice_moyenne": 80.75
+   "indice_moyenne": 80.98
   },
   "V1 · Jean Nugent": {
-   "indice": 117.62,
+   "indice": 118.17,
    "livres": 1,
    "annonces": 3,
    "historique": [
@@ -1157,12 +1189,16 @@
     [
      "2026-11-28",
      117.62
+    ],
+    [
+     "2026-11-29",
+     118.17
     ]
    ],
-   "indice_moyenne": 131.85
+   "indice_moyenne": 132.54
   },
   "V1 · Jean-Pierre Pécau": {
-   "indice": 98.97,
+   "indice": 99.79,
    "livres": 1,
    "annonces": 14,
    "historique": [
@@ -1305,12 +1341,16 @@
     [
      "2026-11-28",
      98.97
+    ],
+    [
+     "2026-11-29",
+     99.79
     ]
    ],
-   "indice_moyenne": 103.67
+   "indice_moyenne": 104.63
   },
   "V1 · La Loi du sabre .": {
-   "indice": 80.73,
+   "indice": 80.29,
    "livres": 1,
    "annonces": 12,
    "historique": [
@@ -1429,12 +1469,16 @@
     [
      "2026-11-28",
      80.73
+    ],
+    [
+     "2026-11-29",
+     80.29
     ]
    ],
-   "indice_moyenne": 80.73
+   "indice_moyenne": 80.29
   },
   "V1 · R.L Stine": {
-   "indice": 97.39,
+   "indice": 97.0,
    "livres": 1,
    "annonces": 2,
    "historique": [
@@ -1481,14 +1525,18 @@
     [
      "2026-11-28",
      97.39
+    ],
+    [
+     "2026-11-29",
+     97.0
     ]
    ],
-   "indice_moyenne": 97.39
+   "indice_moyenne": 97.0
   },
   "V1 · Sarbacane": {
-   "indice": 77.05,
+   "indice": 76.89,
    "livres": 2,
-   "annonces": 12,
+   "annonces": 11,
    "historique": [
     [
      "2026-10-20",
@@ -1649,14 +1697,18 @@
     [
      "2026-11-28",
      77.05
+    ],
+    [
+     "2026-11-29",
+     76.89
     ]
    ],
-   "indice_moyenne": 71.13
+   "indice_moyenne": 70.98
   },
   "V1 · Scriptarium": {
    "indice": 79.71,
    "livres": 4,
-   "annonces": 7,
+   "annonces": 8,
    "historique": [
     [
      "2026-10-24",
@@ -1801,14 +1853,18 @@
     [
      "2026-11-28",
      79.71
+    ],
+    [
+     "2026-11-29",
+     79.71
     ]
    ],
-   "indice_moyenne": 82.03
+   "indice_moyenne": 82.11
   },
   "V1 · Superpouvoirs.": {
-   "indice": 127.77,
+   "indice": 127.25,
    "livres": 1,
-   "annonces": 25,
+   "annonces": 7,
    "historique": [
     [
      "2026-11-12",
@@ -1877,12 +1933,16 @@
     [
      "2026-11-28",
      127.77
+    ],
+    [
+     "2026-11-29",
+     127.25
     ]
    ],
-   "indice_moyenne": 127.77
+   "indice_moyenne": 127.25
   },
   "V2 · Alkonost": {
-   "indice": 75.16,
+   "indice": 75.06,
    "livres": 6,
    "annonces": 7,
    "historique": [
@@ -2057,12 +2117,16 @@
     [
      "2026-11-28",
      75.16
+    ],
+    [
+     "2026-11-29",
+     75.06
     ]
    ],
-   "indice_moyenne": 75.16
+   "indice_moyenne": 75.05
   },
   "V2 · Elder Craft": {
-   "indice": 77.57,
+   "indice": 77.53,
    "livres": 1,
    "annonces": 3,
    "historique": [
@@ -2233,14 +2297,18 @@
     [
      "2026-11-28",
      77.57
+    ],
+    [
+     "2026-11-29",
+     77.53
     ]
    ],
-   "indice_moyenne": 77.57
+   "indice_moyenne": 77.53
   },
   "V2 · Gallimard": {
-   "indice": 99.77,
+   "indice": 99.75,
    "livres": 110,
-   "annonces": 980,
+   "annonces": 999,
    "historique": [
     [
      "2026-10-14",
@@ -2368,62 +2436,66 @@
     ],
     [
      "2026-11-15",
-     99.93
+     99.95
     ],
     [
      "2026-11-16",
-     99.93
+     99.95
     ],
     [
      "2026-11-17",
-     99.93
+     99.95
     ],
     [
      "2026-11-18",
-     99.93
+     99.95
     ],
     [
      "2026-11-19",
-     99.78
+     99.8
     ],
     [
      "2026-11-20",
-     99.78
+     99.8
     ],
     [
      "2026-11-21",
-     99.78
+     99.8
     ],
     [
      "2026-11-22",
-     99.78
+     99.8
     ],
     [
      "2026-11-23",
-     99.82
+     99.8
     ],
     [
      "2026-11-24",
-     99.82
+     99.8
     ],
     [
      "2026-11-25",
-     99.82
+     99.8
     ],
     [
      "2026-11-26",
-     99.82
+     99.8
     ],
     [
      "2026-11-27",
-     99.77
+     99.75
     ],
     [
      "2026-11-28",
-     99.77
+     99.75
+    ],
+    [
+     "2026-11-29",
+     99.75
     ]
    ],
-   "indice_moyenne": 89.43
+   "indice_moyenne": 88.93
   },
   "V3 · Alkonost": {
    "indice": 111.18,
@@ -2597,13 +2669,17 @@
     [
      "2026-11-28",
      111.18
+    ],
+    [
+     "2026-11-29",
+     111.18
     ]
    ],
    "indice_moyenne": 111.18
   },
   "V3 · Gallimard": {
-   "indice": 92.34,
-   "livres": 34,
+   "indice": 93.02,
+   "livres": 35,
    "annonces": 211,
    "historique": [
     [
@@ -2732,65 +2808,69 @@
     ],
     [
      "2026-11-15",
-     99.54
+     99.67
     ],
     [
      "2026-11-16",
-     98.77
+     98.95
     ],
     [
      "2026-11-17",
-     97.81
+     98.16
     ],
     [
      "2026-11-18",
-     97.02
+     97.49
     ],
     [
      "2026-11-19",
-     96.18
+     96.82
     ],
     [
      "2026-11-20",
-     95.45
+     96.12
     ],
     [
      "2026-11-21",
-     94.76
+     95.46
     ],
     [
      "2026-11-22",
-     94.27
+     94.96
     ],
     [
      "2026-11-23",
-     93.82
+     94.52
     ],
     [
      "2026-11-24",
-     93.46
+     94.15
     ],
     [
      "2026-11-25",
-     93.13
+     93.81
     ],
     [
      "2026-11-26",
-     92.84
+     93.53
     ],
     [
      "2026-11-27",
-     92.58
+     93.27
     ],
     [
      "2026-11-28",
-     92.34
+     93.02
+    ],
+    [
+     "2026-11-29",
+     93.02
     ]
    ],
-   "indice_moyenne": 86.65
+   "indice_moyenne": 85.79
   },
   "V4 · Alkonost": {
-   "indice": 75.16,
+   "indice": 75.04,
    "livres": 1,
    "annonces": 2,
    "historique": [
@@ -2965,14 +3045,18 @@
     [
      "2026-11-28",
      75.16
+    ],
+    [
+     "2026-11-29",
+     75.04
     ]
    ],
-   "indice_moyenne": 75.16
+   "indice_moyenne": 75.04
   },
   "V4 · Gallimard": {
-   "indice": 94.25,
+   "indice": 93.82,
    "livres": 47,
-   "annonces": 447,
+   "annonces": 444,
    "historique": [
     [
      "2026-10-14",
@@ -3153,14 +3237,18 @@
     [
      "2026-11-28",
      94.25
+    ],
+    [
+     "2026-11-29",
+     93.82
     ]
    ],
-   "indice_moyenne": 78.98
+   "indice_moyenne": 78.37
   },
   "V5 · Gallimard Jeunesse": {
-   "indice": 77.26,
+   "indice": 77.19,
    "livres": 44,
-   "annonces": 279,
+   "annonces": 278,
    "historique": [
     [
      "2026-10-14",
@@ -3341,16 +3429,20 @@
     [
      "2026-11-28",
      77.26
+    ],
+    [
+     "2026-11-29",
+     77.19
     ]
    ],
-   "indice_moyenne": 73.22
+   "indice_moyenne": 73.03
   }
  },
  "editeurs": {
   "<span class=\"title--section\">Présentation</span> <div class=\"content\"> <div class=\"inside\"> <p itemprop=\"description\">Maître du jeu.</p> </div> </div> </article> </div> <span id=\"reviews-anchor\"></span> <div class=\"product-review\" hx-get=\"/htmx/product-reviews/2251050?review_id=\" hx-trigger=\"intersect once\"> <div class=\"d-flex justify-content-center\"> <div class=\"spinner-border\" role=\"status\"> <span class=\"visually-hidden\">Loading...</span> </div> </div> </div> <div> <div class=\"bottom-add-to-cart\"> <a href=\"#product-aside\" class=\"btn btn-primary\">Acheter": {
-   "indice": 97.17,
+   "indice": 97.09,
    "livres": 1,
-   "annonces": 10,
+   "annonces": 5,
    "historique": [
     [
      "2026-11-15",
@@ -3407,13 +3499,17 @@
     [
      "2026-11-28",
      97.17
+    ],
+    [
+     "2026-11-29",
+     97.09
     ]
    ]
   },
   "Alkonost": {
    "indice": 84.21,
-   "livres": 19,
-   "annonces": 30,
+   "livres": 20,
+   "annonces": 31,
    "historique": [
     [
      "2026-10-17",
@@ -3586,11 +3682,15 @@
     [
      "2026-11-28",
      84.21
+    ],
+    [
+     "2026-11-29",
+     84.21
     ]
    ]
   },
   "Bragelonne": {
-   "indice": 133.07,
+   "indice": 131.27,
    "livres": 1,
    "annonces": 3,
    "historique": [
@@ -3741,11 +3841,15 @@
     [
      "2026-11-28",
      133.07
+    ],
+    [
+     "2026-11-29",
+     131.27
     ]
    ]
   },
   "CREE 75": {
-   "indice": 247.92,
+   "indice": 255.27,
    "livres": 1,
    "annonces": 2,
    "historique": [
@@ -3812,11 +3916,15 @@
     [
      "2026-11-28",
      247.92
+    ],
+    [
+     "2026-11-29",
+     255.27
     ]
    ]
   },
   "Elder Craft": {
-   "indice": 103.57,
+   "indice": 103.56,
    "livres": 3,
    "annonces": 10,
    "historique": [
@@ -3987,6 +4095,10 @@
     [
      "2026-11-28",
      103.57
+    ],
+    [
+     "2026-11-29",
+     103.56
     ]
    ]
   },
@@ -4078,13 +4190,17 @@
     [
      "2026-11-28",
      129.05
+    ],
+    [
+     "2026-11-29",
+     129.05
     ]
    ]
   },
   "Gallimard": {
-   "indice": 97.37,
-   "livres": 384,
-   "annonces": 6180,
+   "indice": 97.3,
+   "livres": 385,
+   "annonces": 5866,
    "historique": [
     [
      "2026-10-14",
@@ -4216,62 +4332,66 @@
     ],
     [
      "2026-11-16",
-     99.16
+     99.17
     ],
     [
      "2026-11-17",
-     98.92
+     98.99
     ],
     [
      "2026-11-18",
-     98.71
+     98.79
     ],
     [
      "2026-11-19",
-     98.49
+     98.57
     ],
     [
      "2026-11-20",
-     98.41
+     98.5
     ],
     [
      "2026-11-21",
-     98.28
+     98.38
     ],
     [
      "2026-11-22",
-     98.11
+     98.2
     ],
     [
      "2026-11-23",
-     97.99
+     98.09
     ],
     [
      "2026-11-24",
-     97.87
+     97.97
     ],
     [
      "2026-11-25",
-     97.78
+     97.88
     ],
     [
      "2026-11-26",
-     97.64
+     97.74
     ],
     [
      "2026-11-27",
-     97.53
+     97.63
     ],
     [
      "2026-11-28",
-     97.37
+     97.45
+    ],
+    [
+     "2026-11-29",
+     97.3
     ]
    ]
   },
   "Gallimard Jeunesse": {
-   "indice": 77.26,
+   "indice": 77.19,
    "livres": 44,
-   "annonces": 279,
+   "annonces": 278,
    "historique": [
     [
      "2026-10-14",
@@ -4452,13 +4572,17 @@
     [
      "2026-11-28",
      77.26
+    ],
+    [
+     "2026-11-29",
+     77.19
     ]
    ]
   },
   "Hachette": {
    "indice": 96.77,
    "livres": 7,
-   "annonces": 65,
+   "annonces": 67,
    "historique": [
     [
      "2026-10-17",
@@ -4631,11 +4755,15 @@
     [
      "2026-11-28",
      96.77
+    ],
+    [
+     "2026-11-29",
+     96.77
     ]
    ]
   },
   "Jean Nugent": {
-   "indice": 117.62,
+   "indice": 118.17,
    "livres": 1,
    "annonces": 3,
    "historique": [
@@ -4682,11 +4810,15 @@
     [
      "2026-11-28",
      117.62
+    ],
+    [
+     "2026-11-29",
+     118.17
     ]
    ]
   },
   "Jean-Pierre Pécau": {
-   "indice": 98.97,
+   "indice": 99.79,
    "livres": 1,
    "annonces": 14,
    "historique": [
@@ -4829,11 +4961,15 @@
     [
      "2026-11-28",
      98.97
+    ],
+    [
+     "2026-11-29",
+     99.79
     ]
    ]
   },
   "La Loi du sabre .": {
-   "indice": 80.73,
+   "indice": 80.29,
    "livres": 1,
    "annonces": 12,
    "historique": [
@@ -4952,11 +5088,15 @@
     [
      "2026-11-28",
      80.73
+    ],
+    [
+     "2026-11-29",
+     80.29
     ]
    ]
   },
   "R.L Stine": {
-   "indice": 97.39,
+   "indice": 97.0,
    "livres": 1,
    "annonces": 2,
    "historique": [
@@ -5003,13 +5143,17 @@
     [
      "2026-11-28",
      97.39
+    ],
+    [
+     "2026-11-29",
+     97.0
     ]
    ]
   },
   "Sarbacane": {
-   "indice": 77.05,
+   "indice": 76.89,
    "livres": 2,
-   "annonces": 12,
+   "annonces": 11,
    "historique": [
     [
      "2026-10-20",
@@ -5170,13 +5314,17 @@
     [
      "2026-11-28",
      77.05
+    ],
+    [
+     "2026-11-29",
+     76.89
     ]
    ]
   },
   "Scriptarium": {
    "indice": 79.71,
    "livres": 4,
-   "annonces": 7,
+   "annonces": 8,
    "historique": [
     [
      "2026-10-24",
@@ -5321,13 +5469,17 @@
     [
      "2026-11-28",
      79.71
+    ],
+    [
+     "2026-11-29",
+     79.71
     ]
    ]
   },
   "Superpouvoirs.": {
-   "indice": 127.77,
+   "indice": 127.25,
    "livres": 1,
-   "annonces": 25,
+   "annonces": 7,
    "historique": [
     [
      "2026-11-12",
@@ -5396,15 +5548,19 @@
     [
      "2026-11-28",
      127.77
+    ],
+    [
+     "2026-11-29",
+     127.25
     ]
    ]
   }
  },
  "familles": {
   "<span class=\"title--section\">Présentation</span> <div class=\"content\"> <div class=\"inside\"> <p itemprop=\"description\">Maître du jeu.</p> </div> </div> </article> </div> <span id=\"reviews-anchor\"></span> <div class=\"product-review\" hx-get=\"/htmx/product-reviews/2251050?review_id=\" hx-trigger=\"intersect once\"> <div class=\"d-flex justify-content-center\"> <div class=\"spinner-border\" role=\"status\"> <span class=\"visually-hidden\">Loading...</span> </div> </div> </div> <div> <div class=\"bottom-add-to-cart\"> <a href=\"#product-aside\" class=\"btn btn-primary\">Acheter": {
-   "indice": 97.17,
+   "indice": 97.09,
    "livres": 1,
-   "annonces": 10,
+   "annonces": 5,
    "historique": [
     [
      "2026-11-15",
@@ -5461,13 +5617,17 @@
     [
      "2026-11-28",
      97.17
+    ],
+    [
+     "2026-11-29",
+     97.09
     ]
    ]
   },
   "Alkonost": {
    "indice": 84.21,
-   "livres": 19,
-   "annonces": 30,
+   "livres": 20,
+   "annonces": 31,
    "historique": [
     [
      "2026-10-17",
@@ -5640,11 +5800,15 @@
     [
      "2026-11-28",
      84.21
+    ],
+    [
+     "2026-11-29",
+     84.21
     ]
    ]
   },
   "Bragelonne": {
-   "indice": 133.07,
+   "indice": 131.27,
    "livres": 1,
    "annonces": 3,
    "historique": [
@@ -5795,11 +5959,15 @@
     [
      "2026-11-28",
      133.07
+    ],
+    [
+     "2026-11-29",
+     131.27
     ]
    ]
   },
   "CREE 75": {
-   "indice": 247.92,
+   "indice": 255.27,
    "livres": 1,
    "annonces": 2,
    "historique": [
@@ -5866,11 +6034,15 @@
     [
      "2026-11-28",
      247.92
+    ],
+    [
+     "2026-11-29",
+     255.27
     ]
    ]
   },
   "Elder Craft": {
-   "indice": 103.57,
+   "indice": 103.56,
    "livres": 3,
    "annonces": 10,
    "historique": [
@@ -6041,6 +6213,10 @@
     [
      "2026-11-28",
      103.57
+    ],
+    [
+     "2026-11-29",
+     103.56
     ]
    ]
   },
@@ -6132,13 +6308,17 @@
     [
      "2026-11-28",
      129.05
+    ],
+    [
+     "2026-11-29",
+     129.05
     ]
    ]
   },
   "Gallimard": {
-   "indice": 96.99,
-   "livres": 428,
-   "annonces": 6459,
+   "indice": 96.89,
+   "livres": 429,
+   "annonces": 6144,
    "historique": [
     [
      "2026-10-14",
@@ -6266,66 +6446,70 @@
     ],
     [
      "2026-11-15",
-     99.31
+     99.32
     ],
     [
      "2026-11-16",
-     98.91
+     98.93
     ],
     [
      "2026-11-17",
-     98.62
+     98.64
     ],
     [
      "2026-11-18",
-     98.4
+     98.43
     ],
     [
      "2026-11-19",
-     98.17
+     98.21
     ],
     [
      "2026-11-20",
-     98.06
+     98.1
     ],
     [
      "2026-11-21",
-     97.9
+     97.95
     ],
     [
      "2026-11-22",
-     97.71
+     97.77
     ],
     [
      "2026-11-23",
-     97.59
+     97.64
     ],
     [
      "2026-11-24",
-     97.46
+     97.52
     ],
     [
      "2026-11-25",
-     97.37
+     97.43
     ],
     [
      "2026-11-26",
-     97.23
+     97.3
     ],
     [
      "2026-11-27",
-     97.13
+     97.2
     ],
     [
      "2026-11-28",
-     96.99
+     97.04
+    ],
+    [
+     "2026-11-29",
+     96.89
     ]
    ]
   },
   "Hachette": {
    "indice": 96.77,
    "livres": 7,
-   "annonces": 65,
+   "annonces": 67,
    "historique": [
     [
      "2026-10-17",
@@ -6498,11 +6682,15 @@
     [
      "2026-11-28",
      96.77
+    ],
+    [
+     "2026-11-29",
+     96.77
     ]
    ]
   },
   "Jean Nugent": {
-   "indice": 117.62,
+   "indice": 118.17,
    "livres": 1,
    "annonces": 3,
    "historique": [
@@ -6549,11 +6737,15 @@
     [
      "2026-11-28",
      117.62
+    ],
+    [
+     "2026-11-29",
+     118.17
     ]
    ]
   },
   "Jean-Pierre Pécau": {
-   "indice": 98.97,
+   "indice": 99.79,
    "livres": 1,
    "annonces": 14,
    "historique": [
@@ -6696,11 +6888,15 @@
     [
      "2026-11-28",
      98.97
+    ],
+    [
+     "2026-11-29",
+     99.79
     ]
    ]
   },
   "La Loi du sabre .": {
-   "indice": 80.73,
+   "indice": 80.29,
    "livres": 1,
    "annonces": 12,
    "historique": [
@@ -6819,11 +7015,15 @@
     [
      "2026-11-28",
      80.73
+    ],
+    [
+     "2026-11-29",
+     80.29
     ]
    ]
   },
   "R.L Stine": {
-   "indice": 97.39,
+   "indice": 97.0,
    "livres": 1,
    "annonces": 2,
    "historique": [
@@ -6870,13 +7070,17 @@
     [
      "2026-11-28",
      97.39
+    ],
+    [
+     "2026-11-29",
+     97.0
     ]
    ]
   },
   "Sarbacane": {
-   "indice": 77.05,
+   "indice": 76.89,
    "livres": 2,
-   "annonces": 12,
+   "annonces": 11,
    "historique": [
     [
      "2026-10-20",
@@ -7037,13 +7241,17 @@
     [
      "2026-11-28",
      77.05
+    ],
+    [
+     "2026-11-29",
+     76.89
     ]
    ]
   },
   "Scriptarium": {
    "indice": 79.71,
    "livres": 4,
-   "annonces": 7,
+   "annonces": 8,
    "historique": [
     [
      "2026-10-24",
@@ -7188,13 +7396,17 @@
     [
      "2026-11-28",
      79.71
+    ],
+    [
+     "2026-11-29",
+     79.71
     ]
    ]
   },
   "Superpouvoirs.": {
-   "indice": 127.77,
+   "indice": 127.25,
    "livres": 1,
-   "annonces": 25,
+   "annonces": 7,
    "historique": [
     [
      "2026-11-12",
@@ -7263,6 +7475,10 @@
     [
      "2026-11-28",
      127.77
+    ],
+    [
+     "2026-11-29",
+     127.25
     ]
    ]
   }
@@ -7270,313 +7486,313 @@
  "cascade": {
   "V1 · Gallimard": {
    "depuis": "2026-10-11",
-   "date": "2026-11-28",
-   "variation_pct": -18.87,
+   "date": "2026-11-29",
+   "variation_pct": -19.04,
    "debut": 100.0,
-   "fin": 81.13,
-   "prix_observes": 495,
+   "fin": 80.96,
+   "prix_observes": 493,
    "series": [
     {
      "serie": "Sorcellerie!",
      "livres": 4,
-     "annonces": 214,
+     "annonces": 138,
      "contribution_pct": -1.05,
      "debut": 100.0,
-     "fin": 61.95,
-     "variation_pct": -38.05
+     "fin": 62.07,
+     "variation_pct": -37.93
     },
     {
      "serie": "Loup Solitaire",
      "livres": 22,
-     "annonces": 616,
-     "contribution_pct": -2.63,
+     "annonces": 523,
+     "contribution_pct": -2.7,
      "debut": 100.0,
-     "fin": 77.68,
-     "variation_pct": -22.32
-    },
-    {
-     "serie": "Défis et Sortilèges",
-     "livres": 8,
-     "annonces": 144,
-     "contribution_pct": -1.06,
-     "debut": 100.0,
-     "fin": 77.77,
-     "variation_pct": -22.23
-    },
-    {
-     "serie": "Défis Fantastiques",
-     "livres": 56,
-     "annonces": 1421,
-     "contribution_pct": -6.16,
-     "debut": 100.0,
-     "fin": 78.73,
-     "variation_pct": -21.27
+     "fin": 77.28,
+     "variation_pct": -22.72
     },
     {
      "serie": "L'Œil Noir",
      "livres": 20,
-     "annonces": 288,
-     "contribution_pct": -2.04,
+     "annonces": 270,
+     "contribution_pct": -2.1,
      "debut": 100.0,
-     "fin": 78.91,
-     "variation_pct": -21.09
+     "fin": 78.45,
+     "variation_pct": -21.55
+    },
+    {
+     "serie": "Défis Fantastiques",
+     "livres": 56,
+     "annonces": 1257,
+     "contribution_pct": -6.2,
+     "debut": 100.0,
+     "fin": 78.68,
+     "variation_pct": -21.32
+    },
+    {
+     "serie": "Défis et Sortilèges",
+     "livres": 8,
+     "annonces": 147,
+     "contribution_pct": -0.96,
+     "debut": 100.0,
+     "fin": 78.77,
+     "variation_pct": -21.23
     },
     {
      "serie": "Autres séries (21)",
      "autres": true,
      "livres": 83,
-     "annonces": 1859,
-     "contribution_pct": -5.92,
+     "annonces": 1877,
+     "contribution_pct": -6.03,
      "debut": 100.0,
-     "fin": 85.96,
-     "variation_pct": -14.04
+     "fin": 85.69,
+     "variation_pct": -14.31
     }
    ]
   },
   "V2 · Gallimard": {
    "depuis": "2026-10-11",
-   "date": "2026-11-28",
-   "variation_pct": -10.57,
+   "date": "2026-11-29",
+   "variation_pct": -11.07,
    "debut": 100.0,
-   "fin": 89.43,
-   "prix_observes": 223,
+   "fin": 88.93,
+   "prix_observes": 226,
    "series": [
     {
      "serie": "Sorcellerie!",
      "livres": 4,
-     "annonces": 39,
-     "contribution_pct": -1.12,
+     "annonces": 41,
+     "contribution_pct": -1.47,
      "debut": 100.0,
-     "fin": 71.89,
-     "variation_pct": -28.11
+     "fin": 67.61,
+     "variation_pct": -32.39
     },
     {
      "serie": "Loup*Ardent",
      "livres": 4,
-     "annonces": 28,
-     "contribution_pct": -0.85,
+     "annonces": 29,
+     "contribution_pct": -0.86,
      "debut": 100.0,
-     "fin": 74.99,
-     "variation_pct": -25.01
+     "fin": 74.42,
+     "variation_pct": -25.58
     },
     {
      "serie": "Défis de l'Histoire",
      "livres": 4,
-     "annonces": 28,
-     "contribution_pct": -1.18,
+     "annonces": 29,
+     "contribution_pct": -1.23,
      "debut": 100.0,
-     "fin": 77.6,
-     "variation_pct": -22.4
+     "fin": 76.48,
+     "variation_pct": -23.52
     },
     {
      "serie": "Loup Solitaire",
      "livres": 28,
-     "annonces": 289,
-     "contribution_pct": -5.2,
+     "annonces": 288,
+     "contribution_pct": -5.08,
      "debut": 100.0,
-     "fin": 80.96,
-     "variation_pct": -19.04
+     "fin": 81.08,
+     "variation_pct": -18.92
     },
     {
      "serie": "Défis Fantastiques",
      "livres": 40,
-     "annonces": 346,
-     "contribution_pct": -1.84,
+     "annonces": 351,
+     "contribution_pct": -1.85,
      "debut": 100.0,
-     "fin": 94.52,
-     "variation_pct": -5.48
+     "fin": 94.47,
+     "variation_pct": -5.53
     },
     {
      "serie": "Autres séries (7)",
      "autres": true,
      "livres": 30,
-     "annonces": 250,
-     "contribution_pct": -0.37,
+     "annonces": 261,
+     "contribution_pct": -0.57,
      "debut": 100.0,
-     "fin": 98.6,
-     "variation_pct": -1.4
+     "fin": 97.84,
+     "variation_pct": -2.16
     }
    ]
   },
   "V3 · Gallimard": {
    "depuis": "2026-10-11",
-   "date": "2026-11-28",
-   "variation_pct": -13.35,
+   "date": "2026-11-29",
+   "variation_pct": -14.21,
    "debut": 100.0,
-   "fin": 86.65,
+   "fin": 85.79,
    "prix_observes": 60,
    "series": [
     {
      "serie": "Défis Fantastiques",
      "livres": 15,
-     "annonces": 95,
-     "contribution_pct": -7.23,
+     "annonces": 93,
+     "contribution_pct": -7.79,
      "debut": 100.0,
-     "fin": 83.59,
-     "variation_pct": -16.41
+     "fin": 81.74,
+     "variation_pct": -18.26
     },
     {
      "serie": "Loup Solitaire",
-     "livres": 19,
-     "annonces": 116,
-     "contribution_pct": -6.11,
+     "livres": 20,
+     "annonces": 118,
+     "contribution_pct": -6.42,
      "debut": 100.0,
-     "fin": 89.07,
-     "variation_pct": -10.93
+     "fin": 88.81,
+     "variation_pct": -11.19
     }
    ]
   },
   "V4 · Gallimard": {
    "depuis": "2026-10-11",
-   "date": "2026-11-28",
-   "variation_pct": -21.02,
+   "date": "2026-11-29",
+   "variation_pct": -21.63,
    "debut": 100.0,
-   "fin": 78.98,
+   "fin": 78.37,
    "prix_observes": 94,
    "series": [
     {
      "serie": "Défis Fantastiques",
      "livres": 23,
-     "annonces": 261,
-     "contribution_pct": -13.77,
+     "annonces": 257,
+     "contribution_pct": -14.24,
      "debut": 100.0,
-     "fin": 74.34,
-     "variation_pct": -25.66
+     "fin": 73.51,
+     "variation_pct": -26.49
     },
     {
      "serie": "Loup Solitaire",
      "livres": 20,
-     "annonces": 124,
-     "contribution_pct": -8.6,
+     "annonces": 125,
+     "contribution_pct": -8.73,
      "debut": 100.0,
-     "fin": 77.73,
-     "variation_pct": -22.27
+     "fin": 77.34,
+     "variation_pct": -22.66
     },
     {
      "serie": "Sorcellerie!",
      "livres": 4,
      "annonces": 62,
-     "contribution_pct": 1.35,
+     "contribution_pct": 1.33,
      "debut": 100.0,
-     "fin": 117.11,
-     "variation_pct": 17.11
+     "fin": 117.0,
+     "variation_pct": 17.0
     }
    ]
   },
   "V5 · Gallimard Jeunesse": {
    "depuis": "2026-10-11",
-   "date": "2026-11-28",
-   "variation_pct": -26.78,
+   "date": "2026-11-29",
+   "variation_pct": -26.97,
    "debut": 100.0,
-   "fin": 73.22,
+   "fin": 73.03,
    "prix_observes": 82,
    "series": [
     {
      "serie": "Loup Solitaire",
      "livres": 19,
-     "annonces": 105,
-     "contribution_pct": -12.51,
+     "annonces": 106,
+     "contribution_pct": -12.58,
      "debut": 100.0,
-     "fin": 69.83,
-     "variation_pct": -30.17
+     "fin": 69.65,
+     "variation_pct": -30.35
     },
     {
      "serie": "Défis Fantastiques",
      "livres": 19,
-     "annonces": 139,
-     "contribution_pct": -11.72,
+     "annonces": 136,
+     "contribution_pct": -11.76,
      "debut": 100.0,
-     "fin": 74.53,
-     "variation_pct": -25.47
+     "fin": 74.43,
+     "variation_pct": -25.57
     },
     {
      "serie": "Quête du Graal",
      "livres": 6,
-     "annonces": 35,
-     "contribution_pct": -2.56,
+     "annonces": 36,
+     "contribution_pct": -2.64,
      "debut": 100.0,
-     "fin": 78.27,
-     "variation_pct": -21.73
+     "fin": 77.71,
+     "variation_pct": -22.29
     }
    ]
   },
   "V1 · Alkonost": {
    "depuis": "2026-10-15",
-   "date": "2026-11-28",
-   "variation_pct": -19.64,
+   "date": "2026-11-29",
+   "variation_pct": -19.88,
    "debut": 100.0,
-   "fin": 80.36,
-   "prix_observes": 14,
+   "fin": 80.12,
+   "prix_observes": 15,
    "series": [
     {
      "serie": "Les Contes",
      "livres": 3,
-     "annonces": 7,
+     "annonces": 8,
      "contribution_pct": -10.1,
      "debut": 100.0,
-     "fin": 75.07,
-     "variation_pct": -24.93
+     "fin": 75.05,
+     "variation_pct": -24.95
     },
     {
      "serie": "Livre-jeu",
      "livres": 1,
      "annonces": 3,
-     "contribution_pct": -3.6,
+     "contribution_pct": -3.61,
      "debut": 100.0,
-     "fin": 75.28,
-     "variation_pct": -24.72
+     "fin": 75.18,
+     "variation_pct": -24.82
     },
     {
      "serie": "Destins",
      "livres": 1,
      "annonces": 1,
-     "contribution_pct": -1.53,
+     "contribution_pct": -1.58,
      "debut": 100.0,
-     "fin": 78.79,
-     "variation_pct": -21.21
+     "fin": 78.14,
+     "variation_pct": -21.86
     },
     {
      "serie": "Forge divine",
      "livres": 1,
      "annonces": 2,
-     "contribution_pct": -1.33,
+     "contribution_pct": -1.35,
      "debut": 100.0,
-     "fin": 80.66,
-     "variation_pct": -19.34
+     "fin": 80.39,
+     "variation_pct": -19.61
     },
     {
      "serie": "Les Chroniques d'Hamalron",
      "livres": 2,
      "annonces": 2,
-     "contribution_pct": -1.33,
+     "contribution_pct": -1.35,
      "debut": 100.0,
-     "fin": 91.91,
-     "variation_pct": -8.09
+     "fin": 91.76,
+     "variation_pct": -8.24
     },
     {
      "serie": "Littéraction",
-     "livres": 3,
-     "annonces": 4,
-     "contribution_pct": -1.75,
+     "livres": 4,
+     "annonces": 5,
+     "contribution_pct": -1.9,
      "debut": 100.0,
-     "fin": 92.58,
-     "variation_pct": -7.42
+     "fin": 91.99,
+     "variation_pct": -8.01
     }
    ]
   },
   "V2 · Alkonost": {
    "depuis": "2026-10-15",
-   "date": "2026-11-28",
-   "variation_pct": -24.84,
+   "date": "2026-11-29",
+   "variation_pct": -24.95,
    "debut": 100.0,
-   "fin": 75.16,
+   "fin": 75.05,
    "prix_observes": 6,
    "series": [
     {
      "serie": "Littéraction",
      "livres": 2,
      "annonces": 3,
-     "contribution_pct": -10.32,
+     "contribution_pct": -10.31,
      "debut": 100.0,
      "fin": 70.06,
      "variation_pct": -29.94
@@ -7585,63 +7801,63 @@
      "serie": "Destins",
      "livres": 4,
      "annonces": 4,
-     "contribution_pct": -14.52,
+     "contribution_pct": -14.64,
      "debut": 100.0,
-     "fin": 77.84,
-     "variation_pct": -22.16
+     "fin": 77.68,
+     "variation_pct": -22.32
     }
    ]
   },
   "V4 · Alkonost": {
    "depuis": "2026-10-15",
-   "date": "2026-11-28",
-   "variation_pct": -24.84,
+   "date": "2026-11-29",
+   "variation_pct": -24.96,
    "debut": 100.0,
-   "fin": 75.16,
+   "fin": 75.04,
    "prix_observes": 2,
    "series": [
     {
      "serie": "Fabled Lands",
      "livres": 1,
      "annonces": 2,
-     "contribution_pct": -24.84,
+     "contribution_pct": -24.96,
      "debut": 100.0,
-     "fin": 75.16,
-     "variation_pct": -24.84
+     "fin": 75.04,
+     "variation_pct": -24.96
     }
    ]
   },
   "V1 · Hachette": {
    "depuis": "2026-10-15",
-   "date": "2026-11-28",
-   "variation_pct": -19.25,
+   "date": "2026-11-29",
+   "variation_pct": -19.02,
    "debut": 100.0,
-   "fin": 80.75,
+   "fin": 80.98,
    "prix_observes": 17,
    "series": [
     {
      "serie": "La Saga du Prêtre Jean",
      "livres": 5,
-     "annonces": 62,
-     "contribution_pct": -20.84,
+     "annonces": 64,
+     "contribution_pct": -20.8,
      "debut": 100.0,
-     "fin": 77.38,
-     "variation_pct": -22.62
+     "fin": 77.44,
+     "variation_pct": -22.56
     },
     {
      "serie": "Tempus",
      "livres": 2,
      "annonces": 3,
-     "contribution_pct": 1.59,
+     "contribution_pct": 1.78,
      "debut": 100.0,
-     "fin": 110.49,
-     "variation_pct": 10.49
+     "fin": 111.85,
+     "variation_pct": 11.85
     }
    ]
   },
   "V3 · Alkonost": {
    "depuis": "2026-10-17",
-   "date": "2026-11-28",
+   "date": "2026-11-29",
    "variation_pct": 11.18,
    "debut": 100.0,
    "fin": 111.18,
@@ -7660,149 +7876,149 @@
   },
   "V1 · Elder Craft": {
    "depuis": "2026-10-17",
-   "date": "2026-11-28",
-   "variation_pct": -32.81,
+   "date": "2026-11-29",
+   "variation_pct": -32.56,
    "debut": 100.0,
-   "fin": 67.19,
+   "fin": 67.44,
    "prix_observes": 4,
    "series": [
     {
      "serie": "RPG BooK",
      "livres": 2,
      "annonces": 7,
-     "contribution_pct": -32.81,
+     "contribution_pct": -32.56,
      "debut": 100.0,
-     "fin": 67.19,
-     "variation_pct": -32.81
+     "fin": 67.44,
+     "variation_pct": -32.56
     }
    ]
   },
   "V2 · Elder Craft": {
    "depuis": "2026-10-17",
-   "date": "2026-11-28",
-   "variation_pct": -22.43,
+   "date": "2026-11-29",
+   "variation_pct": -22.47,
    "debut": 100.0,
-   "fin": 77.57,
+   "fin": 77.53,
    "prix_observes": 2,
    "series": [
     {
      "serie": "RPG BooK",
      "livres": 1,
      "annonces": 3,
-     "contribution_pct": -22.43,
+     "contribution_pct": -22.47,
      "debut": 100.0,
-     "fin": 77.57,
-     "variation_pct": -22.43
+     "fin": 77.53,
+     "variation_pct": -22.47
     }
    ]
   },
   "V1 · Sarbacane": {
    "depuis": "2026-10-19",
-   "date": "2026-11-28",
-   "variation_pct": -28.87,
+   "date": "2026-11-29",
+   "variation_pct": -29.02,
    "debut": 100.0,
-   "fin": 71.13,
+   "fin": 70.98,
    "prix_observes": 4,
    "series": [
     {
      "serie": "Reine",
      "livres": 2,
-     "annonces": 12,
-     "contribution_pct": -28.87,
+     "annonces": 11,
+     "contribution_pct": -29.02,
      "debut": 100.0,
-     "fin": 71.13,
-     "variation_pct": -28.87
+     "fin": 70.98,
+     "variation_pct": -29.02
     }
    ]
   },
   "V1 · Bragelonne": {
    "depuis": "2026-10-22",
-   "date": "2026-11-28",
-   "variation_pct": 33.07,
+   "date": "2026-11-29",
+   "variation_pct": 31.27,
    "debut": 100.0,
-   "fin": 133.07,
+   "fin": 131.27,
    "prix_observes": 1,
    "series": [
     {
      "serie": "Destiny Quest",
      "livres": 1,
      "annonces": 3,
-     "contribution_pct": 33.07,
+     "contribution_pct": 31.27,
      "debut": 100.0,
-     "fin": 133.07,
-     "variation_pct": 33.07
+     "fin": 131.27,
+     "variation_pct": 31.27
     }
    ]
   },
   "V1 · Scriptarium": {
    "depuis": "2026-10-23",
-   "date": "2026-11-28",
-   "variation_pct": -17.97,
+   "date": "2026-11-29",
+   "variation_pct": -17.89,
    "debut": 100.0,
-   "fin": 82.03,
+   "fin": 82.11,
    "prix_observes": 6,
    "series": [
     {
      "serie": "Les Légendes du Loup Solitaire",
      "livres": 1,
      "annonces": 2,
-     "contribution_pct": -22.2,
+     "contribution_pct": -22.26,
      "debut": 100.0,
-     "fin": 75.12,
-     "variation_pct": -24.88
+     "fin": 75.02,
+     "variation_pct": -24.98
     },
     {
      "serie": "Défis et Sortilèges (Scriptarium)",
      "livres": 3,
-     "annonces": 5,
-     "contribution_pct": 4.23,
+     "annonces": 6,
+     "contribution_pct": 4.37,
      "debut": 100.0,
-     "fin": 107.24,
-     "variation_pct": 7.24
+     "fin": 107.48,
+     "variation_pct": 7.48
     }
    ]
   },
   "V1 · Jean-Pierre Pécau": {
    "depuis": "2026-10-24",
-   "date": "2026-11-28",
-   "variation_pct": 3.67,
+   "date": "2026-11-29",
+   "variation_pct": 4.63,
    "debut": 100.0,
-   "fin": 103.67,
+   "fin": 104.63,
    "prix_observes": 3,
    "series": [
     {
      "serie": "Non classée",
      "livres": 1,
      "annonces": 14,
-     "contribution_pct": 3.67,
+     "contribution_pct": 4.63,
      "debut": 100.0,
-     "fin": 103.67,
-     "variation_pct": 3.67
+     "fin": 104.63,
+     "variation_pct": 4.63
     }
    ]
   },
   "V1 · La Loi du sabre .": {
    "depuis": "2026-10-30",
-   "date": "2026-11-28",
-   "variation_pct": -19.27,
+   "date": "2026-11-29",
+   "variation_pct": -19.71,
    "debut": 100.0,
-   "fin": 80.73,
+   "fin": 80.29,
    "prix_observes": 2,
    "series": [
     {
      "serie": "Non classée",
      "livres": 1,
      "annonces": 12,
-     "contribution_pct": -19.27,
+     "contribution_pct": -19.71,
      "debut": 100.0,
-     "fin": 80.73,
-     "variation_pct": -19.27
+     "fin": 80.29,
+     "variation_pct": -19.71
     }
    ]
   },
   "V1 · Enchanteurs et chevaliers .": {
    "depuis": "2026-11-07",
-   "date": "2026-11-28",
+   "date": "2026-11-29",
    "variation_pct": 29.05,
    "debut": 100.0,
    "fin": 129.05,
@@ -7821,96 +8037,96 @@
   },
   "V1 · Superpouvoirs.": {
    "depuis": "2026-11-11",
-   "date": "2026-11-28",
-   "variation_pct": 27.77,
+   "date": "2026-11-29",
+   "variation_pct": 27.25,
    "debut": 100.0,
-   "fin": 127.77,
+   "fin": 127.25,
    "prix_observes": 2,
    "series": [
     {
      "serie": "Non classée",
      "livres": 1,
-     "annonces": 25,
-     "contribution_pct": 27.77,
+     "annonces": 7,
+     "contribution_pct": 27.25,
      "debut": 100.0,
-     "fin": 127.77,
-     "variation_pct": 27.77
+     "fin": 127.25,
+     "variation_pct": 27.25
     }
    ]
   },
   "V1 · CREE 75": {
    "depuis": "2026-11-12",
-   "date": "2026-11-28",
-   "variation_pct": 147.92,
+   "date": "2026-11-29",
+   "variation_pct": 155.27,
    "debut": 100.0,
-   "fin": 247.92,
+   "fin": 255.27,
    "prix_observes": 1,
    "series": [
     {
      "serie": "Non classée",
      "livres": 1,
      "annonces": 2,
-     "contribution_pct": 147.92,
+     "contribution_pct": 155.27,
      "debut": 100.0,
-     "fin": 247.92,
-     "variation_pct": 147.92
+     "fin": 255.27,
+     "variation_pct": 155.27
     }
    ]
   },
   "V1 · <span class=\"title--section\">Présentation</span> <div class=\"content\"> <div class=\"inside\"> <p itemprop=\"description\">Maître du jeu.</p> </div> </div> </article> </div> <span id=\"reviews-anchor\"></span> <div class=\"product-review\" hx-get=\"/htmx/product-reviews/2251050?review_id=\" hx-trigger=\"intersect once\"> <div class=\"d-flex justify-content-center\"> <div class=\"spinner-border\" role=\"status\"> <span class=\"visually-hidden\">Loading...</span> </div> </div> </div> <div> <div class=\"bottom-add-to-cart\"> <a href=\"#product-aside\" class=\"btn btn-primary\">Acheter": {
    "depuis": "2026-11-14",
-   "date": "2026-11-28",
-   "variation_pct": -2.83,
+   "date": "2026-11-29",
+   "variation_pct": -2.91,
    "debut": 100.0,
-   "fin": 97.17,
+   "fin": 97.09,
    "prix_observes": 2,
    "series": [
     {
      "serie": "Non classée",
      "livres": 1,
-     "annonces": 10,
-     "contribution_pct": -2.83,
+     "annonces": 5,
+     "contribution_pct": -2.91,
      "debut": 100.0,
-     "fin": 97.17,
-     "variation_pct": -2.83
+     "fin": 97.09,
+     "variation_pct": -2.91
     }
    ]
   },
   "V1 · R.L Stine": {
    "depuis": "2026-11-17",
-   "date": "2026-11-28",
-   "variation_pct": -2.61,
+   "date": "2026-11-29",
+   "variation_pct": -3.0,
    "debut": 100.0,
-   "fin": 97.39,
+   "fin": 97.0,
    "prix_observes": 2,
    "series": [
     {
      "serie": "Choisis ton aventure",
      "livres": 1,
      "annonces": 2,
-     "contribution_pct": -2.61,
+     "contribution_pct": -3.0,
      "debut": 100.0,
-     "fin": 97.39,
-     "variation_pct": -2.61
+     "fin": 97.0,
+     "variation_pct": -3.0
     }
    ]
   },
   "V1 · Jean Nugent": {
    "depuis": "2026-11-17",
-   "date": "2026-11-28",
-   "variation_pct": 31.85,
+   "date": "2026-11-29",
+   "variation_pct": 32.54,
    "debut": 100.0,
-   "fin": 131.85,
+   "fin": 132.54,
    "prix_observes": 3,
    "series": [
     {
      "serie": "Non classée",
      "livres": 1,
      "annonces": 3,
-     "contribution_pct": 31.85,
+     "contribution_pct": 32.54,
      "debut": 100.0,
-     "fin": 131.85,
-     "variation_pct": 31.85
+     "fin": 132.54,
+     "variation_pct": 32.54
     }
    ]
   }
