@@ -1,7 +1,7 @@
 {
  "date": "2026-11-30",
  "precedent": "2026-11-29",
- "nb_comparees": 1551,
+ "nb_comparees": 1554,
  "nb_modifiees": 1352,
  "mediane_variation": -0.002,
  "nouvelles_cotes": 0,
@@ -19,6 +19,36 @@
    "pct": 0.163,
    "nature": "annonces",
    "nb": 1,
+   "recalibre": false
+  },
+  {
+   "id": "9782266017152",
+   "isbn13": "9782266017152",
+   "titre": "Mousquetaire du roy",
+   "serie": "Non classée",
+   "numero": null,
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 7.27,
+   "apres": 8.45,
+   "pct": 0.162,
+   "nature": "ventes",
+   "nb": 2,
+   "recalibre": false
+  },
+  {
+   "id": "9782070333530",
+   "isbn13": "9782070333530",
+   "titre": "L'Horreur dans la Vallée",
+   "serie": "Les Portes Interdites",
+   "numero": "353",
+   "version": "V1",
+   "etat": "convenable",
+   "avant": 5.87,
+   "apres": 6.79,
+   "pct": 0.157,
+   "nature": "annonces",
+   "nb": 6,
    "recalibre": false
   },
   {
@@ -68,12 +98,12 @@
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 4,
+ "nb_grands_mouvements": 6,
  "modele": {
   "actif": false,
   "n_paires": 314,
-  "gain": 0.026,
-  "raison": "le modèle ne bat pas assez les archives (gain 3%, 15% exigés)",
-  "rapport_global": 1.049
+  "gain": 0.023,
+  "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
+  "rapport_global": 1.045
  }
 }
