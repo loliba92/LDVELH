@@ -1,8 +1,8 @@
 {
  "date": "2026-11-30",
  "precedent": "2026-11-29",
- "nb_comparees": 1551,
- "nb_modifiees": 1354,
+ "nb_comparees": 1554,
+ "nb_modifiees": 1355,
  "mediane_variation": -0.002,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -117,7 +117,7 @@
  "nb_grands_mouvements": 7,
  "modele": {
   "actif": false,
-  "n_paires": 318,
+  "n_paires": 319,
   "gain": 0.026,
   "raison": "le modèle ne bat pas assez les archives (gain 3%, 15% exigés)",
   "rapport_global": 1.042
