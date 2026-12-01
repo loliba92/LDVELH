@@ -69,7 +69,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow numpy fonttools brotli
       - name: Tests
-        run: cd pipeline && python -m unittest test_nouvelle test_flux_nouvelles
+        run: cd pipeline && python -m unittest test_nouvelle test_flux_nouvelles test_marche_du_mois
       - name: Créer la nouvelle
         run: |
           set -o pipefail
