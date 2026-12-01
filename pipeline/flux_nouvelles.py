@@ -1,7 +1,7 @@
 """Flux RSS des nouvelles du site (web/nouvelles.xml), à relier à une page Facebook (Make).
 
 Usage : python pipeline/flux_nouvelles.py
-Une nouvelle est une entrée de web/data/communaute.json qui porte un champ « date » (AAAA-MM-JJ) : titre, texte, lien et image de la carte. Les champs facultatifs « texte_flux » et « image_flux » remplacent la description et l'image dans le flux (texte détaillé et grande image pour les publications).
+Une nouvelle est une entrée de web/data/communaute.json qui porte un champ « date » (AAAA-MM-JJ) : titre, texte, lien et image de la carte. Les champs facultatifs « guid » (identifiant de l'entrée dans le flux, par défaut le lien), « texte_flux » et « image_flux » remplacent la description et l'image dans le flux (texte détaillé et grande image pour les publications).
 Le flux est reconstruit en entier, les plus récentes en premier (20 au plus).
 Le 1er de chaque mois, une carte « Guide de référence : édition du mois » s'ajoute à la liste Communauté, donc au flux (workflow guide-mensuel.yml). Son texte du flux reprend le marché du mois : plus fortes baisses et hausses, livres à surveiller, conseils (pipeline/marche_du_mois.py).
 """
@@ -78,11 +78,12 @@ def image_absolue(chemin):
 
 def element(x, racine=RACINE):
     lien = x["adresse"]
+    guid = x.get("guid") or lien          # un « guid » propre à la carte la fait republier : le flux la traite alors comme une nouvelle entrée
     xml = [
         "    <item>",
         f"      <title>{escape(x['nom'])}</title>",
         f"      <link>{escape(lien)}</link>",
-        f'      <guid isPermaLink="true">{escape(lien)}</guid>',
+        f'      <guid isPermaLink="{"true" if guid == lien else "false"}">{escape(guid)}</guid>',
         f"      <pubDate>{date_rss(x['date'])}</pubDate>",
         f"      <description>{escape(x.get('texte_flux') or x.get('description', ''))}</description>",
     ]
