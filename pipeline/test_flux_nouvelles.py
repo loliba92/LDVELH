@@ -39,6 +39,15 @@ class TestFlux(unittest.TestCase):
         item = ET.fromstring(construire(liste)).find("./channel/item")
         self.assertEqual(item.find("enclosure").get("url"), "https://lacoteduheros.fr/data/communaute/grande.jpg")
 
+    def test_guid_propre_a_la_carte_pour_la_republier(self):
+        lien = "https://lacoteduheros.fr/e.html"
+        liste = [{"nom": "Sans", "adresse": lien, "description": "t", "image": "", "date": "2026-12-01"},
+                 {"nom": "Avec", "adresse": lien + "#x", "guid": lien + "#x-v2", "description": "t", "image": "", "date": "2026-12-02"}]
+        sans, avec = [i.find("guid") for i in ET.fromstring(construire(liste)).findall("./channel/item")][::-1]
+        self.assertEqual((sans.text, sans.get("isPermaLink")), (lien, "true"))
+        self.assertEqual((avec.text, avec.get("isPermaLink")), (lien + "#x-v2", "false"))
+        self.assertEqual(ET.fromstring(construire(liste)).findall("./channel/item")[1].findtext("link"), lien)
+
     def test_date_a_l_heure_de_paris(self):
         self.assertEqual(date_rss("2026-11-05"), "Thu, 05 Nov 2026 08:00:00 +0100")
         self.assertEqual(date_rss("2026-07-14"), "Tue, 14 Jul 2026 08:00:00 +0200")
