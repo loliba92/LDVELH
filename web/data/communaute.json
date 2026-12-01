@@ -1,5 +1,14 @@
 [
   {
+    "nom": "Le marché de décembre",
+    "adresse": "https://lacoteduheros.fr/marche-decembre-2026.html",
+    "description": "Le point sur les prix de décembre : plus fortes baisses et hausses sur 4 semaines, livres à surveiller et conseils.",
+    "texte_flux": "Le marché en décembre : les livres dont vous êtes le héros.\n\nCe qui a le plus baissé\n- La Forêt de la Malédiction (Défis Fantastiques 269, V3) : -54 %, de 7,37 € à 3,38 €\n- Le Talisman de la mort (Défis Fantastiques 289, V4) : -54 %, de 10,98 € à 5,08 €\n- La Vengeance du Ninja (La Voie du Tigre 373, V1) : -52 %, de 18,86 € à 9,01 €\n\nCe qui a le plus monté\n- L'Emeraude de la Rivière Noire (Sherlock Holmes 623, V2) : +138 %, de 10,59 € à 25,23 €\n- Le Combat des Loups (Loup Solitaire 720, V1) : +121 %, de 14,01 € à 30,96 €\n- La Malédiction de Naar (Loup Solitaire 749, V1) : +75 %, de 36,74 € à 64,31 €\n\nSur 358 livres suivis, la variation médiane est de -9 % sur le mois.\n\nLes livres à surveiller\nLeur cote baisse régulièrement depuis 4 semaines et une annonce est déjà au niveau de la nouvelle cote, ou en dessous. 40 en ce moment :\n- La Vengeance du Ninja (La Voie du Tigre 373, V1) : cote de 18,86 € à 9,01 €, annonce à partir de 8,95 €\n- La Conspiration des Dynamiteurs (Sherlock Holmes 650, V1) : cote de 28,94 € à 16,42 €, annonce à partir de 14,20 €\n- La Métropole de la Peur (Loup Solitaire 472, V3) : cote de 17,23 € à 10,47 €, annonce à partir de 8,63 €\n\nNos conseils\n- Une baisse qui dure plusieurs semaines en dit plus qu'une variation d'un jour : c'est le bon moment pour compléter une série.\n- Méfiez-vous des fortes hausses : elles reposent parfois sur peu de ventes.\n- Vérifiez toujours l'édition (V1, V2…), l'état et les frais de port avant d'acheter.\n- Une annonce très en dessous de la cote peut cacher une autre édition ou un livre abîmé : ouvrez-la et lisez-la en entier.\n- Ces repères aident à choisir, ils ne garantissent aucun prix futur.\n\nLe guide de référence de décembre est prêt : compte gratuit avec Google, 3 mois de Sorcier offerts.",
+    "image": "data/communaute/marche-decembre-2026.jpg",
+    "image_flux": "data/communaute/marche-decembre-2026-partage.jpg",
+    "date": "2026-12-01"
+  },
+  {
     "nom": "Guide de référence : édition de décembre 2026",
     "adresse": "https://lacoteduheros.fr/guide-reference.html#guide-2026-12",
     "description": "Le guide PDF de décembre 2026 est prêt : toutes les éditions des livres dont vous êtes le héros, pour reconnaître la vôtre et compléter vos séries.",
