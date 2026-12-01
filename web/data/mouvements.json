@@ -4,7 +4,7 @@
  "nb_comparees": 1551,
  "nb_modifiees": 1352,
  "mediane_variation": -0.002,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
   {
    "id": "9782266017152",
@@ -57,7 +57,7 @@
  "nb_grands_mouvements": 3,
  "modele": {
   "actif": false,
-  "n_paires": 321,
+  "n_paires": 320,
   "gain": 0.023,
   "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
   "rapport_global": 1.034
