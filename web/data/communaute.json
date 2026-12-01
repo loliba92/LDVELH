@@ -1,5 +1,23 @@
 [
   {
+    "nom": "Guide de référence : édition de décembre 2026",
+    "adresse": "https://lacoteduheros.fr/guide-reference.html#guide-2026-12",
+    "description": "Le guide PDF de décembre 2026 est prêt : toutes les éditions des livres dont vous êtes le héros, pour reconnaître la vôtre et compléter vos séries.",
+    "texte_flux": "Le guide de référence de décembre 2026 est prêt.\n\nC'est un PDF qui réunit plus de 500 éditions des livres dont vous êtes le héros : il sert à reconnaître son édition, à tenir sa collection à jour et à compléter ses séries. Il est refait chaque jour.\n\nPour l'avoir : créez votre compte gratuit avec Google. Vous profitez de 3 mois de Sorcier, guide compris.",
+    "image": "data/communaute/guide-2026-12.jpg",
+    "image_flux": "data/communaute/guide-2026-12-partage.jpg",
+    "date": "2026-12-01"
+  },
+  {
+    "nom": "Trouver les bonnes affaires",
+    "adresse": "https://lacoteduheros.fr/trouver-les-bonnes-affaires.html",
+    "description": "Comment chercher les annonces, les filtrer, lancer la Chasse et repérer les livres pas chers dans le Butin.",
+    "texte_flux": "Trouver les bonnes affaires : le mode d'emploi.\n\nPour chercher un livre pas cher, ouvrez « Butins et Annonces » dans le menu.\n\n1. L'onglet Butin : les annonces à 50 % du prix du site ou moins, même édition, même état, au moins 3 € d'économie.\n2. L'onglet Annonces : toutes les annonces reçues. Touchez « Chasse » pour ne garder que les pépites et les annonces moins chères que le site, les plus récentes d'abord.\n3. Affinez avec les filtres : ★ À trouver, Pépites, Pas cher et mieux, origine, série, éditeur, état, prix.\n\nOuvrez toujours l'annonce pour vérifier le livre, l'état et les frais de port.",
+    "image": "data/communaute/trouver-les-bonnes-affaires.jpg",
+    "image_flux": "data/communaute/trouver-les-bonnes-affaires-partage.jpg",
+    "date": "2026-12-01"
+  },
+  {
     "nom": "Le guide de référence, offert",
     "adresse": "https://lacoteduheros.fr/guide-reference.html",
     "description": "Un PDF qui réunit plus de 500 éditions des livres dont vous êtes le héros, pour reconnaître son édition et compléter ses séries : offert et refait chaque jour.",
