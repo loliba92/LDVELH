@@ -2,9 +2,9 @@
  "date": "2026-12-01",
  "precedent": "2026-11-30",
  "nb_comparees": 1551,
- "nb_modifiees": 1350,
+ "nb_modifiees": 1351,
  "mediane_variation": -0.002,
- "nouvelles_cotes": 3,
+ "nouvelles_cotes": 0,
  "hausses": [
   {
    "id": "9782070585168",
@@ -72,7 +72,7 @@
  "nb_grands_mouvements": 4,
  "modele": {
   "actif": false,
-  "n_paires": 320,
+  "n_paires": 321,
   "gain": 0.022,
   "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
   "rapport_global": 1.034
