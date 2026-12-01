@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow numpy fonttools brotli
       - name: Tests du flux et des images
-        run: cd pipeline && python -m unittest test_flux_nouvelles test_nouvelle
+        run: cd pipeline && python -m unittest test_flux_nouvelles test_nouvelle test_marche_du_mois
       - name: Images du mois (avec le mois écrit dessus)
         run: python pipeline/nouvelle.py --guide-du-mois | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Ajouter la carte et reconstruire le flux
