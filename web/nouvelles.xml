@@ -5,8 +5,38 @@
     <link>https://lacoteduheros.fr/communaute.html</link>
     <description>Les nouvelles de La Cote du Héros, le guide de cote des livres dont vous êtes le héros.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Sun, 22 Nov 2026 08:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 08:00:00 +0100</lastBuildDate>
     <atom:link href="https://lacoteduheros.fr/nouvelles.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Trouver les bonnes affaires</title>
+      <link>https://lacoteduheros.fr/trouver-les-bonnes-affaires.html</link>
+      <guid isPermaLink="true">https://lacoteduheros.fr/trouver-les-bonnes-affaires.html</guid>
+      <pubDate>Tue, 01 Dec 2026 08:00:00 +0100</pubDate>
+      <description>Trouver les bonnes affaires : le mode d'emploi.
+
+Pour chercher un livre pas cher, ouvrez « Butins et Annonces » dans le menu.
+
+1. L'onglet Butin : les annonces à 50 % du prix du site ou moins, même édition, même état, au moins 3 € d'économie.
+2. L'onglet Annonces : toutes les annonces reçues. Touchez « Chasse » pour ne garder que les pépites et les annonces moins chères que le site, les plus récentes d'abord.
+3. Affinez avec les filtres : ★ À trouver, Pépites, Pas cher et mieux, origine, série, éditeur, état, prix.
+
+Ouvrez toujours l'annonce pour vérifier le livre, l'état et les frais de port.</description>
+      <enclosure url="https://lacoteduheros.fr/data/communaute/trouver-les-bonnes-affaires-partage.jpg" length="136748" type="image/jpeg"/>
+      <media:content url="https://lacoteduheros.fr/data/communaute/trouver-les-bonnes-affaires-partage.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Guide de référence : édition de décembre 2026</title>
+      <link>https://lacoteduheros.fr/guide-reference.html#guide-2026-12</link>
+      <guid isPermaLink="true">https://lacoteduheros.fr/guide-reference.html#guide-2026-12</guid>
+      <pubDate>Tue, 01 Dec 2026 08:00:00 +0100</pubDate>
+      <description>Le guide de référence de décembre 2026 est prêt.
+
+C'est un PDF qui réunit plus de 500 éditions des livres dont vous êtes le héros : il sert à reconnaître son édition, à tenir sa collection à jour et à compléter ses séries. Il est refait chaque jour.
+
+Pour l'avoir : créez votre compte gratuit avec Google. Vous profitez de 3 mois de Sorcier, guide compris.</description>
+      <enclosure url="https://lacoteduheros.fr/data/communaute/guide-2026-12-partage.jpg" length="0" type="image/jpeg"/>
+      <media:content url="https://lacoteduheros.fr/data/communaute/guide-2026-12-partage.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Le guide de référence, offert</title>
       <link>https://lacoteduheros.fr/guide-reference.html</link>
