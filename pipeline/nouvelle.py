@@ -286,9 +286,10 @@ def creer(titre, phrase, texte, fond=FOND_PAR_DEFAUT, jour=None, slug="", descri
     COMMUNAUTE.write_text(json.dumps(liste, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import flux_nouvelles
+    guide = [x.replace(str(RACINE) + "/", "") for x in images_guide_du_mois()]          # la carte du mois s'ajoute au flux : ses images existent avant
     with contextlib.redirect_stdout(io.StringIO()):          # la sortie du programme ne doit contenir que les chemins écrits
         flux_nouvelles.main()
-    return [f"web/{slug}.html", f"web/images/{slug}.webp", f"web/data/communaute/{slug}-partage.jpg", f"web/data/communaute/{slug}.jpg",
+    return guide + [f"web/{slug}.html", f"web/images/{slug}.webp", f"web/data/communaute/{slug}-partage.jpg", f"web/data/communaute/{slug}.jpg",
             "web/data/communaute.json", "web/nouvelles.xml"]
 
 
