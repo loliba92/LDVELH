@@ -2,10 +2,25 @@
  "date": "2026-12-01",
  "precedent": "2026-11-30",
  "nb_comparees": 1551,
- "nb_modifiees": 1350,
+ "nb_modifiees": 1348,
  "mediane_variation": -0.002,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
+  {
+   "id": "9782070585168",
+   "isbn13": "9782070585168",
+   "titre": "La Malédiction de Naar",
+   "serie": "Loup Solitaire",
+   "numero": "749",
+   "version": "V1",
+   "etat": "convenable",
+   "avant": 6.99,
+   "apres": 10.12,
+   "pct": 0.448,
+   "nature": "archives",
+   "nb": 0,
+   "recalibre": false
+  },
   {
    "id": "9782266017152",
    "isbn13": "9782266017152",
@@ -54,10 +69,10 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 3,
+ "nb_grands_mouvements": 4,
  "modele": {
   "actif": false,
-  "n_paires": 321,
+  "n_paires": 320,
   "gain": 0.024,
   "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
   "rapport_global": 1.035
