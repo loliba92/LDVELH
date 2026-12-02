@@ -1,8 +1,8 @@
 {
  "date": "2026-12-02",
  "precedent": "2026-12-01",
- "nb_comparees": 1551,
- "nb_modifiees": 1338,
+ "nb_comparees": 1554,
+ "nb_modifiees": 1342,
  "mediane_variation": -0.002,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -37,21 +37,6 @@
    "recalibre": false
   },
   {
-   "id": "9782070333288",
-   "isbn13": "9782070333288",
-   "titre": "Les Portes de l'Au-delà",
-   "serie": "Quête du Graal",
-   "numero": "328",
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 8.92,
-   "apres": 10.72,
-   "pct": 0.202,
-   "nature": "annonces",
-   "nb": 16,
-   "recalibre": false
-  },
-  {
    "id": "9782070332915",
    "isbn13": "9782070332915",
    "titre": "La Traversée Infernale",
@@ -60,8 +45,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 6.91,
-   "apres": 8.3,
-   "pct": 0.201,
+   "apres": 8.29,
+   "pct": 0.2,
    "nature": "annonces",
    "nb": 10,
    "recalibre": false
@@ -144,12 +129,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 9,
+ "nb_grands_mouvements": 8,
  "modele": {
   "actif": false,
-  "n_paires": 321,
-  "gain": 0.021,
+  "n_paires": 319,
+  "gain": 0.018,
   "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
-  "rapport_global": 1.032
+  "rapport_global": 1.034
  }
 }
