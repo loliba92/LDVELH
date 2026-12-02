@@ -1,11 +1,11 @@
 {
-  "isbn13": "9782070665839",
-  "prix": 14.2,
-  "pub": 38.87,
-  "pct": 63,
+  "isbn13": "9782070506965",
+  "prix": 5.87,
+  "pub": 12.06,
+  "pct": 51,
   "etat": "BE",
-  "origine": "leboncoin",
-  "lien": "https://www.leboncoin.fr/ad/livres/3317335888",
+  "origine": "isbn",
+  "lien": "https://www.ebay.fr/itm/407402798866",
   "solide": true,
-  "date": "2026-11-29"
+  "date": "2026-12-02"
 }
