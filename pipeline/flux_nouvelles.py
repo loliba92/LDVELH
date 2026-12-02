@@ -3,7 +3,7 @@
 Usage : python pipeline/flux_nouvelles.py
 Une nouvelle est une entrée de web/data/communaute.json qui porte un champ « date » (AAAA-MM-JJ) : titre, texte, lien et image de la carte. Les champs facultatifs « guid » (identifiant de l'entrée dans le flux, par défaut le lien), « texte_flux » et « image_flux » remplacent la description et l'image dans le flux (texte détaillé et grande image pour les publications).
 Le flux est reconstruit en entier, les plus récentes en premier (20 au plus).
-Le 1er de chaque mois, une carte « Guide de référence : édition du mois » s'ajoute à la liste Communauté, donc au flux (workflow guide-mensuel.yml). Son texte du flux reprend le marché du mois : plus fortes baisses et hausses, livres à surveiller, conseils (pipeline/marche_du_mois.py).
+Le 1er de chaque mois, une carte « Guide de référence : édition du mois » s'ajoute à la liste Communauté, donc au flux (workflow guide-mensuel.yml). Son texte du flux reprend le marché du mois : médiane des V1 Gallimard à 20 € ou plus et son changement par série (pipeline/marche_du_mois.py).
 """
 import json
 import mimetypes
@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import marche_du_mois  # noqa: E402
+from marche_du_mois import MOIS, de_mois  # noqa: E402,F401
 
 RACINE = Path(__file__).resolve().parent.parent
 LISTE = RACINE / "web" / "data" / "communaute.json"
@@ -25,14 +26,7 @@ MAX_NOUVELLES = 20
 PARIS = ZoneInfo("Europe/Paris")
 
 
-MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
 PREMIERE_EDITION = (2026, 12)
-
-
-def de_mois(m):
-    """« de décembre », « d'avril » : le mois (1 à 12) avec sa préposition."""
-    nom = MOIS[m - 1]
-    return ("d'" if nom[0] in "aeiouéhâ" else "de ") + nom
 
 
 def editions_mensuelles(jour, marche=""):
@@ -122,7 +116,7 @@ def construire(liste, racine=RACINE):
 def main():
     liste = json.loads(LISTE.read_text(encoding="utf-8"))
     connues = {x.get("adresse") for x in liste}
-    marche = "" if all(x["adresse"] in connues for x in editions_mensuelles(date.today())) else marche_du_mois.marche()          # calculé seulement si une carte du mois s'ajoute
+    marche = "" if all(x["adresse"] in connues for x in editions_mensuelles(date.today())) else marche_du_mois.marche(jour=date.today())          # calculé seulement si une carte du mois s'ajoute
     complete = ajouter_editions(liste, date.today(), marche)
     if complete != liste:
         LISTE.write_text(json.dumps(complete, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
