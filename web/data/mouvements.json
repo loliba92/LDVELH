@@ -1,11 +1,26 @@
 {
  "date": "2026-12-03",
  "precedent": "2026-12-02",
- "nb_comparees": 1554,
- "nb_modifiees": 1343,
+ "nb_comparees": 1551,
+ "nb_modifiees": 1344,
  "mediane_variation": -0.002,
  "nouvelles_cotes": 0,
  "hausses": [
+  {
+   "id": "9782070333288",
+   "isbn13": "9782070333288",
+   "titre": "Les Portes de l'Au-delà",
+   "serie": "Quête du Graal",
+   "numero": "328",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 9.22,
+   "apres": 11.02,
+   "pct": 0.195,
+   "nature": "annonces",
+   "nb": 17,
+   "recalibre": false
+  },
   {
    "id": "9782070585168",
    "isbn13": "9782070585168",
@@ -15,25 +30,10 @@
    "version": "V1",
    "etat": "convenable",
    "avant": 12.91,
-   "apres": 15.43,
-   "pct": 0.195,
+   "apres": 15.42,
+   "pct": 0.194,
    "nature": "archives",
    "nb": 0,
-   "recalibre": false
-  },
-  {
-   "id": "9782070332977",
-   "isbn13": "9782070332977",
-   "titre": "Le Gouffre Maudit",
-   "serie": "Loup Solitaire",
-   "numero": "297",
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 9.47,
-   "apres": 10.74,
-   "pct": 0.134,
-   "nature": "annonces",
-   "nb": 7,
    "recalibre": false
   },
   {
@@ -60,8 +60,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 8.29,
-   "apres": 9.34,
-   "pct": 0.127,
+   "apres": 9.32,
+   "pct": 0.124,
    "nature": "annonces",
    "nb": 10,
    "recalibre": false
@@ -75,8 +75,8 @@
    "version": "V4",
    "etat": "convenable",
    "avant": 17.48,
-   "apres": 19.5,
-   "pct": 0.116,
+   "apres": 19.49,
+   "pct": 0.115,
    "nature": "archives",
    "nb": 1,
    "recalibre": false
@@ -90,7 +90,7 @@
    "version": "V4",
    "etat": "bon",
    "avant": 21.65,
-   "apres": 23.89,
+   "apres": 23.88,
    "pct": 0.103,
    "nature": "annonces",
    "nb": 1,
@@ -118,8 +118,8 @@
  "modele": {
   "actif": false,
   "n_paires": 321,
-  "gain": 0.023,
+  "gain": 0.024,
   "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
-  "rapport_global": 1.035
+  "rapport_global": 1.043
  }
 }
