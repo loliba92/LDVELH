@@ -1,8 +1,8 @@
 {
  "date": "2026-12-03",
  "precedent": "2026-12-02",
- "nb_comparees": 1554,
- "nb_modifiees": 1338,
+ "nb_comparees": 1551,
+ "nb_modifiees": 1335,
  "mediane_variation": -0.002,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -19,6 +19,21 @@
    "pct": 0.195,
    "nature": "archives",
    "nb": 0,
+   "recalibre": false
+  },
+  {
+   "id": "9782070333288",
+   "isbn13": "9782070333288",
+   "titre": "Les Portes de l'Au-delà",
+   "serie": "Quête du Graal",
+   "numero": "328",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 9.22,
+   "apres": 11.02,
+   "pct": 0.195,
+   "nature": "annonces",
+   "nb": 17,
    "recalibre": false
   },
   {
@@ -45,8 +60,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 8.29,
-   "apres": 9.33,
-   "pct": 0.125,
+   "apres": 9.34,
+   "pct": 0.127,
    "nature": "annonces",
    "nb": 10,
    "recalibre": false
@@ -99,12 +114,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 6,
+ "nb_grands_mouvements": 7,
  "modele": {
   "actif": false,
   "n_paires": 321,
-  "gain": 0.023,
+  "gain": 0.025,
   "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
-  "rapport_global": 1.035
+  "rapport_global": 1.036
  }
 }
