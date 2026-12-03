@@ -1,11 +1,41 @@
 {
  "date": "2026-12-03",
  "precedent": "2026-12-02",
- "nb_comparees": 1554,
- "nb_modifiees": 1350,
+ "nb_comparees": 1551,
+ "nb_modifiees": 1353,
  "mediane_variation": -0.002,
  "nouvelles_cotes": 0,
  "hausses": [
+  {
+   "id": "9782070511969",
+   "isbn13": "9782070511969",
+   "titre": "Le Temple de la Terreur",
+   "serie": "Défis Fantastiques",
+   "numero": "311",
+   "version": "V2",
+   "etat": "tres_bon",
+   "avant": 18.97,
+   "apres": 22.78,
+   "pct": 0.201,
+   "nature": "archives",
+   "nb": 1,
+   "recalibre": false
+  },
+  {
+   "id": "9782070333288",
+   "isbn13": "9782070333288",
+   "titre": "Les Portes de l'Au-delà",
+   "serie": "Quête du Graal",
+   "numero": "328",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 9.22,
+   "apres": 11.02,
+   "pct": 0.195,
+   "nature": "annonces",
+   "nb": 17,
+   "recalibre": false
+  },
   {
    "id": "9782070585168",
    "isbn13": "9782070585168",
@@ -22,21 +52,6 @@
    "recalibre": false
   },
   {
-   "id": "9782070332977",
-   "isbn13": "9782070332977",
-   "titre": "Le Gouffre Maudit",
-   "serie": "Loup Solitaire",
-   "numero": "297",
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 9.47,
-   "apres": 10.74,
-   "pct": 0.134,
-   "nature": "annonces",
-   "nb": 7,
-   "recalibre": false
-  },
-  {
    "id": "9782070574971",
    "isbn13": "9782070574971",
    "titre": "La Forteresse Maudite",
@@ -45,8 +60,8 @@
    "version": "V3",
    "etat": "bon",
    "avant": 6.77,
-   "apres": 7.64,
-   "pct": 0.129,
+   "apres": 7.65,
+   "pct": 0.13,
    "nature": "annonces",
    "nb": 7,
    "recalibre": false
@@ -60,8 +75,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 8.29,
-   "apres": 9.34,
-   "pct": 0.127,
+   "apres": 9.32,
+   "pct": 0.124,
    "nature": "annonces",
    "nb": 10,
    "recalibre": false
@@ -75,8 +90,8 @@
    "version": "V4",
    "etat": "convenable",
    "avant": 17.48,
-   "apres": 19.49,
-   "pct": 0.115,
+   "apres": 19.48,
+   "pct": 0.114,
    "nature": "archives",
    "nb": 1,
    "recalibre": false
@@ -90,7 +105,7 @@
    "version": "V4",
    "etat": "bon",
    "avant": 21.65,
-   "apres": 23.88,
+   "apres": 23.87,
    "pct": 0.103,
    "nature": "annonces",
    "nb": 1,
@@ -129,12 +144,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 8,
+ "nb_grands_mouvements": 9,
  "modele": {
   "actif": false,
-  "n_paires": 323,
-  "gain": 0.023,
+  "n_paires": 322,
+  "gain": 0.019,
   "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
-  "rapport_global": 1.036
+  "rapport_global": 1.035
  }
 }
