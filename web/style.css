@@ -1338,6 +1338,7 @@ button.tr-ligne[aria-expanded="true"] .tr-nom::after { content: " ▴"; }
 /* Corriger la fiche (administrateurs) */
 .corriger-fiche { margin: 8px 0 12px; padding: 0; }
 .corriger-fiche-champs { grid-template-columns: 2fr 2fr 1fr; }
+.corriger-fiche-editeur { grid-column: 1 / -1; }
 .corriger-suppr { margin-top: 12px; }
 @media (max-width: 560px) { .corriger-fiche-champs { grid-template-columns: 1fr; } }
 .ca-ok { margin: 0; padding: 10px 12px; border: 1px solid var(--accent); border-left-width: 4px; border-radius: var(--r); background: var(--surface); color: var(--text); }

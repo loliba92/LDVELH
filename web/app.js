@@ -1161,11 +1161,12 @@
     const series = [...new Set(DATA.map((x) => x.serie).filter(Boolean))].sort((x, y) => x.localeCompare(y, 'fr'));
     return `<div class="corriger-fiche">
       <form class="corriger" id="corriger-fiche" data-id="${esc(b.id)}">
-        <p class="sous">Le titre et la série s'appliquent à toutes les éditions de ce livre ; le numéro, à cette édition seulement. Pour une nouvelle série, écrivez simplement son nom.</p>
+        <p class="sous">Le titre et la série s'appliquent à toutes les éditions de ce livre ; le numéro et l'éditeur, à cette édition seulement. Pour une nouvelle série, écrivez simplement son nom.</p>
         <div class="corriger-champs corriger-fiche-champs">
           <label>Titre<input type="text" name="titre" maxlength="120" autocomplete="off" value="${esc(b.titre)}"></label>
           <label>Série<input type="text" name="serie" maxlength="120" autocomplete="off" list="liste-series" value="${esc(b.serie)}"></label>
           <label>Numéro<input type="text" name="numero" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(b.numero && b.numero !== '000' ? b.numero : '')}"></label>
+          <label class="corriger-fiche-editeur">Éditeur<input type="text" name="editeur" maxlength="120" autocomplete="off" value="${esc(b.editeur)}"></label>
         </div>
         <datalist id="liste-series">${series.map((x) => `<option value="${esc(x)}">`).join('')}</datalist>
         <div class="corriger-actions"><button type="submit" class="bouton">Enregistrer la fiche</button></div>
@@ -1205,6 +1206,8 @@
       const l = [], t = net(f.elements.titre.value), se = net(f.elements.serie.value), n = f.elements.numero.value.trim();
       if (t && t !== b.titre) l.push(`${b.id} ; titre ; ${t}`);
       if (se && se !== b.serie) l.push(`${b.id} ; serie ; ${se}`);
+      const ed = net(f.elements.editeur.value);
+      if (ed && ed !== (b.editeur || '')) l.push(`${b.id} ; editeur ; ${ed}`);
       if (n && n !== numAffiche) { if (!/^\d{1,4}$/.test(n)) return dire('Le numéro doit être un nombre.'); l.push(`${b.id} ; numero ; ${n}`); }
       if (!l.length) return dire("Rien n'a changé.");
       envoyer(l);

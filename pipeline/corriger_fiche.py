@@ -4,6 +4,7 @@ Une correction par ligne, ou plusieurs séparées par « | » (les champs d'un l
     identifiant ; titre ; Nouveau titre      renomme le livre : toutes ses éditions prennent ce titre
     identifiant ; serie ; Nouvelle série     change la série de toutes les éditions du livre (une série nouvelle est créée par ce geste)
     identifiant ; numero ; 12                change le numéro de cette édition
+    identifiant ; editeur ; Hachette         change l'éditeur de cette édition
     identifiant ; supprimer                  retire cette édition de la base, avec sa jaquette et ses prix validés
 L'identifiant est celui de la fiche (l'ISBN-13, ou « LOCAL-… » pour un livre sans ISBN).
 Usage : python pipeline/corriger_fiche.py "9782075237246 ; serie ; Défis Fantastiques"
@@ -18,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import editions
 import validations
 
-CHAMPS = ("titre", "serie", "numero", "supprimer")
+CHAMPS = ("titre", "serie", "numero", "editeur", "supprimer")
 LONGUEUR_MAX = 120
 
 
@@ -77,6 +78,13 @@ def appliquer(texte, base=None, chemin_prix=validations.CHEMIN, jaquettes=True, 
             bilan.append(("ok", e["id"], f"{nom} : fiche supprimée"))
         elif not e["valeur"] or len(e["valeur"]) > LONGUEUR_MAX:
             bilan.append(("refuse", e["id"], "valeur vide ou trop longue"))
+        elif e["champ"] == "editeur":
+            if re.search(r"[<>]", e["valeur"]):
+                bilan.append(("refuse", e["id"], "l'éditeur ne doit pas contenir de balises"))
+                continue
+            r["editeur"] = editions.normaliser_editeur(e["valeur"])
+            r["date_maj"] = editions.today()
+            bilan.append(("ok", e["id"], f"{nom} : éditeur « {r['editeur']} »"))
         elif e["champ"] == "numero":
             if not re.fullmatch(r"\d{1,4}", e["valeur"]):
                 bilan.append(("refuse", e["id"], "le numéro doit être un nombre"))
