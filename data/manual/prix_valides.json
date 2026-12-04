@@ -3243,6 +3243,24 @@
    "le": "2026-11-02",
    "par": "loliba (superadmin)"
   },
+  "9789403815725|bon": {
+   "prix": 22.47,
+   "decision": "corrige",
+   "le": "2026-12-04",
+   "par": "loliba (superadmin)"
+  },
+  "9789403815725|convenable": {
+   "prix": 18.0,
+   "decision": "corrige",
+   "le": "2026-12-04",
+   "par": "loliba (superadmin)"
+  },
+  "9789403815725|tres_bon": {
+   "prix": 25.0,
+   "decision": "corrige",
+   "le": "2026-12-04",
+   "par": "loliba (superadmin)"
+  },
   "9791040805618|bon": {
    "prix": 4.85,
    "decision": "corrige",

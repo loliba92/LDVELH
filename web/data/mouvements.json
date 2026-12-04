@@ -2,9 +2,9 @@
  "date": "2026-12-04",
  "precedent": "2026-12-03",
  "nb_comparees": 1551,
- "nb_modifiees": 1334,
+ "nb_modifiees": 1330,
  "mediane_variation": -0.001,
- "nouvelles_cotes": 3,
+ "nouvelles_cotes": 9,
  "hausses": [
   {
    "id": "9782075166836",
@@ -30,10 +30,25 @@
    "version": "V2",
    "etat": "tres_bon",
    "avant": 18.97,
-   "apres": 23.26,
-   "pct": 0.226,
+   "apres": 23.24,
+   "pct": 0.225,
    "nature": "archives",
    "nb": 1,
+   "recalibre": false
+  },
+  {
+   "id": "9782070333288",
+   "isbn13": "9782070333288",
+   "titre": "Les Portes de l'Au-delà",
+   "serie": "Quête du Graal",
+   "numero": "328",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 9.17,
+   "apres": 11.03,
+   "pct": 0.203,
+   "nature": "annonces",
+   "nb": 17,
    "recalibre": false
   },
   {
@@ -49,21 +64,6 @@
    "pct": 0.178,
    "nature": "archives",
    "nb": 0,
-   "recalibre": false
-  },
-  {
-   "id": "9782070333264",
-   "isbn13": "9782070333264",
-   "titre": "Le Combattant de l'Autoroute",
-   "serie": "Défis Fantastiques",
-   "numero": "326",
-   "version": "V1",
-   "etat": "bon",
-   "avant": 11.03,
-   "apres": 12.37,
-   "pct": 0.121,
-   "nature": "annonces",
-   "nb": 44,
    "recalibre": false
   },
   {
@@ -97,6 +97,21 @@
    "recalibre": false
   },
   {
+   "id": "9782070333264",
+   "isbn13": "9782070333264",
+   "titre": "Le Combattant de l'Autoroute",
+   "serie": "Défis Fantastiques",
+   "numero": "326",
+   "version": "V1",
+   "etat": "bon",
+   "avant": 11.03,
+   "apres": 12.33,
+   "pct": 0.118,
+   "nature": "annonces",
+   "nb": 40,
+   "recalibre": false
+  },
+  {
    "id": "9782075227285",
    "isbn13": "9782075227285",
    "titre": "Le Voyage de la Pierre de Lune",
@@ -113,12 +128,12 @@
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 7,
+ "nb_grands_mouvements": 8,
  "modele": {
   "actif": false,
-  "n_paires": 322,
-  "gain": 0.021,
+  "n_paires": 324,
+  "gain": 0.017,
   "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
-  "rapport_global": 1.036
+  "rapport_global": 1.035
  }
 }
