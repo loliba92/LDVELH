@@ -59,6 +59,12 @@ def lire_liste(texte):
     return out
 
 
+def _texte_cellule(t):
+    """Texte d'une cellule sans balises ; vide si le résultat n'a pas l'allure d'un nom."""
+    t = re.sub(r"\s+", " ", re.sub(r"<[^>]*>", " ", t)).strip()
+    return t if len(t) <= 80 and "<" not in t else ""
+
+
 def fiche_librairie(isbn, http=requests):
     """Fiche de leslibraires.fr : {titre, annee, pages, editeur, collection} ; None si la fiche n'existe pas."""
     r = http.get(URL.format(isbn=isbn), headers={"User-Agent": AGENT}, timeout=30, allow_redirects=True)
@@ -80,7 +86,7 @@ def fiche_librairie(isbn, http=requests):
     if m:
         serie, numero, titre = m.group(1).strip(), m.group(2), m.group(3).strip()
     return {"serie": serie, "numero": numero, "titre": titre, "annee": g(r'itemprop="datePublished" datetime="(\d{4})'), "pages": g(r'itemprop="numberOfPages">(\d+)'),
-            "editeur": g(r'<th scope="row">Éditeur</th>.*?<a[^>]*>(.*?)</a>'),
+            "editeur": _texte_cellule(g(r'<th scope="row">Éditeur</th>\s*<td[^>]*>(.*?)</td>')),
             "collection": g(r'<th scope="row">Collection</th>\s*<td>\s*<a[^>]*>(.*?)</a>').title()}
 
 

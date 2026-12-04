@@ -19,6 +19,18 @@ class TestFiches(unittest.TestCase):
         (d / "p.json").write_text(json.dumps({"valides": {"9782075237192|bon": {"prix": 5}, "9782070332885|bon": {"prix": 7}}}), encoding="utf-8")
         return str(d / "e.csv"), d / "p.json"
 
+    def test_l_editeur_change_pour_cette_edition_seulement(self):
+        base, prix = self.base()
+        bilan = c.appliquer("9782075237192 ; editeur ; Hachette", base, prix, jaquettes=False)
+        self.assertEqual(bilan[0][0], "ok")
+        par_id = {r["id"]: r["editeur"] for r in editions.load(base)}
+        self.assertEqual((par_id["9782075237192"], par_id["9782070593378"]), ("Hachette", ""))
+
+    def test_l_editeur_refuse_les_balises(self):
+        base, prix = self.base()
+        bilan = c.appliquer('9782075237192 ; editeur ; <span class="x">Présentation</span>', base, prix, jaquettes=False)
+        self.assertEqual(bilan[0][0], "refuse")
+
     def test_la_suppression_est_reservee_au_superadmin(self):
         base, prix = self.base()
         for role in ("admin", ""):

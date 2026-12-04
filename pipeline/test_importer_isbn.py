@@ -19,6 +19,18 @@ class TestImport(unittest.TestCase):
         editions.save([dict(zip(editions.COLUMNS, [""] * len(editions.COLUMNS)), id=i, isbn13=i, livre=t, titre=t, annee=a) for i, t, a in lignes], p)
         return str(p)
 
+    def test_editeur_de_la_librairie_sans_lien_ne_deborde_pas(self):
+        page = ("<title>Un livre - Leslibraires.fr</title><table><tr><th scope=\"row\">Éditeur</th><td>Hachette</td></tr></table>"
+                "<span class=\"title--section\">Présentation</span><a href=\"#x\">Acheter</a>")
+        class R:
+            status_code, text = 200, page
+            def raise_for_status(self): pass
+        class H:
+            def get(self, *a, **k): return R()
+        self.assertEqual(imp.fiche_librairie("9782010119972", H())["editeur"], "Hachette")
+        R.text = page.replace("<td>Hachette</td>", "<td></td>")
+        self.assertEqual(imp.fiche_librairie("9782010119972", H())["editeur"], "")
+
     def test_lecture_de_la_liste(self):
         t = "# commentaire\n9791097577025 ; Fabled Lands ; 1 ; Le Royaume déchiré\n\n2-07-033370-1, 978-2-07-058380-5  9782070583812\n"
         l = imp.lire_liste(t)
