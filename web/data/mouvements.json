@@ -2,10 +2,25 @@
  "date": "2026-12-04",
  "precedent": "2026-12-03",
  "nb_comparees": 1551,
- "nb_modifiees": 1328,
- "mediane_variation": -0.001,
- "nouvelles_cotes": 9,
+ "nb_modifiees": 1335,
+ "mediane_variation": -0.002,
+ "nouvelles_cotes": 6,
  "hausses": [
+  {
+   "id": "9782070511969",
+   "isbn13": "9782070511969",
+   "titre": "Le Temple de la Terreur",
+   "serie": "Défis Fantastiques",
+   "numero": "311",
+   "version": "V2",
+   "etat": "tres_bon",
+   "avant": 18.97,
+   "apres": 23.29,
+   "pct": 0.228,
+   "nature": "archives",
+   "nb": 1,
+   "recalibre": false
+  },
   {
    "id": "9782075166836",
    "isbn13": "9782075166836",
@@ -22,36 +37,6 @@
    "recalibre": false
   },
   {
-   "id": "9782070511969",
-   "isbn13": "9782070511969",
-   "titre": "Le Temple de la Terreur",
-   "serie": "Défis Fantastiques",
-   "numero": "311",
-   "version": "V2",
-   "etat": "tres_bon",
-   "avant": 18.97,
-   "apres": 23.24,
-   "pct": 0.225,
-   "nature": "archives",
-   "nb": 1,
-   "recalibre": false
-  },
-  {
-   "id": "9782070333288",
-   "isbn13": "9782070333288",
-   "titre": "Les Portes de l'Au-delà",
-   "serie": "Quête du Graal",
-   "numero": "328",
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 9.17,
-   "apres": 11.03,
-   "pct": 0.203,
-   "nature": "annonces",
-   "nb": 17,
-   "recalibre": false
-  },
-  {
    "id": "9782070585168",
    "isbn13": "9782070585168",
    "titre": "La Malédiction de Naar",
@@ -60,10 +45,25 @@
    "version": "V1",
    "etat": "convenable",
    "avant": 15.43,
-   "apres": 18.17,
-   "pct": 0.178,
+   "apres": 18.16,
+   "pct": 0.177,
    "nature": "archives",
    "nb": 0,
+   "recalibre": false
+  },
+  {
+   "id": "9782070333264",
+   "isbn13": "9782070333264",
+   "titre": "Le Combattant de l'Autoroute",
+   "serie": "Défis Fantastiques",
+   "numero": "326",
+   "version": "V1",
+   "etat": "bon",
+   "avant": 11.03,
+   "apres": 12.37,
+   "pct": 0.121,
+   "nature": "annonces",
+   "nb": 44,
    "recalibre": false
   },
   {
@@ -79,21 +79,6 @@
    "pct": 0.118,
    "nature": "annonces",
    "nb": 49,
-   "recalibre": false
-  },
-  {
-   "id": "9782070333264",
-   "isbn13": "9782070333264",
-   "titre": "Le Combattant de l'Autoroute",
-   "serie": "Défis Fantastiques",
-   "numero": "326",
-   "version": "V1",
-   "etat": "bon",
-   "avant": 11.03,
-   "apres": 12.33,
-   "pct": 0.118,
-   "nature": "annonces",
-   "nb": 40,
    "recalibre": false
   },
   {
@@ -128,12 +113,12 @@
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 8,
+ "nb_grands_mouvements": 7,
  "modele": {
   "actif": false,
-  "n_paires": 325,
-  "gain": 0.014,
-  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.032
+  "n_paires": 324,
+  "gain": 0.017,
+  "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
+  "rapport_global": 1.033
  }
 }
