@@ -2,9 +2,9 @@
  "date": "2026-12-04",
  "precedent": "2026-12-03",
  "nb_comparees": 1551,
- "nb_modifiees": 1344,
+ "nb_modifiees": 1337,
  "mediane_variation": -0.002,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
   {
    "id": "9782070511969",
@@ -15,7 +15,7 @@
    "version": "V2",
    "etat": "tres_bon",
    "avant": 18.97,
-   "apres": 23.24,
+   "apres": 23.23,
    "pct": 0.225,
    "nature": "archives",
    "nb": 1,
@@ -34,6 +34,21 @@
    "pct": 0.197,
    "nature": "annonces",
    "nb": 15,
+   "recalibre": false
+  },
+  {
+   "id": "9782070333288",
+   "isbn13": "9782070333288",
+   "titre": "Les Portes de l'Au-delà",
+   "serie": "Quête du Graal",
+   "numero": "328",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 9.17,
+   "apres": 10.98,
+   "pct": 0.197,
+   "nature": "annonces",
+   "nb": 17,
    "recalibre": false
   },
   {
@@ -83,12 +98,12 @@
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 5,
+ "nb_grands_mouvements": 6,
  "modele": {
   "actif": false,
-  "n_paires": 322,
-  "gain": 0.02,
+  "n_paires": 324,
+  "gain": 0.017,
   "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
-  "rapport_global": 1.035
+  "rapport_global": 1.034
  }
 }
