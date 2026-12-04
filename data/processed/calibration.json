@@ -1,27 +1,27 @@
 {
   "actif": false,
-  "n_paires": 321,
-  "calcule_le": "2026-12-03",
+  "n_paires": 324,
+  "calcule_le": "2026-12-04",
   "par_etat": {
-    "tres_bon": {
-      "rapport": 0.793,
-      "ecart": 0.241,
-      "n": 18
-    },
-    "bon": {
-      "rapport": 1.06,
-      "ecart": 0.357,
-      "n": 301
-    },
     "convenable": {
       "rapport": 1.035,
-      "ecart": 0.329,
+      "ecart": 0.349,
       "n": 2
+    },
+    "tres_bon": {
+      "rapport": 0.811,
+      "ecart": 0.246,
+      "n": 19
+    },
+    "bon": {
+      "rapport": 1.056,
+      "ecart": 0.368,
+      "n": 303
     }
   },
-  "erreur_modele": 0.29,
-  "erreur_archives": 0.297,
-  "gain": 0.023,
+  "erreur_modele": 0.289,
+  "erreur_archives": 0.294,
+  "gain": 0.018,
   "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
   "rapport_global": 1.035,
   "fraicheur": {
@@ -35,9 +35,9 @@
     }
   },
   "sigma_archive": {
+    "convenable": 0.349,
     "tres_bon": 0.25,
-    "bon": 0.357,
-    "convenable": 0.329
+    "bon": 0.368
   },
   "rapports_etats_mesures_archives": {
     "n": 421,
