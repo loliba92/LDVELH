@@ -1,5 +1,23 @@
 {
  "valides": {
+  "9780702338601|bon": {
+   "prix": 25.95,
+   "decision": "corrige",
+   "le": "2026-12-04",
+   "par": "loliba (superadmin)"
+  },
+  "9780702338601|convenable": {
+   "prix": 20.0,
+   "decision": "corrige",
+   "le": "2026-12-04",
+   "par": "loliba (superadmin)"
+  },
+  "9780702338601|tres_bon": {
+   "prix": 30.0,
+   "decision": "corrige",
+   "le": "2026-12-04",
+   "par": "loliba (superadmin)"
+  },
   "9782010116988|bon": {
    "prix": 5.86,
    "decision": "corrige",
