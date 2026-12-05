@@ -1,5 +1,14 @@
 [
   {
+    "nom": "La lettre du héros : décembre 2026",
+    "adresse": "https://lacoteduheros.fr/lettre-du-heros-2026-12.html",
+    "description": "Les V1 Gallimard les plus chers, les prix qui bougent et le nuage de points du marché.",
+    "texte_flux": "La lettre du héros de décembre 2026 est en ligne ! Les V1 Gallimard les plus chers, les prix qui bougent et le nuage de points du marché. Gratuite, à télécharger et à partager.\n\nLe marché en bref : cote médiane des V1 Gallimard à 20 € ou plus, 30 € en bon état (+9 % en un mois).",
+    "image": "data/communaute/lettre-du-heros-2026-12.jpg",
+    "image_flux": "data/communaute/lettre-du-heros-2026-12-partage.jpg",
+    "date": "2026-12-05"
+  },
+  {
     "nom": "Le marché de décembre",
     "adresse": "https://lacoteduheros.fr/marche-decembre-2026.html",
     "description": "Le point sur les prix de décembre : plus fortes baisses et hausses sur 4 semaines, livres à surveiller et conseils.",
