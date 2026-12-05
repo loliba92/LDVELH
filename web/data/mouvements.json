@@ -1,8 +1,8 @@
 {
  "date": "2026-12-05",
  "precedent": "2026-12-04",
- "nb_comparees": 1560,
- "nb_modifiees": 1318,
+ "nb_comparees": 1557,
+ "nb_modifiees": 1326,
  "mediane_variation": -0.001,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -22,6 +22,21 @@
    "recalibre": false
   },
   {
+   "id": "9782070544042",
+   "isbn13": "9782070544042",
+   "titre": "La Malédiction du Pharaon",
+   "serie": "Dragon d'Or",
+   "numero": "333",
+   "version": "V2",
+   "etat": "tres_bon",
+   "avant": 4.59,
+   "apres": 5.46,
+   "pct": 0.19,
+   "nature": "annonces",
+   "nb": 2,
+   "recalibre": false
+  },
+  {
    "id": "9782070334087",
    "isbn13": "9782070334087",
    "titre": "L'Ombre de la Guillotine",
@@ -37,18 +52,18 @@
    "recalibre": false
   },
   {
-   "id": "9782070333301",
-   "isbn13": "9782070333301",
-   "titre": "Le Tyran du Désert",
-   "serie": "Loup Solitaire",
-   "numero": "330",
+   "id": "9782491233068",
+   "isbn13": "9782491233068",
+   "titre": "Un slasher dont vous êtes le héros",
+   "serie": "Non classée",
+   "numero": null,
    "version": "V1",
    "etat": "tres_bon",
-   "avant": 10.19,
-   "apres": 12.01,
-   "pct": 0.179,
+   "avant": 8.05,
+   "apres": 9.48,
+   "pct": 0.178,
    "nature": "annonces",
-   "nb": 17,
+   "nb": 1,
    "recalibre": false
   },
   {
@@ -107,19 +122,19 @@
    "version": "V1",
    "etat": "bon",
    "avant": 17.05,
-   "apres": 14.35,
-   "pct": -0.158,
+   "apres": 14.34,
+   "pct": -0.159,
    "nature": "annonces",
    "nb": 30,
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 7,
+ "nb_grands_mouvements": 8,
  "modele": {
   "actif": false,
-  "n_paires": 328,
-  "gain": 0.007,
+  "n_paires": 327,
+  "gain": 0.01,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.027
+  "rapport_global": 1.025
  }
 }
