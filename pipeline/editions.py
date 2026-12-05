@@ -9,6 +9,8 @@ from pathlib import Path
 
 import requests
 
+import politesse
+
 ROOT = Path(__file__).resolve().parent.parent
 BASE = ROOT / "data" / "processed" / "editions.csv"
 
@@ -168,8 +170,8 @@ def _sru(query, maximum, pause):
     time.sleep(pause)
     params = {"version": "1.2", "operation": "searchRetrieve", "recordSchema": "dublincore",
               "maximumRecords": str(maximum), "query": query}
-    r = requests.get(BNF_URL, params=params, timeout=30,
-                     headers={"User-Agent": "LDVELH-catalogue/0.1 (projet de cote de livres-jeux)"})
+    r = politesse.get(BNF_URL, params=params, timeout=30,
+                      headers={"User-Agent": "LDVELH-catalogue/0.1 (projet de cote de livres-jeux)"})
     r.raise_for_status()
     return ET.fromstring(r.content).findall(".//srw:record", NS)
 

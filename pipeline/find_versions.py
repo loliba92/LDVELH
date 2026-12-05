@@ -22,6 +22,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import editions
+import politesse
 from enrich_bnf import norm, similitude
 
 SORTIE = editions.ROOT / "data" / "processed" / "versions_candidates.csv"
@@ -38,8 +39,8 @@ def nom_famille(auteurs):
 def chercher(titre, famille):
     mots = re.sub(r"[\"'’]", " ", titre).strip()
     q = f'bib.title all "{mots}"' + (f' and bib.author all "{famille}"' if famille else "")
-    r = requests.get(editions.BNF_URL, timeout=40, headers={"User-Agent": "LDVELH-catalogue/0.1"},
-                     params={"version": "1.2", "operation": "searchRetrieve",
+    r = politesse.get(editions.BNF_URL, timeout=40, headers={"User-Agent": "LDVELH-catalogue/0.1"},
+                      params={"version": "1.2", "operation": "searchRetrieve",
                              "recordSchema": "dublincore", "maximumRecords": "30", "query": q})
     r.raise_for_status()
     return ET.fromstring(r.content).iterfind(".//srw:record", NS)

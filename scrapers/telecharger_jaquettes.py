@@ -24,6 +24,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 import editions
+import politesse
 
 DOSSIER = editions.ROOT / "web" / "covers"
 TAILLES = {"small": (320, 76), "medium": (600, 78)}  # largeur en pixels, qualité webp
@@ -53,7 +54,7 @@ def main():
         time.sleep(PAUSE)
         try:
             for taille in ("large", "medium", "small"):   # la plus grande version disponible
-                rep = session.get(r["couverture"].replace("/small/", f"/{taille}/"), timeout=40)
+                rep = politesse.get(r["couverture"].replace("/small/", f"/{taille}/"), session, timeout=40)
                 if rep.status_code == 200 and rep.headers.get("content-type", "").startswith("image"):
                     break
             else:

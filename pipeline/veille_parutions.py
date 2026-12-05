@@ -23,6 +23,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import editions
+import politesse
 import importer_isbn
 
 BASE = "https://www.leslibraires.fr"
@@ -92,7 +93,7 @@ def notices_scriptarium(maximum=50):
     """[{isbn, titre, collection, numero, annee}] des notices de la BnF dont l'éditeur est Scriptarium."""
     out, debut = [], 1
     while True:
-        r = requests.get(editions.BNF_URL, headers=AGENT, timeout=60, params={
+        r = politesse.get(editions.BNF_URL, headers=AGENT, timeout=60, params={
             "version": "1.2", "operation": "searchRetrieve", "recordSchema": "dublincore", "maximumRecords": str(maximum),
             "startRecord": str(debut), "query": 'bib.publisher all "Scriptarium"'})
         r.raise_for_status()
@@ -162,7 +163,7 @@ def parcourir(url, get, pause):
 
 
 def http_get(url, params=None):
-    r = requests.get(url, params=params, headers=AGENT, timeout=60)
+    r = politesse.get(url, params=params, headers=AGENT, timeout=60)
     return r.text if r.status_code == 200 else None
 
 

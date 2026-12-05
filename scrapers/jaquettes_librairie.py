@@ -22,6 +22,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import editions
+import politesse
 from prix_neuf import AGENT, URL
 from telecharger_jaquettes import DOSSIER, TAILLES, enregistrer
 
@@ -60,12 +61,12 @@ def main():
     for r in lignes:
         time.sleep(PAUSE)
         try:
-            f = s.get(URL.format(isbn=r["isbn13"]), timeout=30)
+            f = politesse.get(URL.format(isbn=r["isbn13"]), s, timeout=30)
             adresse = adresse_couverture(f.text) if f.status_code == 200 else None
             if not adresse:
                 sans.append((r["isbn13"], r["titre"]))
                 continue
-            img = s.get(adresse, timeout=40)
+            img = politesse.get(adresse, s, timeout=40)
             if img.status_code != 200 or not img.headers.get("content-type", "").startswith("image"):
                 sans.append((r["isbn13"], r["titre"]))
                 continue
