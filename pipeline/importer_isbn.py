@@ -25,6 +25,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import editions
+import politesse
 from prix_neuf import AGENT, URL
 
 COVERS = editions.ROOT / "web" / "covers"
@@ -67,7 +68,7 @@ def _texte_cellule(t):
 
 def fiche_librairie(isbn, http=requests):
     """Fiche de leslibraires.fr : {titre, annee, pages, editeur, collection} ; None si la fiche n'existe pas."""
-    r = http.get(URL.format(isbn=isbn), headers={"User-Agent": AGENT}, timeout=30, allow_redirects=True)
+    r = politesse.get(URL.format(isbn=isbn), http, headers={"User-Agent": AGENT}, timeout=30, allow_redirects=True)
     if r.status_code == 404:
         return None
     r.raise_for_status()

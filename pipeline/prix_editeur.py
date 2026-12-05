@@ -18,6 +18,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import editions
+import politesse
 
 SORTIE = Path(__file__).resolve().parent.parent / "data" / "processed" / "prix_editeur.csv"
 URL = "https://catalogue.bnf.fr/api/SRU"
@@ -51,7 +52,7 @@ def prix_de_notice(xml_texte):
 
 
 def interroger(isbn, http=requests):
-    r = http.get(URL, params={"version": "1.2", "operation": "searchRetrieve", "query": f'bib.isbn adj "{isbn}"',
+    r = politesse.get(URL, http, params={"version": "1.2", "operation": "searchRetrieve", "query": f'bib.isbn adj "{isbn}"',
                               "recordSchema": "unimarcxchange", "maximumRecords": "5"},
                  headers={"User-Agent": "LDVELH-catalogue/0.1 (projet personnel de cote de livres-jeux)"}, timeout=30)
     r.raise_for_status()

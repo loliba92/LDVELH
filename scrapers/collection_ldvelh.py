@@ -16,6 +16,10 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+import politesse
+
 BASE_URL = 'https://www.collection-ldvelh.fr'
 VERSIONS = ['V1', 'V2', 'V3', 'V4', 'V5']  # « univers » du site (menu « Changer d'Univers »)
 PAUSE = 1.0  # secondes entre deux requêtes, pour ne pas surcharger le site
@@ -62,7 +66,7 @@ FIELDNAMES = ['version', 'titre', 'prix', 'serie', 'rang_serie', 'note', 'numero
 
 def get(session, url):
     time.sleep(PAUSE)
-    response = session.get(url, timeout=60)
+    response = politesse.get(url, session, timeout=60)
     response.raise_for_status()
     return response
 
