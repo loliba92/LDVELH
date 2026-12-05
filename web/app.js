@@ -2455,8 +2455,9 @@
       Object.entries(parEtat).forEach(([cle, liste]) => {
         const pub = b.prix[cle];
         if (!pub) return;
-        (liste || []).forEach(([prix, , lien, origine, vue]) => {
+        (liste || []).forEach(([prix, titre, lien, origine, vue]) => {
           if (OFFRE.vendues && OFFRE.vendues[lien]) return;          // signalée vendue : barrée au Butin, mais plus comptée
+          if (/^Lot de \d+ livres/.test(titre || '') || (OFFRE.lots && OFFRE.lots[lien])) return;          // annonce de lot : pas de carte au Butin, donc pas comptée
           if (origine === 'librairie' && cle === 'convenable') return;
           if (!enLigne(origine) && vue && OFFRE.date_ebay && vue < OFFRE.date_ebay && Math.round((Date.parse(OFFRE.date_ebay) - Date.parse(vue)) / 86400000) > 7) return;          // eBay « plus vue » : gardée sept jours, comme au Butin
           if (prix <= 0.5 * pub && pub - prix >= 3) n += 1;
