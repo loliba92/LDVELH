@@ -626,6 +626,7 @@ def main():
         # Un prix validé vaut le jour de la validation ; ensuite il sert de prix de la veille et converge vers la cible.
         nb_valides += validations.appliquer(p, isbn, valides, args.aujourdhui.isoformat(), {e: veille.get(f"{isbn}|{e}") for e in ETATS},
                                             sans_valide.get(r["version_key"], {}), gains) if isbn else 0
+        etats.reordonner(p)                                        # après le glissement des prix validés : bon état jamais au-dessus du très bon
         image = editions.cle_image(r["id"], isbn)                  # ISBN, ou identifiant simplifié pour une fiche sans ISBN
         ver = f"?v={versions_jaquettes[image]}" if image in versions_jaquettes else ""          # jaquette remplacée depuis le site : adresse neuve, la copie des navigateurs est renouvelée
         petite = f"covers/small/{image}.webp{ver}" if (COVERS / "small" / f"{image}.webp").exists() else None
