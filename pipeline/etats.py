@@ -215,6 +215,18 @@ def lisser_coherence(par_etat):
     return n
 
 
+def reordonner(par_etat):
+    """Dernier contrôle, après les prix validés et leur glissement : le bon état ne dépasse pas le très bon, le convenable ne dépasse pas le bon.
+    L'état trop haut est ramené à la valeur de l'état du dessus. Renvoie le nombre d'états ramenés."""
+    n = 0
+    for bas, haut in (("bon", "tres_bon"), ("convenable", "bon")):
+        b, h = par_etat.get(bas), par_etat.get(haut)
+        if b and h and b.get("prix") and h.get("prix") and b["prix"] > h["prix"]:
+            par_etat[bas] = {**b, "prix": h["prix"], "coherence": True}
+            n += 1
+    return n
+
+
 def rapports_mesures(triplets):
     """triplets : [(convenable, bon, tres_bon)] d'éditions où les trois états ont un prix. Médianes des rapports à titre indicatif."""
     if not triplets:

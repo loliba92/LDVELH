@@ -105,6 +105,25 @@ class TestEtats(unittest.TestCase):
             self.assertEqual(etats.charger_ratios(f)["bon"], 0.7)
 
 
+class TestReordonner(unittest.TestCase):
+    def test_le_bon_etat_est_ramene_au_tres_bon(self):
+        p = {"convenable": {"prix": 6.66}, "bon": {"prix": 12.63, "valide": True}, "tres_bon": {"prix": 11.98}}
+        self.assertEqual(etats.reordonner(p), 1)
+        self.assertEqual((p["convenable"]["prix"], p["bon"]["prix"], p["tres_bon"]["prix"]), (6.66, 11.98, 11.98))
+        self.assertTrue(p["bon"]["coherence"])
+
+    def test_ordre_deja_bon_ou_etat_absent_inchange(self):
+        p = {"bon": {"prix": 5.0}, "tres_bon": {"prix": 9.0}}
+        self.assertEqual(etats.reordonner(p), 0)
+        self.assertEqual(etats.reordonner({"bon": {"prix": 5.0}}), 0)
+        self.assertEqual(p["bon"]["prix"], 5.0)
+
+    def test_le_convenable_suit_quand_le_bon_est_ramene(self):
+        p = {"convenable": {"prix": 11.0}, "bon": {"prix": 12.0}, "tres_bon": {"prix": 9.0}}
+        etats.reordonner(p)
+        self.assertEqual((p["convenable"]["prix"], p["bon"]["prix"]), (9.0, 9.0))
+
+
 class TestDecote(unittest.TestCase):
     def test_la_decote_se_regle_dans_le_fichier(self):
         with tempfile.TemporaryDirectory() as d:
