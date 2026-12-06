@@ -741,7 +741,7 @@
     return `<div class="stats-rc">${resume}<h4 class="stats-titre">Par plateforme</h4><div class="captures-defile">${tabPlat}</div><h4 class="stats-titre">Par tranche de prix</h4><div class="captures-defile">${tabTr}</div></div>`;
   }
   const statsHtml = () => (TOUTES_RC && TOUTES_RC.length ? statsRecues(TOUTES_RC) + (TOUTES_RC.nbAberrantes ? `<p class="sous">${TOUTES_RC.nbAberrantes} annonces à 2 fois le prix du très bon état ou plus sont exclues de ces chiffres.</p>` : '') : '');
-  let dessinerPepites = () => {};
+  let dessinerPepites = () => {}, carteButin = null;          // carteButin : même carte que l'onglet Annonces, posée par initRecues
   function pepites() {
     const lignes = [];
     if (!BUT) return lignes;
@@ -808,7 +808,7 @@
     let etatARestaurer = null, defilementEnAttente = null;
     try { const o = JSON.parse(sessionStorage.getItem('cdh-butin-etat') || 'null'); if (o && Date.now() - o.t < 2 * 3600 * 1000) etatARestaurer = o; sessionStorage.removeItem('cdh-butin-etat'); } catch (e) { /* sans stockage : retour à la liste de départ */ }
     liste.addEventListener('click', (e) => {
-      if (!e.target.closest('a.couv, a.titre')) return;
+      if (!e.target.closest('a.couv, a.titre, a.an-jaq, a.an-titre')) return;
       try {
         sessionStorage.setItem('cdh-butin-etat', JSON.stringify({ t: Date.now(), y: window.scrollY, tri: tri.value, sol: solides.checked, tr: trouver.checked }));
         sessionStorage.setItem('cdh-retour-fiche', 'butin.html#pepites');
@@ -1039,10 +1039,11 @@
         if ([...tri.options].some((x) => x.value === o.tri)) tri.value = o.tri;
         solides.checked = !!o.sol; trouver.checked = !!o.tr; defilementEnAttente = o.y;
       }
-      const sw = souhaits(), toutes = pepites().map((p) => Object.assign(p, { trouver: !!sw[p.ed.id] })).filter((p) => !trouver.checked || p.trouver), sures = toutes.filter((p) => !p.raisons.length), vues = ordonner(solides.checked ? sures : sures.concat(toutes.filter((p) => p.raisons.length)), tri.value);   // solides d'abord, puis à vérifier (chacun trié par économie)
+      const brutes = pepites(), groupes = new Map(); brutes.forEach((p) => { const k = p.ed.isbn + '|' + p.cle; if (!groupes.has(k)) groupes.set(k, []); groupes.get(k).push(p.prix); });
+      const sw = souhaits(), toutes = brutes.map((p) => Object.assign(p, { trouver: !!sw[p.ed.id] })).filter((p) => !trouver.checked || p.trouver), sures = toutes.filter((p) => !p.raisons.length), vues = ordonner(solides.checked ? sures : sures.concat(toutes.filter((p) => p.raisons.length)), tri.value);   // solides d'abord, puis à vérifier (chacun trié par économie)
       etat.textContent = `${toutes.length} bonne${toutes.length > 1 ? 's' : ''} affaire${toutes.length > 1 ? 's' : ''}, dont ${sures.length} sans point à vérifier. Dernier relevé eBay : ${jour(BUT.date_ebay || BUT.date)}.`;
       try { localStorage.setItem('cdh-butin-vu', String(Date.now())); } catch (e) { /* tant pis */ }          // les nouveautés comptées sur l'accueil repartent de zéro
-      liste.innerHTML = vues.length ? '<div class="rayon pp-rayon">' + vues.map(cartePepite).join('') + '</div>' : '<p>Aucune bonne affaire pour ce filtre.</p>';
+      liste.innerHTML = vues.length ? (carteButin ? '<div class="an-grille">' + vues.map((p) => carteButin(p, groupes.get(p.ed.isbn + '|' + p.cle))).join('') + '</div>' : '<div class="rayon pp-rayon">' + vues.map(cartePepite).join('') + '</div>') : '<p>Aucune bonne affaire pour ce filtre.</p>';
       const pane = document.getElementById('pane-pepites');
       if (defilementEnAttente != null && pane && !pane.hidden) { const y = defilementEnAttente; defilementEnAttente = null; requestAnimationFrame(() => window.scrollTo(0, y)); setTimeout(() => window.scrollTo(0, y), 400); }
     };
@@ -1349,6 +1350,44 @@
       const p = liste.querySelector('#rc-plus'); if (!p) return;
       if (limite >= d.vues.length) p.parentElement.remove(); else p.textContent = libelleSuite(limite, d.vues.length);
     };
+    const carteGrilleBase = (a, extra) => {
+      const corr = panneauCorrection(a, true);
+      const info = INFO_ED[a.ed.id] || {}, fiche = `./#fiche=${encodeURIComponent(a.ed.id)}`;
+      const image = info.mini ? `<img src="${esc(info.mini)}" alt="Jaquette de ${esc(a.ed.titre)}" width="320" height="523" loading="lazy" decoding="async">` : `<span class="jaq-vide pp-sans-jaq"><span>${esc(a.ed.titre)}</span></span>`;
+      return `<article class="an-carte${a.butin ? ' rc-butin' : ''}">
+        <a class="an-jaq" href="${fiche}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">${image}${lotBadge(a)}${a.trouver ? '<span class="an-trouver" title="À trouver">★</span>' : ''}</a>
+        <div class="an-verdict">${a.nouveau ? '<span class="an-new">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${a.pub == null ? '<span class="rc-vs">Pas de prix du site</span>' : pastilleVerdict(a.v, VERDICTS[a.v][0], cleRadar(a))}</div>
+        <div class="an-prixlien"><b class="rc-prix">${eur(a.prix)}</b><a class="an-lien" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">Voir l'annonce ↗<span class="sr-only"> (nouvel onglet) : ${esc(a.ed.titre)}</span></a></div>
+        <a class="an-titre" href="${fiche}">${esc(a.ed.titre)}</a>
+        <span class="an-serie">${esc(a.ed.serie)}${a.ed.numero ? ' n° ' + esc(a.ed.numero) : ''}${a.ed.version ? ' · ' + esc(a.ed.version) : ''}</span>
+        ${nbLot(a) ? lotHtml(a).replace('meta pp-lot', 'an-meta an-lot-txt') : ''}
+        ${a.pub != null ? `<span class="an-site">site ${eur(a.pub)} · ${ecartHtml(a)}</span>` : ''}
+        ${barrePrix(a)}
+        <span class="an-meta an-etat">${ABR_ETAT[a.cle]} · ${NOM[a.fam]}${a.partie ? ' · plus vue' : ''}${corr ? '<span class="an-boutons"><button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button></span>' : ''}</span>
+        ${datesHtml(a)}
+        ${extra}
+        ${corr}
+      </article>`;
+    };
+    const carteGrille = (a) => carteGrilleBase(a, '');
+    // Butin : mêmes cartes que l'onglet Annonces, pour les seules annonces du Butin
+    const RADAR_BUTIN = new Map();
+    carteButin = (p, groupe) => {
+      const a = { ed: p.ed, trouver: p.trouver, lib: p.lib, cle: p.cle, prix: p.prix, pub: p.pub, v: verdictDe(p.prix, p.pub), titre: p.titre, lien: p.lien, fam: famille(p.origine), vue: p.vue, partie: p.partie, butin: true, points: p.raisons, aberrant: false,
+        premiere: p.premiere || '', publiee: (BUT.publiees && BUT.publiees[p.lien]) || '' };
+      const f = fraicheurDe(a); a.ageJ = f.jours; a.ageEstime = f.estime; a.nouveau = f.jours != null && !f.estime && f.jours <= 2;
+      const t = (groupe || [a.prix]).slice().sort((x, y) => x - y); a.tous = t;
+      if (t.length > 1) { const m = t.length >> 1; a.lot = { min: t[0], max: t[t.length - 1], med: t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2, n: t.length }; }
+      const k = cleRadar(a); if (k) RADAR_BUTIN.set(k, a);
+      return carteGrilleBase(a, `${p.raisons.length ? `<span class="an-points">À vérifier : ${p.raisons.map(esc).join(' · ')}</span>` : ''}${estNiveau3() ? `<button type="button" class="bouton-lien pp-offrir" data-offrir="${esc(p.ed.id)}|${esc(p.cle)}|${esc(p.lien)}">Offrir</button>` : ''}`);
+    };
+    const listeButin = $('#pp-liste');
+    if (listeButin) listeButin.addEventListener('click', (e) => {
+      const rd = e.target.closest && e.target.closest('.rc-pastille-radar');
+      if (rd) { ouvrirRadar(RADAR_BUTIN.get(rd.dataset.radar)); return; }
+      const corr = e.target.closest && e.target.closest('.corr-bouton');
+      if (corr) { const d = corr.closest('article').querySelector(':scope > .corr-lite'); if (d) { d.open = !d.open; corr.setAttribute('aria-expanded', String(d.open)); } }
+    });
     dessinerRecues = () => {
       if (!ANN) { etatAnnonces(etat); liste.innerHTML = ''; return; }
       const cle = cleRc();
@@ -1422,24 +1461,6 @@
         <span class="rc-ligne2">${a.nouveau ? '<span class="an-new an-new-ligne">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${nbLot(a) ? `<span class="an-lot-ligne" title="Annonce de lot : le prix est la part de ce livre">Lot de ${nbLot(a)} livres${totalLot(a) ? ' · ' + eurLot(totalLot(a)) : ''}</span>` : ''}${ageHtml(a)}${a.trouver ?'<span class="pp-trouver rc-trouver">★ À trouver</span>' : ''}${comparaison(a.prix, a.pub, a.v, a.lot, cleRadar(a))}${thermometre(a)}<span class="rc-src">${NOM[a.fam]}</span><span class="rc-meta">${esc(a.ed.serie)} ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]}${a.partie ? ' · plus vue' : ''}</span><span class="rc-actions">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}<a class="rc-fiche" href="./#fiche=${encodeURIComponent(a.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">Fiche ↗</a></span></span>
         ${corr}
       </article>`;
-      };
-      const carteGrille = (a) => {
-        const corr = panneauCorrection(a, true);
-        const info = INFO_ED[a.ed.id] || {}, fiche = `./#fiche=${encodeURIComponent(a.ed.id)}`;
-        const image = info.mini ? `<img src="${esc(info.mini)}" alt="Jaquette de ${esc(a.ed.titre)}" width="320" height="523" loading="lazy" decoding="async">` : `<span class="jaq-vide pp-sans-jaq"><span>${esc(a.ed.titre)}</span></span>`;
-        return `<article class="an-carte${a.butin ? ' rc-butin' : ''}">
-          <a class="an-jaq" href="${fiche}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">${image}${lotBadge(a)}${a.trouver ? '<span class="an-trouver" title="À trouver">★</span>' : ''}</a>
-          <div class="an-verdict">${a.nouveau ? '<span class="an-new">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${a.pub == null ? '<span class="rc-vs">Pas de prix du site</span>' : pastilleVerdict(a.v, VERDICTS[a.v][0], cleRadar(a))}</div>
-          <div class="an-prixlien"><b class="rc-prix">${eur(a.prix)}</b><a class="an-lien" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">Voir l'annonce ↗<span class="sr-only"> (nouvel onglet) : ${esc(a.ed.titre)}</span></a></div>
-          <a class="an-titre" href="${fiche}">${esc(a.ed.titre)}</a>
-          <span class="an-serie">${esc(a.ed.serie)}${a.ed.numero ? ' n° ' + esc(a.ed.numero) : ''}${a.ed.version ? ' · ' + esc(a.ed.version) : ''}</span>
-          ${nbLot(a) ? lotHtml(a).replace('meta pp-lot', 'an-meta an-lot-txt') : ''}
-          ${a.pub != null ? `<span class="an-site">site ${eur(a.pub)} · ${ecartHtml(a)}</span>` : ''}
-          ${barrePrix(a)}
-          <span class="an-meta an-etat">${ABR_ETAT[a.cle]} · ${NOM[a.fam]}${a.partie ? ' · plus vue' : ''}${corr ? '<span class="an-boutons"><button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button></span>' : ''}</span>
-          ${datesHtml(a)}
-          ${corr}
-        </article>`;
       };
       RADAR.clear(); toutes.forEach((a) => { const k = cleRadar(a); if (k) RADAR.set(k, a); });
       const page = vues.slice(0, limite), carte = modeVue === 'grille' ? carteGrille : carteListe;
@@ -1625,6 +1646,7 @@
   initAnnonces();
   initPepites();
   initRecues();
+  dessinerPepites();          // le Butin reprend la carte des Annonces, posée par initRecues
   initIndice();
   initNav();
   // Couverture : nombre d'annonces par édition et par plateforme, pour voir ce que le bot détecte (niveau 3)
