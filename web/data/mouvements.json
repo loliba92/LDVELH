@@ -1,26 +1,11 @@
 {
  "date": "2026-12-06",
  "precedent": "2026-12-05",
- "nb_comparees": 1560,
- "nb_modifiees": 1319,
+ "nb_comparees": 1557,
+ "nb_modifiees": 1316,
  "mediane_variation": -0.001,
  "nouvelles_cotes": 0,
  "hausses": [
-  {
-   "id": "9782070506941",
-   "isbn13": "9782070506941",
-   "titre": "Retour à la Montagne de Feu",
-   "serie": "Défis Fantastiques",
-   "numero": "717",
-   "version": "V2",
-   "etat": "tres_bon",
-   "avant": 10.15,
-   "apres": 12.47,
-   "pct": 0.229,
-   "nature": "annonces",
-   "nb": 4,
-   "recalibre": false
-  },
   {
    "id": "9782075166836",
    "isbn13": "9782075166836",
@@ -34,6 +19,21 @@
    "pct": 0.203,
    "nature": "prix éditeur",
    "nb": 0,
+   "recalibre": false
+  },
+  {
+   "id": "9782491233068",
+   "isbn13": "9782491233068",
+   "titre": "Un slasher dont vous êtes le héros",
+   "serie": "Non classée",
+   "numero": null,
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 7.98,
+   "apres": 9.42,
+   "pct": 0.18,
+   "nature": "annonces",
+   "nb": 1,
    "recalibre": false
   },
   {
@@ -60,8 +60,8 @@
    "version": "V1",
    "etat": "convenable",
    "avant": 20.74,
-   "apres": 23.0,
-   "pct": 0.109,
+   "apres": 22.99,
+   "pct": 0.108,
    "nature": "archives",
    "nb": 0,
    "recalibre": false
@@ -87,8 +87,8 @@
  "nb_grands_mouvements": 5,
  "modele": {
   "actif": false,
-  "n_paires": 330,
-  "gain": 0.007,
+  "n_paires": 328,
+  "gain": 0.014,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
   "rapport_global": 1.027
  }
