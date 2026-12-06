@@ -2987,8 +2987,8 @@ dialog { border-top: 1px solid var(--line-strong); border-radius: var(--r-carte)
 .corr-lite:not([open]) { margin: 0; padding: 0; border: 0; }
 .corr-lite > summary { display: none; }
 .corr-fait-txt { margin: 0 0 6px; color: var(--ok, #6fcf97); font-weight: 600; }
-.corr-bouton { min-height: 28px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 999px; background: none; color: var(--muted); font: 600 var(--t-xs)/1.6 var(--f-ui); cursor: pointer; white-space: nowrap; }
-.corr-bouton:hover, .corr-bouton[aria-expanded="true"] { color: var(--gold); border-color: var(--gold); }
+.corr-bouton, .vendu-bouton { min-height: 28px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 999px; background: none; color: var(--muted); font: 600 var(--t-xs)/1.6 var(--f-ui); cursor: pointer; white-space: nowrap; }
+.corr-bouton:hover, .vendu-bouton:hover:not(:disabled), .corr-bouton[aria-expanded="true"] { color: var(--gold); border-color: var(--gold); }
 /* Pancarte « Vendu » en travers de la jaquette */
 .an-pancarte { position: absolute; left: -26%; right: -26%; top: 38%; z-index: 1; padding: 4px 0; background: #b3262f; color: #fff; text-align: center; font: 800 .8rem/1.2 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; transform: rotate(-35deg); box-shadow: 0 1px 4px rgba(0, 0, 0, .6); pointer-events: none; }
 
@@ -3047,4 +3047,8 @@ dialog { border-top: 1px solid var(--line-strong); border-radius: var(--r-carte)
 .an-vu { color: var(--muted); }
 .an-carte .an-barre { margin: 4px 0 0; }
 .an-carte { gap: 3px; }
-.an-etat .corr-bouton { min-height: 22px; line-height: 1.4; }
+.an-etat .corr-bouton, .an-etat .vendu-bouton { min-height: 22px; line-height: 1.4; }
+/* Bouton « Vendu » (Zagor) */
+.an-boutons { display: inline-flex; gap: 6px; }
+.an-vendue { opacity: .55; }
+.vendu-bouton:disabled { cursor: default; }
