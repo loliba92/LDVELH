@@ -1204,6 +1204,20 @@
     };
     const ageClasse = (a) => (a.ageJ == null || a.ageEstime ? 'an-age-x' : a.ageJ <= 2 ? 'an-age-vert' : a.ageJ <= 14 ? 'an-age-neutre' : a.ageJ <= 30 ? 'an-age-moyen' : 'an-age-ancien');
     const ageHtml = (a) => `<span class="an-age ${ageClasse(a)}"${a.publiee ? ` title="Publiée le ${esc(new Date(a.publiee + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }))}"` : ''}>${esc(ageTexte(a))}</span>`;
+    // Dates de la carte : « Publiée » (jour de mise en ligne) et « Trouvée » (jour et heure où le site l'a repérée)
+    const jourRelatif = (iso) => {
+      const j = iso.slice(0, 10), n = ecartJours(j);
+      if (n <= 0) return "aujourd'hui";
+      if (n === 1) return 'hier';
+      return new Date(j + 'T12:00:00').toLocaleDateString('fr-FR', Object.assign({ day: 'numeric', month: 'short' }, j.slice(0, 4) === jourParis(new Date()).slice(0, 4) ? {} : { year: '2-digit' }));
+    };
+    const datesHtml = (a) => {
+      const hp = a.premiere && a.premiere.length > 10 && !Number.isNaN(Date.parse(a.premiere));
+      const vu = a.premiere ? (hp ? jourParis(new Date(a.premiere)) : a.premiere.slice(0, 10)) : '';
+      const heure = hp ? ' ' + new Date(a.premiere).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }) : '';
+      const pub = a.publiee ? `<span class="an-age ${ageClasse({ ageJ: a.ageJ, ageEstime: false })}">Publiée ${esc(jourRelatif(a.publiee))}</span>` : '<span class="an-age an-age-x">Publiée : inconnue</span>';
+      return `<span class="an-dates">${pub}${vu ? `<span class="an-vu">Trouvée ${esc(jourRelatif(vu))}${heure}</span>` : ''}</span>`;
+    };
     // Opportunités d'achat (Zagor, onglet Analyse) : annonces assez sous le prix du site pour être revendues avec une marge, frais déduits.
     // Marge nette = revente (part du prix du site) − frais de vente − prix d'achat livré. Revente sur Leboncoin : pas de frais de vente par défaut.
     const PARAMS_OPP_DEFAUT = { vente: 90, frais: 0 };
@@ -1392,6 +1406,7 @@
       </article>`;
       };
       const carteGrille = (a) => {
+        const corr = panneauCorrection(a, true);
         const info = INFO_ED[a.ed.id] || {}, fiche = `./#fiche=${encodeURIComponent(a.ed.id)}`;
         const image = info.mini ? `<img src="${esc(info.mini)}" alt="Jaquette de ${esc(a.ed.titre)}" width="320" height="523" loading="lazy" decoding="async">` : `<span class="jaq-vide pp-sans-jaq"><span>${esc(a.ed.titre)}</span></span>`;
         return `<article class="an-carte${a.butin ? ' rc-butin' : ''}">
@@ -1403,8 +1418,9 @@
           ${nbLot(a) ? lotHtml(a).replace('meta pp-lot', 'an-meta an-lot-txt') : ''}
           ${a.pub != null ? `<span class="an-site">site ${eur(a.pub)} · ${ecartHtml(a)}</span>` : ''}
           ${barrePrix(a)}
-          <span class="an-meta">${ABR_ETAT[a.cle]} · ${NOM[a.fam]} · ${ageHtml(a)}${a.partie ? ' · plus vue' : ''}</span>
-          ${panneauCorrection(a)}
+          <span class="an-meta an-etat">${ABR_ETAT[a.cle]} · ${NOM[a.fam]}${a.partie ? ' · plus vue' : ''}${corr ? '<button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}</span>
+          ${datesHtml(a)}
+          ${corr}
         </article>`;
       };
       RADAR.clear(); toutes.forEach((a) => { const k = cleRadar(a); if (k) RADAR.set(k, a); });

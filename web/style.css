@@ -3040,3 +3040,11 @@ dialog { border-top: 1px solid var(--line-strong); border-radius: var(--r-carte)
   .coll-surimage .ex-etats button { background: var(--bg); }
   .coll-surimage .ex-etats button[aria-pressed="true"] { background: var(--accent); }
 }
+
+/* Annonces : carte compacte, dates de publication et de repérage */
+.an-etat { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.an-dates { display: flex; flex-direction: column; font-size: var(--t-sm); line-height: 1.35; }
+.an-vu { color: var(--muted); white-space: nowrap; }
+.an-carte .an-barre { margin: 4px 0 0; }
+.an-carte { gap: 3px; }
+.an-etat .corr-bouton { min-height: 22px; line-height: 1.4; }
