@@ -246,7 +246,7 @@ RECUES_PANNEAU = '''<div class="rv-pane" id="pane-recues" role="tabpanel" hidden
   <details class="rc-legende">
     <summary>Comment lire une carte ?</summary>
     <p>Sous chaque annonce, la barre montre où se situe son prix parmi les annonces du même livre dans le même état. Chaque trait est une annonce, le point doré est celle-ci, le trait clair plus haut est le prix du site. Le vert est le bas de la fourchette, le rouge le haut.</p>
-    <p>Deux dates par carte. « Publiée » : le jour de mise en ligne de l'annonce, coloré selon son âge (vert : 2 jours ou moins, avec le badge « Nouveau » ; blanc : 3 à 14 jours ; gris : 15 à 30 jours ; rouge pâle : plus de 30 jours, souvent un prix trop haut). « Trouvée » : le jour et l'heure où le site l'a repérée. Quand la publication est inconnue (souvent sur Vinted), la mention « inconnue » s'affiche : « Trouvée » ne dit alors pas si l'annonce est fraîche.</p>
+    <p>Deux dates par carte. « Publiée » : le jour de mise en ligne de l'annonce, coloré selon son âge (vert : 2 jours ou moins, avec le badge « Nouveau » ; blanc : 3 à 14 jours ; gris : 15 à 30 jours ; rouge pâle : plus de 30 jours, souvent un prix trop haut). « Trouvée » : le jour et l'heure où le site l'a repérée. Quand la publication n'est pas connue (souvent sur Vinted), seule la ligne « Vue par le site » s'affiche : elle ne dit pas si l'annonce est fraîche.</p>
   </details>
   <div id="rc-liste"></div>
 </div>'''
