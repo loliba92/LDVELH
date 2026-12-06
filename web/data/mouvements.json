@@ -1,8 +1,8 @@
 {
  "date": "2026-12-06",
  "precedent": "2026-12-05",
- "nb_comparees": 1560,
- "nb_modifiees": 1322,
+ "nb_comparees": 1557,
+ "nb_modifiees": 1329,
  "mediane_variation": -0.001,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -19,6 +19,21 @@
    "pct": 0.203,
    "nature": "prix éditeur",
    "nb": 0,
+   "recalibre": false
+  },
+  {
+   "id": "9782491233068",
+   "isbn13": "9782491233068",
+   "titre": "Un slasher dont vous êtes le héros",
+   "serie": "Non classée",
+   "numero": null,
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 7.98,
+   "apres": 9.42,
+   "pct": 0.18,
+   "nature": "annonces",
+   "nb": 1,
    "recalibre": false
   },
   {
@@ -45,8 +60,8 @@
    "version": "V1",
    "etat": "convenable",
    "avant": 20.74,
-   "apres": 23.0,
-   "pct": 0.109,
+   "apres": 23.02,
+   "pct": 0.11,
    "nature": "archives",
    "nb": 0,
    "recalibre": false
@@ -69,12 +84,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 4,
+ "nb_grands_mouvements": 5,
  "modele": {
   "actif": false,
-  "n_paires": 330,
-  "gain": 0.006,
-  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.024
+  "n_paires": 328,
+  "gain": 0.015,
+  "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
+  "rapport_global": 1.017
  }
 }
