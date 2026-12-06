@@ -1282,7 +1282,7 @@
           <p class="opp-marche">En ligne : ${o.m.n} annonce${o.m.n > 1 ? 's' : ''}${o.m.n > 1 ? ` de ${eur(o.m.bas)} à ${eur(o.m.haut)}` : ''}${o.m.disparues.length ? ` · disparues (vendues ?) : ${o.m.disparues.slice(0, 4).map((x) => eur(x)).join(', ')}` : ''}</p>
           ${o.raison ? `<p class="opp-raison">${esc(o.raison)}</p>` : ''}
           ${panneauCorrection(a)}
-          <p class="opp-bas">${ageHtml(a)} · <a class="opp-lien" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">Voir l'annonce ↗</a></p>
+          <p class="opp-bas">${datesHtml(a, true)} · <a class="opp-lien" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">Voir l'annonce ↗</a></p>
         </article>`;
       }).join('');
       zone.innerHTML = `<section class="opp" aria-label="Opportunités d'achat">
