@@ -1215,8 +1215,10 @@
       const hp = a.premiere && a.premiere.length > 10 && !Number.isNaN(Date.parse(a.premiere));
       const vu = a.premiere ? (hp ? jourParis(new Date(a.premiere)) : a.premiere.slice(0, 10)) : '';
       const heure = hp ? ' ' + new Date(a.premiere).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }) : '';
-      const pub = a.publiee ? `<span class="an-age ${ageClasse({ ageJ: a.ageJ, ageEstime: false })}">Publiée ${esc(jourRelatif(a.publiee))}</span>` : '<span class="an-age an-age-x">Publiée : inconnue</span>';
-      return `<span class="an-dates">${pub}${vu ? `<span class="an-vu">Trouvée ${esc(jourRelatif(vu))}${heure}</span>` : ''}</span>`;
+      const quand = vu ? `${esc(jourRelatif(vu))}${heure}` : '';
+      if (!a.publiee) return quand ? `<span class="an-dates"><span class="an-vu">Vue par le site ${quand}</span></span>` : '';
+      const pub = `<span class="an-age ${ageClasse({ ageJ: a.ageJ, ageEstime: false })}">Publiée ${esc(jourRelatif(a.publiee))}</span>`;
+      return `<span class="an-dates">${pub}${quand ? `<span class="an-vu">Trouvée ${quand}</span>` : ''}</span>`;
     };
     // Opportunités d'achat (Zagor, onglet Analyse) : annonces assez sous le prix du site pour être revendues avec une marge, frais déduits.
     // Marge nette = revente (part du prix du site) − frais de vente − prix d'achat livré. Revente sur Leboncoin : pas de frais de vente par défaut.
