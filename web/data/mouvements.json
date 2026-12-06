@@ -1,8 +1,8 @@
 {
  "date": "2026-12-06",
  "precedent": "2026-12-05",
- "nb_comparees": 1557,
- "nb_modifiees": 1316,
+ "nb_comparees": 1560,
+ "nb_modifiees": 1318,
  "mediane_variation": -0.001,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -22,36 +22,6 @@
    "recalibre": false
   },
   {
-   "id": "9782491233068",
-   "isbn13": "9782491233068",
-   "titre": "Un slasher dont vous êtes le héros",
-   "serie": "Non classée",
-   "numero": null,
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 7.98,
-   "apres": 9.42,
-   "pct": 0.18,
-   "nature": "annonces",
-   "nb": 1,
-   "recalibre": false
-  },
-  {
-   "id": "9782070333837",
-   "isbn13": "9782070333837",
-   "titre": "Les Spectres de l'Angoisse",
-   "serie": "Défis Fantastiques",
-   "numero": "383",
-   "version": "V1",
-   "etat": "bon",
-   "avant": 25.38,
-   "apres": 28.57,
-   "pct": 0.126,
-   "nature": "annonces",
-   "nb": 41,
-   "recalibre": false
-  },
-  {
    "id": "9782070585168",
    "isbn13": "9782070585168",
    "titre": "La Malédiction de Naar",
@@ -60,8 +30,8 @@
    "version": "V1",
    "etat": "convenable",
    "avant": 20.74,
-   "apres": 22.99,
-   "pct": 0.108,
+   "apres": 23.01,
+   "pct": 0.109,
    "nature": "archives",
    "nb": 0,
    "recalibre": false
@@ -84,12 +54,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 5,
+ "nb_grands_mouvements": 3,
  "modele": {
   "actif": false,
-  "n_paires": 328,
-  "gain": 0.014,
-  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.027
+  "n_paires": 329,
+  "gain": 0.016,
+  "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
+  "rapport_global": 1.029
  }
 }
