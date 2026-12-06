@@ -3054,3 +3054,5 @@ dialog { border-top: 1px solid var(--line-strong); border-radius: var(--r-carte)
 .vendu-bouton:disabled { cursor: default; }
 /* Butin : cartes des Annonces */
 .an-carte .pp-offrir { align-self: flex-start; min-height: 22px; padding: 0 9px; border: 1px solid var(--gold); border-radius: 999px; background: none; color: var(--gold); font: 600 var(--t-xs)/1.4 var(--f-ui); text-decoration: none; cursor: pointer; }
+.an-dates-ligne { flex-direction: row; flex-wrap: wrap; gap: 0 6px; }
+.an-dates-ligne .an-age + .an-vu::before { content: '· '; }

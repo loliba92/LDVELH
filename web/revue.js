@@ -697,6 +697,7 @@
     if (!bt) return;
     const bloc = bt.closest('article').querySelector('.corr-ann'), lib = bt.textContent;
     if (!bloc) return;
+    if (!window.confirm('Marquer cette annonce comme vendue ?')) return;
     if (!(window.Relais && window.Relais.actif())) { bt.textContent = 'Reconnectez-vous'; return; }
     bt.disabled = true; bt.textContent = 'Envoi…';
     try {
@@ -1227,14 +1228,14 @@
       if (n === 1) return 'hier';
       return new Date(j + 'T12:00:00').toLocaleDateString('fr-FR', Object.assign({ day: 'numeric', month: 'short' }, j.slice(0, 4) === jourParis(new Date()).slice(0, 4) ? {} : { year: '2-digit' }));
     };
-    const datesHtml = (a) => {
+    const datesHtml = (a, enLigne) => {
       const hp = a.premiere && a.premiere.length > 10 && !Number.isNaN(Date.parse(a.premiere));
       const vu = a.premiere ? (hp ? jourParis(new Date(a.premiere)) : a.premiere.slice(0, 10)) : '';
       const heure = hp ? ' ' + new Date(a.premiere).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }) : '';
       const quand = vu ? `${esc(jourRelatif(vu))}${heure}` : '';
-      if (!a.publiee) return quand ? `<span class="an-dates"><span class="an-vu">Vue par le site ${quand}</span></span>` : '';
+      if (!a.publiee) return quand ? `<span class="an-dates${enLigne ? ' an-dates-ligne' : ''}"><span class="an-vu">Vue par le site ${quand}</span></span>` : '';
       const pub = `<span class="an-age ${ageClasse({ ageJ: a.ageJ, ageEstime: false })}">Publiée ${esc(jourRelatif(a.publiee))}</span>`;
-      return `<span class="an-dates">${pub}${quand ? `<span class="an-vu">Trouvée ${quand}</span>` : ''}</span>`;
+      return `<span class="an-dates${enLigne ? ' an-dates-ligne' : ''}">${pub}${quand ? `<span class="an-vu">Trouvée ${quand}</span>` : ''}</span>`;
     };
     // Opportunités d'achat (Zagor, onglet Analyse) : annonces assez sous le prix du site pour être revendues avec une marge, frais déduits.
     // Marge nette = revente (part du prix du site) − frais de vente − prix d'achat livré. Revente sur Leboncoin : pas de frais de vente par défaut.
@@ -1457,7 +1458,7 @@
         return `<article class="rc-ligne${a.butin ? ' rc-butin' : ''}">
         <a class="rc-titre" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">${esc(a.ed.titre)}<span class="sr-only"> : ouvrir l'annonce (nouvel onglet)</span></a>
         <b class="rc-prix">${eur(a.prix)}</b>
-        <span class="rc-ligne2">${a.nouveau ? '<span class="an-new an-new-ligne">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${nbLot(a) ? `<span class="an-lot-ligne" title="Annonce de lot : le prix est la part de ce livre">Lot de ${nbLot(a)} livres${totalLot(a) ? ' · ' + eurLot(totalLot(a)) : ''}</span>` : ''}${ageHtml(a)}${a.trouver ?'<span class="pp-trouver rc-trouver">★ À trouver</span>' : ''}${comparaison(a.prix, a.pub, a.v, a.lot, cleRadar(a))}${thermometre(a)}<span class="rc-src">${NOM[a.fam]}</span><span class="rc-meta">${esc(a.ed.serie)} ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]}${a.partie ? ' · plus vue' : ''}</span><span class="rc-actions">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}<a class="rc-fiche" href="./#fiche=${encodeURIComponent(a.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">Fiche ↗</a></span></span>
+        <span class="rc-ligne2">${a.nouveau ? '<span class="an-new an-new-ligne">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${nbLot(a) ? `<span class="an-lot-ligne" title="Annonce de lot : le prix est la part de ce livre">Lot de ${nbLot(a)} livres${totalLot(a) ? ' · ' + eurLot(totalLot(a)) : ''}</span>` : ''}${datesHtml(a, true)}${a.trouver ?'<span class="pp-trouver rc-trouver">★ À trouver</span>' : ''}${comparaison(a.prix, a.pub, a.v, a.lot, cleRadar(a))}${thermometre(a)}<span class="rc-src">${NOM[a.fam]}</span><span class="rc-meta">${esc(a.ed.serie)} ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]}${a.partie ? ' · plus vue' : ''}</span><span class="rc-actions">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}<a class="rc-fiche" href="./#fiche=${encodeURIComponent(a.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">Fiche ↗</a></span></span>
         ${corr}
       </article>`;
       };
