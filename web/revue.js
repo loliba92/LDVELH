@@ -692,6 +692,22 @@
     } catch (err) { dire('Envoi impossible : vérifiez votre connexion.'); }
     go.disabled = false;
   });
+  // « Vendu » en un geste (Zagor) : même envoi que « Corriger », statut « vendue », édition inchangée
+  document.addEventListener('click', async (e) => {
+    const bt = e.target.closest && e.target.closest('.vendu-bouton');
+    if (!bt) return;
+    const bloc = bt.closest('article').querySelector('.corr-ann'), lib = bt.textContent;
+    if (!bloc) return;
+    if (!(window.Relais && window.Relais.actif())) { bt.textContent = 'Reconnectez-vous'; return; }
+    bt.disabled = true; bt.textContent = 'Envoi…';
+    try {
+      const r = await lancer('corriger-prix.yml', { corrections: `annonce ; ${bloc.dataset.lien} ; vendue ; ${bloc.dataset.isbn} ; ${bloc.dataset.origine ? ` ; ${bloc.dataset.origine}` : ''}` });
+      if (r.status === 204) { bt.textContent = 'Vendue ✓'; bt.closest('article').classList.add('an-vendue'); return; }
+      bt.title = r.status === 401 || r.status === 403 ? 'Accès refusé ou connexion expirée' : `Échec : ${r.erreur || 'code ' + r.status}`;
+      bt.textContent = 'Échec';
+    } catch (err) { bt.title = 'Envoi impossible : vérifiez votre connexion'; bt.textContent = 'Échec'; }
+    setTimeout(() => { bt.disabled = false; bt.textContent = lib; }, 2500);
+  });
   // Points à vérifier d'une annonce (liste vide si rien à vérifier). Leboncoin et Vinted : le bot a comparé la photo aux jaquettes et n'envoie que les annonces dont
   // l'édition est nette ; l'état est celui du vendeur. eBay trouvée par le titre : photo comparée à la jaquette au relevé, annonce gardée seulement si elle concorde.
   const pointsAVerifier = (origine, suppose) => {
@@ -1403,7 +1419,7 @@
         return `<article class="rc-ligne${a.butin ? ' rc-butin' : ''}">
         <a class="rc-titre" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">${esc(a.ed.titre)}<span class="sr-only"> : ouvrir l'annonce (nouvel onglet)</span></a>
         <b class="rc-prix">${eur(a.prix)}</b>
-        <span class="rc-ligne2">${a.nouveau ? '<span class="an-new an-new-ligne">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${nbLot(a) ? `<span class="an-lot-ligne" title="Annonce de lot : le prix est la part de ce livre">Lot de ${nbLot(a)} livres${totalLot(a) ? ' · ' + eurLot(totalLot(a)) : ''}</span>` : ''}${ageHtml(a)}${a.trouver ?'<span class="pp-trouver rc-trouver">★ À trouver</span>' : ''}${comparaison(a.prix, a.pub, a.v, a.lot, cleRadar(a))}${thermometre(a)}<span class="rc-src">${NOM[a.fam]}</span><span class="rc-meta">${esc(a.ed.serie)} ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]}${a.partie ? ' · plus vue' : ''}</span><span class="rc-actions">${corr ? '<button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}<a class="rc-fiche" href="./#fiche=${encodeURIComponent(a.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">Fiche ↗</a></span></span>
+        <span class="rc-ligne2">${a.nouveau ? '<span class="an-new an-new-ligne">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${nbLot(a) ? `<span class="an-lot-ligne" title="Annonce de lot : le prix est la part de ce livre">Lot de ${nbLot(a)} livres${totalLot(a) ? ' · ' + eurLot(totalLot(a)) : ''}</span>` : ''}${ageHtml(a)}${a.trouver ?'<span class="pp-trouver rc-trouver">★ À trouver</span>' : ''}${comparaison(a.prix, a.pub, a.v, a.lot, cleRadar(a))}${thermometre(a)}<span class="rc-src">${NOM[a.fam]}</span><span class="rc-meta">${esc(a.ed.serie)} ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]}${a.partie ? ' · plus vue' : ''}</span><span class="rc-actions">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}<a class="rc-fiche" href="./#fiche=${encodeURIComponent(a.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">Fiche ↗</a></span></span>
         ${corr}
       </article>`;
       };
@@ -1420,7 +1436,7 @@
           ${nbLot(a) ? lotHtml(a).replace('meta pp-lot', 'an-meta an-lot-txt') : ''}
           ${a.pub != null ? `<span class="an-site">site ${eur(a.pub)} · ${ecartHtml(a)}</span>` : ''}
           ${barrePrix(a)}
-          <span class="an-meta an-etat">${ABR_ETAT[a.cle]} · ${NOM[a.fam]}${a.partie ? ' · plus vue' : ''}${corr ? '<button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}</span>
+          <span class="an-meta an-etat">${ABR_ETAT[a.cle]} · ${NOM[a.fam]}${a.partie ? ' · plus vue' : ''}${corr ? '<span class="an-boutons"><button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button></span>' : ''}</span>
           ${datesHtml(a)}
           ${corr}
         </article>`;
