@@ -42,6 +42,7 @@ window.Compte = (function () {
   }
   // Petites icônes du menu (même trait que la barre d'onglets de la page Vérifier les prix)
   var ICO = {
+    aide: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17h.01"/>',
     collection: '<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16 5l4 1-3 14-4-1z"/>',
     sync: '<path d="M20 11a8 8 0 0 0-14-4M4 5v4h4"/><path d="M4 13a8 8 0 0 0 14 4M20 19v-4h-4"/>',
     demande: '<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 9v6M9 12h6"/>',
@@ -128,7 +129,8 @@ window.Compte = (function () {
     var nom = window.Cloud && window.Cloud.nom();
     if (e.cle === 'deconnecte') {
       return '<p class="compte-nom">Votre compte</p><p class="compte-ligne">' + esc(e.ligne) + '</p>' +
-        '<button type="button" class="bouton" data-compte="connecter">Se connecter avec Google</button>';
+        '<button type="button" class="bouton" data-compte="connecter">Se connecter avec Google</button>' +
+        '<ul class="compte-liste"><li><a href="aide.html">' + ico('aide') + 'Aide</a></li></ul>';
     }
     var h = '<p class="compte-nom">' + esc(nom || 'Compte Google') + niveauBadge() + '</p><p class="compte-ligne" role="status">' + esc(e.ligne) + '</p>';
     if (e.cle === 'reprendre') h += '<button type="button" class="bouton" data-compte="connecter">Reconnecter</button>';
@@ -136,6 +138,7 @@ window.Compte = (function () {
     else if (e.cle === 'choix') h += '<button type="button" class="bouton" data-compte="sync">Choisir maintenant</button>';
     h += '<ul class="compte-liste">' +
       '<li><a href="communaute.html">' + ico('equipe') + 'Communauté</a></li>' +
+      '<li><a href="aide.html">' + ico('aide') + 'Aide</a></li>' +
       (role === 'admin' || role === 'superadmin' ? '<li><a href="butin.html">' + ico('butin') + 'Butins et Annonces</a></li>' : '') +
       (role === 'admin' || role === 'superadmin' ? '<li><a href="ajouter.html">' + ico('demande') + 'Ajouter des livres</a></li>' : '') +
       (role === 'admin' || role === 'superadmin' ? '<li><a href="evolutions.html">' + ico('butin') + 'Évolutions des prix</a></li>' : '') +

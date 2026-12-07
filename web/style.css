@@ -3116,3 +3116,20 @@ dialog { border-top: 1px solid var(--line-strong); border-radius: var(--r-carte)
 .faq-fin { margin: 40px 0 10px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-carte); background: var(--surface); }
 .page .faq-fin h2 { margin-top: 0; font-size: var(--t-lg); }
 .faq-q mark { background: var(--accent-soft); color: inherit; border-radius: 3px; }
+
+/* Lien « Aide » du menu du haut : texte sur ordinateur, bouton rond « ? » sur téléphone */
+.menu a.menu-aide { display: inline-flex; align-items: center; gap: 6px; }
+.menu a.menu-aide svg { flex: none; }
+@media (max-width: 700px) {
+  .menu a.menu-aide { display: inline-flex; justify-content: center; width: 40px; height: 40px; padding: 0; margin-right: 6px; border: 1.5px solid var(--line-strong); border-radius: 999px; color: var(--gold); }
+  .menu a.menu-aide svg { width: 20px; height: 20px; }
+  .menu a.menu-aide span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 700px) {
+  .menu a.menu-cafe { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .menu a.menu-cafe span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 701px) {
+  .menu:has(.menu-butin:not([hidden])) a.menu-aide { padding: 8px 9px; }
+  .menu:has(.menu-butin:not([hidden])) a.menu-aide span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
