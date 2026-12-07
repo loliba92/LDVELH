@@ -4,6 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from PIL import Image
+
 import nouvelle
 
 
@@ -54,6 +56,22 @@ class TestNouvelle(unittest.TestCase):
         for fond in nouvelle.FONDS:
             grande, vignette = nouvelle.images("Un titre assez long pour passer sur plusieurs lignes dans l'image", "Une phrase de présentation de la nouvelle.", fond)
             self.assertEqual((grande.size, vignette.size), ((1200, 630), (640, 360)), fond)
+
+    def test_image_fournie_remplace_l_illustration_et_est_recadree(self):
+        with tempfile.TemporaryDirectory() as d:
+            source = Path(d) / "logo.png"
+            Image.new("RGB", (1000, 1000), (200, 30, 30)).save(source)
+            grande, vignette = nouvelle.images("Titre", "Phrase.", "golem", str(source))
+            self.assertEqual((grande.size, vignette.size), ((1200, 630), (640, 360)))
+            self.assertEqual(grande.getpixel((600, 315)), (200, 30, 30))
+
+    def test_image_illisible_refusee(self):
+        with tempfile.TemporaryDirectory() as d:
+            faux = Path(d) / "faux.jpg"
+            faux.write_text("pas une image")
+            e = nouvelle.verifier("T", "P", "X", "2026-12-07", "golem", "t", str(faux))
+            self.assertEqual(len(e), 1)
+            self.assertEqual(nouvelle.verifier("T", "P", "X", "2026-12-07", "golem", "t"), [])
 
     def test_apercu_n_ecrit_que_les_images(self):
         with tempfile.TemporaryDirectory() as d:
