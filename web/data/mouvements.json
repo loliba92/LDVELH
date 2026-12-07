@@ -4,7 +4,7 @@
  "nb_comparees": 1557,
  "nb_modifiees": 1317,
  "mediane_variation": -0.001,
- "nouvelles_cotes": 3,
+ "nouvelles_cotes": 0,
  "hausses": [
   {
    "id": "9782070511990",
@@ -20,15 +20,30 @@
    "nature": "archives",
    "nb": 0,
    "recalibre": false
+  },
+  {
+   "id": "9782070506903",
+   "isbn13": "9782070506903",
+   "titre": "Le Combat des Loups",
+   "serie": "Loup Solitaire",
+   "numero": "720",
+   "version": "V2",
+   "etat": "bon",
+   "avant": 6.78,
+   "apres": 7.48,
+   "pct": 0.103,
+   "nature": "annonces",
+   "nb": 15,
+   "recalibre": false
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 1,
+ "nb_grands_mouvements": 2,
  "modele": {
   "actif": false,
-  "n_paires": 331,
-  "gain": 0.013,
-  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.021
+  "n_paires": 329,
+  "gain": 0.016,
+  "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
+  "rapport_global": 1.023
  }
 }
