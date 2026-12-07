@@ -740,7 +740,7 @@
     const tabTr = `<table class="captures-table"><caption class="sr-only">Statistiques par tranche de prix</caption>${tete(['Tranche', 'Annonces', 'Pépites', 'Part de pépites'])}<tbody>${tranches.map((g) => ligne(g, (x) => `<td>${x.n}</td><td>${x.pep}</td><td>${pct(x.n ? x.pep / x.n : null)}</td>`)).join('')}</tbody></table>`;
     return `<div class="stats-rc">${resume}<h4 class="stats-titre">Par plateforme</h4><div class="captures-defile">${tabPlat}</div><h4 class="stats-titre">Par tranche de prix</h4><div class="captures-defile">${tabTr}</div></div>`;
   }
-  const statsHtml = () => (TOUTES_RC && TOUTES_RC.length ? statsRecues(TOUTES_RC) + (TOUTES_RC.nbAberrantes ? `<p class="sous">${TOUTES_RC.nbAberrantes} annonces à 2 fois le prix du très bon état ou plus sont exclues de ces chiffres.</p>` : '') : '');
+  const statsHtml = () => (TOUTES_RC && TOUTES_RC.length ? statsRecues(TOUTES_RC) + (TOUTES_RC.nbAberrantes ? `<p class="sous">Sans les ${TOUTES_RC.nbAberrantes} annonces hors de prix.</p>` : '') : '');
   let dessinerPepites = () => {}, carteButin = null;          // carteButin : même carte que l'onglet Annonces, posée par initRecues
   function pepites() {
     const lignes = [];
@@ -946,7 +946,7 @@
       const c = BUT && BUT.captures;
       if (!zones.length || !BUT) return;
       if (!estNiveau3()) { zones.forEach((z) => { z.innerHTML = ''; }); return; }
-      if (!c || !c.jours) { zones.forEach((z) => { z.innerHTML = '<p class="sous">Annonces captées par jour : le premier comptage arrive au prochain relevé (dans l\'heure).</p>'; }); return; }
+      if (!c || !c.jours) { zones.forEach((z) => { z.innerHTML = '<p class="sous">Pas encore de comptage.</p>'; }); return; }
       const nbSrc = (v) => SOURCES_CAPT.reduce((t, [src]) => t + (v[src] || 0), 0);
       const cleJour = (k) => new Date(Date.now() - k * 86400000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
       // Du 25 octobre à hier (15 jours au plus) pour les moyennes ; le jour en cours s'ajoute au graphique et au tableau, sans entrer dans les moyennes
@@ -986,12 +986,11 @@
       const horaires = courbesHoraires(c.heures, Date.now());
       const html = `<section class="captures" aria-label="Annonces captées par jour">
         <p class="cp-bilan"><b>${somme(complets)}</b> annonces en ${m} jours · <b>${fmt1(moy(complets))}</b> par jour en moyenne</p>
-        <p class="cp-bilan cp-jour">${aujourdhui ? `Aujourd'hui, à cette heure : <b>${nbSrc(aujourdhui.v)}</b> annonce${nbSrc(aujourdhui.v) > 1 ? 's' : ''} <span class="sous">(jour en cours, non compté dans les moyennes)</span>` : `Aujourd'hui : <span class="sous">pas encore compté, le premier comptage arrive au prochain relevé.</span>`}</p>
+        <p class="cp-bilan cp-jour">${aujourdhui ? `Aujourd'hui, à cette heure : <b>${nbSrc(aujourdhui.v)}</b> annonce${nbSrc(aujourdhui.v) > 1 ? 's' : ''}` : `Aujourd'hui : <span class="sous">pas encore compté.</span>`}</p>
         <ul class="cp-legende">${SOURCES_CAPT.map(([src, nom]) => `<li><span class="cp-pastille cp-${src}" aria-hidden="true"></span>${nom} <b>${somme(complets, src)}</b>${debutSource(src)}</li>`).join('')}</ul>
-        <p class="cp-tendance">${pTotal == null ? `Tendance : ${verdictEvol(pTotal)}.` : `<b class="${pTotal >= 0.1 ? 'cp-hausse' : pTotal <= -0.1 ? 'cp-baisse' : ''}">${texteEvol(pTotal)}</b> : ${verdictEvol(pTotal)}.`}
-          ${tendanceOk ? `<span class="sous">${moitie} derniers jours : ${fmt1(moy(recents))} par jour. ${moitie} jours d'avant : ${fmt1(moy(avant))} par jour.</span>` : ''}</p>
+        <p class="cp-tendance">${pTotal == null ? `Tendance : ${verdictEvol(pTotal)}.` : `<b class="${pTotal >= 0.1 ? 'cp-hausse' : pTotal <= -0.1 ? 'cp-baisse' : ''}">${texteEvol(pTotal)}</b> : ${verdictEvol(pTotal)}.`}</p>
         <div class="cp-cadre">${svgCaptures(jours, c.depuis, largeur)}<div class="cp-bulle" hidden></div></div>
-        <p class="sous">Annonces nouvelles, comptées le jour où elles apparaissent. ${aujourdhui ? " Le dernier point (pointillé, creux) est le jour en cours : il n'est pas fini." : ''}${estimes ? ` Comptage commencé le ${esc(depuis)} : les jours d'avant sont estimés (pointillés).` : ''}${ecartes.length ? ` ${ecartes.length > 1 ? 'Jours écartés' : 'Jour écarté'} des graphiques et des moyennes (comptage anormal) : ${ecartes.map((j) => esc(jourCourtCapt(j.cle))).join(', ')}. ${ecartes.length > 1 ? 'Ils restent' : 'Il reste'} dans le tableau.` : ''}</p>
+        <p class="sous">Nouvelles annonces par jour.${aujourdhui || estimes ? ' Pointillés : jour en cours ou estimé.' : ''}</p>
         <p class="sous cp-titre-total">Cumul depuis 5 h, au fil de la journée (heure de Paris)</p>
         <p class="sous cp-legende-h"><span class="cp-h-l cp-h-jour"></span>aujourd'hui <span class="cp-h-l cp-h-veille"></span>hier <span class="cp-h-l cp-h-moy"></span>moyenne de ${horaires.nbAutres} jour${horaires.nbAutres > 1 ? 's' : ''} précédent${horaires.nbAutres > 1 ? 's' : ''}</p>
         <div class="cp-cadre">${svgHoraire(horaires, largeur)}</div>
@@ -1041,7 +1040,7 @@
       }
       const brutes = pepites(), groupes = new Map(); brutes.forEach((p) => { const k = p.ed.isbn + '|' + p.cle; if (!groupes.has(k)) groupes.set(k, []); groupes.get(k).push(p.prix); });
       const sw = souhaits(), toutes = brutes.map((p) => Object.assign(p, { trouver: !!sw[p.ed.id] })).filter((p) => !trouver.checked || p.trouver), sures = toutes.filter((p) => !p.raisons.length), vues = ordonner(solides.checked ? sures : sures.concat(toutes.filter((p) => p.raisons.length)), tri.value);   // solides d'abord, puis à vérifier (chacun trié par économie)
-      etat.textContent = `${toutes.length} bonne${toutes.length > 1 ? 's' : ''} affaire${toutes.length > 1 ? 's' : ''}, dont ${sures.length} sans point à vérifier. Dernier relevé eBay : ${jour(BUT.date_ebay || BUT.date)}.`;
+      etat.textContent = `${toutes.length} bonne${toutes.length > 1 ? 's' : ''} affaire${toutes.length > 1 ? 's' : ''} · mis à jour le ${jour(BUT.date)}`;
       try { localStorage.setItem('cdh-butin-vu', String(Date.now())); } catch (e) { /* tant pis */ }          // les nouveautés comptées sur l'accueil repartent de zéro
       liste.innerHTML = vues.length ? (carteButin ? '<div class="an-grille">' + vues.map((p) => carteButin(p, groupes.get(p.ed.isbn + '|' + p.cle))).join('') + '</div>' : '<div class="rayon pp-rayon">' + vues.map(cartePepite).join('') + '</div>') : '<p>Aucune bonne affaire pour ce filtre.</p>';
       const pane = document.getElementById('pane-pepites');
@@ -1286,9 +1285,9 @@
         </article>`;
       }).join('');
       zone.innerHTML = `<section class="opp" aria-label="Opportunités d'achat">
-        <p class="sous">Annonces assez sous le prix du site pour être revendues avec au moins 5 € de marge nette et 25 % de rendement. Triées par marge, la fiabilité compte : une marge énorme est souvent une erreur d'édition ou d'état.</p>
+        <p class="sous">À acheter pour revendre, avec au moins 5 € de marge. Une marge énorme cache souvent une erreur.</p>
         <div class="opp-params"><label>Revente à <input type="number" id="opp-vente" min="10" max="150" step="1" value="${paramsOpp.vente}" inputmode="numeric"> % du prix du site</label><label>Frais de vente <input type="number" id="opp-frais" min="0" max="50" step="0.5" value="${paramsOpp.frais}" inputmode="decimal"> €</label></div>
-        <p class="sous opp-bilan"><b>${liste.length}</b> opportunité${liste.length > 1 ? 's' : ''}, dont <b>${hautes}</b> de fiabilité haute${liste.length > nbOppAffichees ? ` · ${nbOppAffichees} affichées` : ''}. Prix demandés (pas des ventes) : la cote a ses marges d'erreur.</p>
+        <p class="sous opp-bilan"><b>${liste.length}</b> opportunité${liste.length > 1 ? 's' : ''}, dont <b>${hautes}</b> très fiable${hautes > 1 ? 's' : ''}.</p>
         <div class="opp-liste">${cartes || '<p class="sous">Aucune opportunité avec ces hypothèses.</p>'}</div>
         ${liste.length > nbOppAffichees ? '<p><button type="button" class="bouton bouton-clair" id="opp-plus">Afficher plus</button></p>' : ''}
       </section>`;
@@ -1450,9 +1449,7 @@
       if (effacerRc) effacerRc.hidden = !(dansPlus || (aberrRc && aberrRc.checked) || (verifRc && verifRc.checked) || periode !== 'tout' || trouverRc.checked || (pepRc && pepRc.checked) || (bonRc && bonRc.checked) || (sansRc && sansRc.checked));
       const nbAbs = toutes.filter((a) => a.aberrant).length;
       const lbl = $('#rc-aberr-nb'); if (lbl) lbl.textContent = nbAbs ? `(${nbAbs})` : '';
-      // En ligne : même règle que le chiffre de l'accueil (ni annonces eBay « plus vues », ni lignes de lots, ni offres de revendeurs)
-      const nbEnLigne = toutes.filter((a) => !a.partie && !/^Lot de /.test(a.titre) && !Object.hasOwn(REVENDEURS, a.fam)).length;
-      etat.textContent = `${vues.length} annonce${vues.length > 1 ? 's affichées' : ' affichée'} sur ${toutes.length} retenues (dont ${nbEnLigne} en ligne, comme sur l'accueil)${nbAbs ? (aberrRc && aberrRc.checked ? ` (${nbAbs} masquées : prix à 2 fois le très bon état ou plus)` : ` ; ${nbAbs} exclue${nbAbs > 1 ? 's' : ''} de la cote (prix à 2 fois le très bon état ou plus)`) : ''}. Dernier relevé eBay : ${jour(ANN.date_ebay || ANN.date)}.`;
+      etat.textContent = `Mis à jour le ${jour(ANN.date)}`;
       const carteListe = (a) => {
         const corr = panneauCorrection(a, true);
         return `<article class="rc-ligne${a.butin ? ' rc-butin' : ''}">
@@ -1704,9 +1701,9 @@
       const nb = jours.length;
       return `<div class="val">
         <h3 class="couv-titre">Validation des annonces</h3>
-        <p class="sous">Part des annonces dont l'édition est établie dès la liste de recherche (étape 1), après ouverture de la page (étape 2, Vinted seulement), ou pas encore établie.</p>
+        <p class="sous">Édition reconnue dès la recherche (étape 1), à l'ouverture de l'annonce (étape 2), ou pas encore.</p>
         <div class="couv-choix" role="group" aria-label="Période de la validation">${pill(PERIODES_V, periodeV, 'pv')}</div>
-        ${nb ? `<ul class="val-liste">${lignes.join('')}</ul><p class="sous">${nb} jour${nb > 1 ? 's' : ''} compté${nb > 1 ? 's' : ''} sur ${periodeV}. Les jours d'avant la première mesure ne sont pas comptés.</p>` : "<p class=\"sous\">Pas encore de comptage : il apparaîtra après le prochain relevé du bot.</p>"}
+        ${nb ? `<ul class="val-liste">${lignes.join('')}</ul><p class="sous">Sur ${nb} jour${nb > 1 ? 's' : ''}.</p>` : "<p class=\"sous\">Pas encore de comptage.</p>"}
       </div>`;
     }
     redessinerCouv = () => {
@@ -1728,12 +1725,10 @@
       zone.innerHTML = `<section class="couv" aria-label="Annonces par édition">
         ${blocValidation(pill)}
         <h3 class="couv-titre">Annonces par édition</h3>
-        <p class="sous">Nombre d'annonces par édition (un ISBN). Les éditions sans annonce sont celles que le bot ne détecte pas.</p>
         <div class="couv-choix" role="group" aria-label="Plateforme">${pill(PLATEFORMES, plateforme, 'pf')}</div>
         <div class="couv-choix" role="group" aria-label="Période">${pill(PERIODES, periode, 'pe')}</div>
         <p class="cp-bilan"><b>${avec}</b> éditions sur ${total} ont au moins une annonce (${total ? Math.round(100 * avec / total) : 0} %) · <b>${sans}</b> sans annonce</p>
         <ul class="couv-barres" aria-label="Nombre d'éditions selon leur nombre d'annonces">${tranches.map((t) => `<li><span class="couv-lib">${t.lib}</span><span class="couv-barre"><i style="width:${t.n ? Math.max(2, Math.round(100 * t.n / maxi)) : 0}%;background:${couleur}"></i></span><b>${t.n}</b></li>`).join('')}</ul>
-        <p class="sous">${periode ? 'Nouvelles : annonces vues pour la première fois sur la période.' : 'Annonces retenues par le dernier relevé, y compris celles qui ne sont plus vues.'} Un lot compte pour chacun de ses livres.</p>
         <h3 class="couv-titre">Éditions sans annonce (${sans}) <span class="sous">classées par cote</span></h3>
         ${sans ? `<ul class="couv-liste">${absentes.slice(0, affichees).map(ligneEd).join('')}</ul>${absentes.length > affichees ? `<button type="button" class="bouton bouton-clair" data-suite>Voir les ${absentes.length - affichees} autres</button>` : ''}` : '<p class="sous">Toutes les éditions ont au moins une annonce.</p>'}
       </section>`;
