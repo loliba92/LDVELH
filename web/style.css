@@ -3125,3 +3125,11 @@ dialog { border-top: 1px solid var(--line-strong); border-radius: var(--r-carte)
   .menu a.menu-aide svg { width: 20px; height: 20px; }
   .menu a.menu-aide span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+@media (max-width: 700px) {
+  .menu a.menu-cafe { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .menu a.menu-cafe span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 701px) {
+  .menu:has(.menu-butin:not([hidden])) a.menu-aide { padding: 8px 9px; }
+  .menu:has(.menu-butin:not([hidden])) a.menu-aide span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
