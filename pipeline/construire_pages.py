@@ -10,6 +10,7 @@ import json
 import re
 from pathlib import Path
 
+import aide
 import pages_livres
 
 WEB = Path(__file__).resolve().parent.parent / "web"
@@ -49,6 +50,8 @@ PAGES = {
                        "Un outil de collectionneur : tenir sa collection à jour, la suivre dans le temps et trouver les livres qui manquent. Les prix ne sont que des repères."),
     "confidentialite.html": ("Confidentialité", "Confidentialité · La Cote du Héros",
                              "Ce que La Cote du Héros garde de vous : rien sans compte ; avec un compte Google, votre collection est enregistrée dans votre propre Drive et vos notes dans le service du site."),
+    "aide.html": ("Aide", "Aide et questions fréquentes · La Cote du Héros",
+                  "Questions fréquentes : chercher un livre, comprendre les prix, tenir sa collection, trouver les bonnes affaires."),
     "contact.html": ("Contact", "Contact · La Cote du Héros",
                      "Écrire à La Cote du Héros : une question, une erreur à signaler, un prix constaté, une idée ou un partenariat."),
     "communaute.html": ("Communauté", "Communauté · La Cote du Héros",
@@ -132,6 +135,7 @@ PIED_LIENS = '''<nav class="pied-liens" aria-label="Informations">
       <a href="livre/">Tous les livres</a>
       <a href="confidentialite.html">Confidentialité</a>
       <a href="mentions-legales.html">Mentions légales</a>
+      <a href="aide.html">Aide</a>
       <a href="contact.html">Contact</a>
     </nav>'''
 
@@ -367,6 +371,7 @@ def _version():          # même numéro que le service worker : les scripts cha
 
 V = _version()
 SCRIPT_PAGE = {"contact.html": '\n<script src="contact.js"></script>',
+               "aide.html": '\n<script src="aide.js?v=' + V + '"></script>',
                "revue-prix.html": '\n<script src="acces.js?v=' + V + '"></script>\n<script src="revue.js?v=' + V + '"></script>',
                "equipe.html": '\n<script src="acces.js?v=' + V + '"></script>\n<script src="equipe.js?v=' + V + '"></script>',
                "evolutions.html": '\n<script src="acces.js"></script>',
@@ -961,7 +966,7 @@ def main():
     (WEB / "collection.html").write_text(variante(page_collection(index_html)), encoding="utf-8")
     print("écrit : collection.html")
     for nom, corps in (("le-projet.html", LE_PROJET), ("confidentialite.html", CONFIDENTIALITE), ("mentions-legales.html", MENTIONS),
-                       ("evolutions.html", corps_evolutions()), ("revue-prix.html", _revue_prix()), ("ajouter.html", AJOUTER), ("butin.html", _butin()), ("equipe.html", EQUIPE), ("contact.html", CONTACT)):
+                       ("evolutions.html", corps_evolutions()), ("revue-prix.html", _revue_prix()), ("ajouter.html", AJOUTER), ("butin.html", _butin()), ("equipe.html", EQUIPE), ("contact.html", CONTACT), ("aide.html", aide.corps())):
         (WEB / nom).write_text(variante(page(nom, corps)), encoding="utf-8")
         print("écrit :", nom)
     n = pages_livres.ecrire(WEB, {"bandeau": BANDEAU, "entete": entete("livre"), "pied": PIED_LIENS, "barre": barre("livre"),
