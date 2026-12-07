@@ -2,9 +2,9 @@
  "date": "2026-12-07",
  "precedent": "2026-12-06",
  "nb_comparees": 1557,
- "nb_modifiees": 1317,
+ "nb_modifiees": 1321,
  "mediane_variation": -0.001,
- "nouvelles_cotes": 3,
+ "nouvelles_cotes": 0,
  "hausses": [
   {
    "id": "9782070506903",
@@ -52,13 +52,29 @@
    "recalibre": false
   }
  ],
- "baisses": [],
- "nb_grands_mouvements": 3,
+ "baisses": [
+  {
+   "id": "9782070574926",
+   "isbn13": "9782070574926",
+   "titre": "La Traversée Infernale",
+   "serie": "Loup Solitaire",
+   "numero": "291",
+   "version": "V3",
+   "etat": "bon",
+   "avant": 7.09,
+   "apres": 6.21,
+   "pct": -0.124,
+   "nature": "annonces",
+   "nb": 21,
+   "recalibre": false
+  }
+ ],
+ "nb_grands_mouvements": 4,
  "modele": {
   "actif": false,
-  "n_paires": 332,
-  "gain": 0.007,
-  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.027
+  "n_paires": 330,
+  "gain": 0.016,
+  "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
+  "rapport_global": 1.022
  }
 }
