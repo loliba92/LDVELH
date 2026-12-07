@@ -360,7 +360,7 @@ def page_index(livres, frag):
 '''
 
 
-PAGES_PUBLIQUES = ["", "le-projet.html", "communaute.html", "contact.html", "confidentialite.html"]
+PAGES_PUBLIQUES = ["", "le-projet.html", "communaute.html", "aide.html", "contact.html", "confidentialite.html"]
 
 
 def plan_du_site(livres):
