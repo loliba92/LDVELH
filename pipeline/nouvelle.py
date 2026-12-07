@@ -1,10 +1,11 @@
 """Nouvelle du site, de l'idée à la publication : page, images, carte de la Communauté et flux RSS.
 
-Usage : python pipeline/nouvelle.py --titre "…" --phrase "…" --texte "…" [--texte-facebook "…"] [--description "…"] [--fond dragon-rouge] [--date AAAA-MM-JJ] [--slug mon-article] [--apercu DOSSIER]
+Usage : python pipeline/nouvelle.py --titre "…" --phrase "…" --texte "…" [--texte-facebook "…"] [--description "…"] [--fond dragon-rouge] [--image FICHIER] [--date AAAA-MM-JJ] [--slug mon-article] [--apercu DOSSIER]
 Chaque option se lit aussi dans la variable d'environnement NOUVELLE_<OPTION> (titre, phrase, texte, texte_facebook, description, fond, date, slug). Depuis le site : le Zagor remplit le formulaire de la page Communauté, le service technique lance .github/workflows/nouvelle.yml, qui passe les champs par ces variables d'environnement.
 
 Écrit : web/<slug>.html, web/images/<slug>.webp, web/data/communaute/<slug>-partage.jpg et <slug>.jpg, une entrée en tête de web/data/communaute.json,
 puis reconstruit web/nouvelles.xml (pipeline/flux_nouvelles.py). Avec --apercu, seules les trois images sont écrites, dans le dossier donné.
+Avec --image, le fichier donné (JPEG, PNG ou WebP) remplace l'illustration générée : recadré à 1 200 × 630 et à 640 × 360, sans titre ni phrase écrits dessus.
 Texte de l'article : paragraphes séparés par une ligne vide ; « ## Titre » ; lignes « - puce » ou « 1. étape » ; **gras** ; [texte](adresse).
 Aucune demande à un site distant.
 """
@@ -23,7 +24,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 RACINE = Path(__file__).resolve().parent.parent
 WEB = RACINE / "web"
@@ -169,8 +170,12 @@ def affiche(titre, phrase, fond, taille=(1200, 630)):
     return Image.alpha_composite(im, cadre).convert("RGB")
 
 
-def images(titre, phrase, fond):
-    """(grande image 1 200 × 630, vignette de la carte 640 × 360)."""
+def images(titre, phrase, fond, image=None):
+    """(grande image 1 200 × 630, vignette de la carte 640 × 360). Avec `image` (chemin d'un fichier), l'image fournie, recadrée au centre."""
+    if image:
+        with Image.open(image) as f:
+            source = f.convert("RGB")
+        return ImageOps.fit(source, (1200, 630), Image.LANCZOS), ImageOps.fit(source, (640, 360), Image.LANCZOS)
     return affiche(titre, phrase, fond, (1200, 630)), affiche(titre, phrase, fond, (1280, 720)).resize((640, 360), Image.LANCZOS)
 
 
@@ -233,8 +238,14 @@ def ajouter_entree(liste, entree):
     return [entree] + list(liste)
 
 
-def verifier(titre, phrase, texte, jour, fond, slug):
+def verifier(titre, phrase, texte, jour, fond, slug, image=""):
     erreurs = []
+    if image:
+        try:
+            with Image.open(image) as f:
+                f.verify()
+        except (OSError, ValueError):
+            erreurs.append(f"image illisible « {image} »")
     if not titre.strip():
         erreurs.append("le titre est vide")
     if not phrase.strip():
@@ -252,14 +263,14 @@ def verifier(titre, phrase, texte, jour, fond, slug):
     return erreurs
 
 
-def creer(titre, phrase, texte, fond=FOND_PAR_DEFAUT, jour=None, slug="", description="", texte_facebook="", apercu=None):
+def creer(titre, phrase, texte, fond=FOND_PAR_DEFAUT, jour=None, slug="", description="", texte_facebook="", apercu=None, image=""):
     """Écrit tous les fichiers de la nouvelle ; renvoie la liste des chemins écrits (relatifs à la racine du dépôt)."""
     jour = jour or date.today().isoformat()
     slug = identifiant(slug or titre)
-    erreurs = verifier(titre, phrase, texte, jour, fond, slug)
+    erreurs = verifier(titre, phrase, texte, jour, fond, slug, image)
     if erreurs:
         raise ValueError("Nouvelle refusée : " + " ; ".join(erreurs))
-    grande, vignette = images(titre, phrase, fond)
+    grande, vignette = images(titre, phrase, fond, image or None)
     if apercu:
         dossier = Path(apercu)
         dossier.mkdir(parents=True, exist_ok=True)
@@ -269,7 +280,7 @@ def creer(titre, phrase, texte, fond=FOND_PAR_DEFAUT, jour=None, slug="", descri
     if (WEB / f"{slug}.html").exists():
         raise ValueError(f"Cette page existe déjà : web/{slug}.html")
     description = (description or phrase).strip()
-    alt = f"{titre} : {FONDS[fond][2].lower()}"
+    alt = titre.strip() if image else f"{titre} : {FONDS[fond][2].lower()}"
     liste = json.loads(COMMUNAUTE.read_text(encoding="utf-8"))
     entree = {"nom": titre.strip(), "adresse": f"{BASE}{slug}.html", "description": description, "texte_flux": (texte_facebook or f"{titre.strip()}\n\n{description}").strip(),
               "image": f"data/communaute/{slug}.jpg", "image_flux": f"data/communaute/{slug}-partage.jpg", "date": jour}
@@ -315,7 +326,7 @@ def images_guide_du_mois(jour=None, dossier=None):
 
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    for nom in ("titre", "phrase", "texte", "texte_facebook", "description", "fond", "date", "slug", "apercu"):
+    for nom in ("titre", "phrase", "texte", "texte_facebook", "description", "fond", "image", "date", "slug", "apercu"):
         a.add_argument("--" + nom.replace("_", "-"), default=os.environ.get("NOUVELLE_" + nom.upper(), ""))
     a.add_argument("--guide-du-mois", action="store_true", help="crée les images de la carte mensuelle du guide qui manquent")
     a.add_argument("--jusqu-a", default="", help="avec --guide-du-mois : jour limite AAAA-MM-JJ (par défaut aujourd'hui)")
@@ -325,7 +336,7 @@ def main(argv=None):
         print("\n".join(x.replace(str(RACINE) + "/", "") for x in images_guide_du_mois(jour)))
         return 0
     try:
-        chemins = creer(o.titre, o.phrase, o.texte, o.fond or FOND_PAR_DEFAUT, o.date or None, o.slug, o.description, o.texte_facebook, o.apercu or None)
+        chemins = creer(o.titre, o.phrase, o.texte, o.fond or FOND_PAR_DEFAUT, o.date or None, o.slug, o.description, o.texte_facebook, o.apercu or None, o.image)
     except ValueError as e:
         print(e, file=sys.stderr)
         return 1
