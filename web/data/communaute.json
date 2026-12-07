@@ -1,5 +1,14 @@
 [
   {
+    "nom": "Fatum : des livres-jeux à jouer dans le navigateur",
+    "adresse": "https://lacoteduheros.fr/fatum-jdr-ninja.html",
+    "description": "Fatum, de JDR Ninja : des livres-jeux à lire en ligne, et à écrire soi-même.",
+    "texte_flux": "Un nouveau site rejoint la Communauté : Fatum, de JDR Ninja. Des aventures dont on est le héros à jouer dans le navigateur, et des outils pour écrire les siennes. https://jdr.ninja/jdr-solo",
+    "image": "data/communaute/fatum-jdr-ninja.jpg",
+    "image_flux": "data/communaute/fatum-jdr-ninja-partage.jpg",
+    "date": "2026-12-07"
+  },
+  {
     "nom": "La lettre du héros : décembre 2026",
     "adresse": "https://lacoteduheros.fr/lettre-du-heros-2026-12.html",
     "description": "Les V1 Gallimard les plus chers, les prix qui bougent et le nuage de points du marché.",
