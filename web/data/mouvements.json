@@ -2,9 +2,9 @@
  "date": "2026-12-08",
  "precedent": "2026-12-07",
  "nb_comparees": 1557,
- "nb_modifiees": 1302,
+ "nb_modifiees": 1315,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
   {
    "id": "9782070333837",
@@ -52,6 +52,21 @@
    "recalibre": false
   },
   {
+   "id": "9782070332526",
+   "isbn13": "9782070332526",
+   "titre": "Le Sorcier de la Montagne de Feu",
+   "serie": "Défis Fantastiques",
+   "numero": "252",
+   "version": "V1",
+   "etat": "convenable",
+   "avant": 6.18,
+   "apres": 7.04,
+   "pct": 0.139,
+   "nature": "ventes",
+   "nb": 1,
+   "recalibre": false
+  },
+  {
    "id": "9782070506903",
    "isbn13": "9782070506903",
    "titre": "Le Combat des Loups",
@@ -68,12 +83,12 @@
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 4,
+ "nb_grands_mouvements": 5,
  "modele": {
   "actif": false,
-  "n_paires": 331,
-  "gain": 0.013,
+  "n_paires": 332,
+  "gain": 0.014,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.023
+  "rapport_global": 1.022
  }
 }
