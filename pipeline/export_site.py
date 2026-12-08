@@ -150,6 +150,38 @@ JOURS_ANNONCES = 120      # une annonce qui n'est plus en ligne reste consultabl
 
 
 
+SOURCES_ETAT_RAPPROCHE = ("vinted", "leboncoin")          # eBay indique son état : il reste tel quel
+
+
+def rapprocher_etat(annonces, revue):
+    """Range chaque annonce dont l'état n'a pas été lu dans l'annonce (colonne « état supposé » à 1, ou inconnue) dans l'état dont la cote est juste en dessous de son prix
+    (convenable si le prix est sous toutes les cotes). L'état ne monte jamais au-dessus de l'état enregistré. Un état lu dans l'annonce est gardé.
+    Seules Vinted et Leboncoin sont concernées ; eBay, les lots et les librairies ne bougent pas. Renvoie le nombre d'annonces déplacées."""
+    cotes = {(r["isbn"], r["etat"]): r["publie"] for r in revue if r.get("publie")}
+    deplacees = 0
+    for isbn, par_etat in annonces.items():
+        for etat in [e for e in ETATS if e in par_etat]:
+            if not cotes.get((isbn, etat)):
+                continue
+            restantes = []
+            for a in par_etat[etat]:
+                if a[3] not in SOURCES_ETAT_RAPPROCHE or str(a[1]).startswith("Lot de ") or a[5] == 0:
+                    restantes.append(a)
+                    continue
+                dessous = [e for e in ETATS[:ETATS.index(etat) + 1] if cotes.get((isbn, e)) and cotes[(isbn, e)] <= a[0]]
+                nouveau = dessous[-1] if dessous else ETATS[0]
+                if nouveau == etat:
+                    restantes.append(a)
+                else:
+                    par_etat.setdefault(nouveau, []).append(a)
+                    deplacees += 1
+            par_etat[etat] = restantes
+    for par_etat in annonces.values():
+        for etat in [e for e, liste in par_etat.items() if not liste]:
+            del par_etat[etat]
+    return deplacees
+
+
 def totaux_lots(annonces, butin):
     """{lien: prix total demandé} des annonces de lot présentes au Butin : somme des parts de leurs livres."""
     liens = {a[2] for par in butin.values() for liste in par.values() for a in liste if str(a[1]).startswith("Lot de ")}
@@ -764,6 +796,7 @@ def main():
         for isbn, liste in annonces_incertaines(sorted(dossier_occasion.glob(f"incertaines-{source}-20*.csv")), liens_certains).items():
             incertaines.setdefault(isbn, []).extend(liste)
     importer_leboncoin.etaler_lots(annonces, lots, corrections)     # annonce de lot : une ligne « Lot de N livres », au prix de sa part, sous chacun de ses livres
+    rapprocher_etat(annonces, revue)          # l'état suit le prix : comparée à la cote de l'état le plus probable, pas à celle de l'état annoncé
     # Exemplaires relevés en librairie (leslibraires.fr) : présentés comme des annonces, avec le lien de la page du livre
     titres = {v["isbn13"]: v["titre"] for v in versions}
     for (isbn, etat), prix in libraires.items():

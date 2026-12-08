@@ -2,7 +2,7 @@ import sys, tempfile, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from datetime import date
-from export_site import duree_en_ligne, mettre_a_jour_disparues, aligner, annonces_cumulees, annonces_incertaines, extraire_butin, totaux_lots, liens_vendus_le, calculer_offre, premieres_vues, fabriquer_minis, source_de_ligne
+from export_site import duree_en_ligne, mettre_a_jour_disparues, aligner, annonces_cumulees, annonces_incertaines, extraire_butin, totaux_lots, liens_vendus_le, calculer_offre, premieres_vues, fabriquer_minis, source_de_ligne, rapprocher_etat
 
 
 def e(prix):
@@ -374,6 +374,28 @@ class TestDureeEnLigne(unittest.TestCase):
     def test_ebay_et_archives_sont_hors_de_cette_regle(self):
         self.assertEqual(duree_en_ligne("ebay_api", "prix_demande", "2026-10-30", self.AUJ), 0)
         self.assertEqual(duree_en_ligne("vinted", "vente_probable", "2026-10-30", self.AUJ), 0)
+
+class TestRapprocherEtat(unittest.TestCase):
+    REVUE = [{"isbn": "1", "etat": e, "publie": p} for e, p in (("convenable", 24.88), ("bon", 36.43), ("tres_bon", 66.28))]
+
+    def test_etat_selon_le_prix(self):
+        a = {"1": {"bon": [[17.35, "L'Homme", "u1", "vinted", "2026-12-07", None], [30.0, "L'Homme", "u2", "vinted", "2026-12-07", None],
+                           [40.0, "L'Homme", "u3", "leboncoin", "2026-12-07", None]]}}
+        self.assertEqual(rapprocher_etat(a, self.REVUE), 2)
+        self.assertEqual({l[2] for l in a["1"]["convenable"]}, {"u1", "u2"})
+        self.assertEqual([l[2] for l in a["1"]["bon"]], ["u3"])
+
+    def test_ne_monte_jamais_et_ignore_lots_et_librairies(self):
+        a = {"1": {"convenable": [[90.0, "L'Homme", "u1", "vinted", None, None]],
+                   "bon": [[5.0, "Lot de 3 livres", "u2", "vinted", None, None], [5.0, "L'Homme", "u3", "librairie", None, 1]]}}
+        self.assertEqual(rapprocher_etat(a, self.REVUE), 0)
+        self.assertEqual(sorted(a["1"]), ["bon", "convenable"])
+
+    def test_etat_lu_dans_l_annonce_est_garde(self):
+        a = {"1": {"bon": [[17.35, "L'Homme", "u1", "vinted", None, 0], [17.35, "L'Homme", "u2", "vinted", None, 1], [17.35, "L'Homme", "u3", "vinted", None, None]]}}
+        self.assertEqual(rapprocher_etat(a, self.REVUE), 2)
+        self.assertEqual([l[2] for l in a["1"]["bon"]], ["u1"])
+        self.assertEqual({l[2] for l in a["1"]["convenable"]}, {"u2", "u3"})
 
 
 if __name__ == "__main__":
