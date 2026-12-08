@@ -2,9 +2,9 @@
  "date": "2026-12-08",
  "precedent": "2026-12-07",
  "nb_comparees": 1557,
- "nb_modifiees": 1315,
+ "nb_modifiees": 1309,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 3,
+ "nouvelles_cotes": 0,
  "hausses": [
   {
    "id": "9782070333837",
@@ -80,15 +80,30 @@
    "nature": "annonces",
    "nb": 18,
    "recalibre": false
+  },
+  {
+   "id": "9782070333493",
+   "isbn13": "9782070333493",
+   "titre": "Au Royaume de l'Epouvante",
+   "serie": "Quête du Graal",
+   "numero": "349",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 12.99,
+   "apres": 14.29,
+   "pct": 0.1,
+   "nature": "ventes",
+   "nb": 3,
+   "recalibre": false
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 5,
+ "nb_grands_mouvements": 6,
  "modele": {
   "actif": false,
-  "n_paires": 332,
-  "gain": 0.014,
+  "n_paires": 331,
+  "gain": 0.013,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.022
+  "rapport_global": 1.023
  }
 }
