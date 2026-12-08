@@ -391,6 +391,12 @@ class TestRapprocherEtat(unittest.TestCase):
         self.assertEqual(rapprocher_etat(a, self.REVUE), 0)
         self.assertEqual(sorted(a["1"]), ["bon", "convenable"])
 
+    def test_etat_lu_dans_l_annonce_est_garde(self):
+        a = {"1": {"bon": [[17.35, "L'Homme", "u1", "vinted", None, 0], [17.35, "L'Homme", "u2", "vinted", None, 1], [17.35, "L'Homme", "u3", "vinted", None, None]]}}
+        self.assertEqual(rapprocher_etat(a, self.REVUE), 2)
+        self.assertEqual([l[2] for l in a["1"]["bon"]], ["u1"])
+        self.assertEqual({l[2] for l in a["1"]["convenable"]}, {"u2", "u3"})
+
 
 if __name__ == "__main__":
     unittest.main()

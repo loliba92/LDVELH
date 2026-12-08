@@ -144,6 +144,15 @@ class TestFdp(unittest.TestCase):
             self.assertEqual(lire(d, "annonces-leboncoin-2026-10-24.csv")[0]["fdp"], "4.30")      # Leboncoin : même prix livré que Vinted et eBay
             self.assertEqual(lire(d, "annonces-vinted-2026-10-24.csv")[0]["fdp"], "4.20")          # Vinted : 0,70 € + 5 % + 3 €, comme le bot
 
+    def test_etat_suppose_garde_ou_vide(self):
+        entete = "isbn13,etat,prix,fdp,titre,lien,statut,age_jours,date,etat_suppose\n"
+        with tempfile.TemporaryDirectory() as d:
+            imp.importer("```csv\n" + entete + f'{ISBN_A},bon,10.00,4.20,"Titre A",{self.LV},actif,1,2026-10-24,1\n'
+                         + f'{ISBN_A},convenable,12.00,4.30,"Titre B",https://www.vinted.fr/items/2-y,actif,1,2026-10-24,0\n'
+                         + f'{ISBN_A},bon,14.00,4.40,"Titre C",https://www.vinted.fr/items/3-z,actif,1,2026-10-24,\n```\n', JOUR, d, CONNUES)
+            valeurs = {r["titre"]: r["etat_suppose"] for r in lire(d, "annonces-vinted-2026-10-24.csv")}
+            self.assertEqual(valeurs, {"Titre A": "1", "Titre B": "0", "Titre C": ""})
+
     def test_fdp_invraisemblable_refusee(self):
         with tempfile.TemporaryDirectory() as d:
             b = imp.importer(self.corps(f'{ISBN_A},bon,10.00,99.00,"Titre A",{self.LV},actif,1,2026-10-24\n',

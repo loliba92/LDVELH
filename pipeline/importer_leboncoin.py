@@ -88,7 +88,7 @@ def nom_fichier(genre, source, jour):
     """annonces-/vendus-/incertaines-<source>-JOUR.csv (annonces) ; <source>-JOUR.csv et <source>-vendus-JOUR.csv (agrégats pour la cote)."""
     return {"annonces": f"annonces-{source}-{jour}.csv", "vendus": f"vendus-{source}-{jour}.csv", "incertaines": f"incertaines-{source}-{jour}.csv",
             "agregat": f"{source}-{jour}.csv", "agregat_vendus": f"{source}-vendus-{jour}.csv"}[genre]
-COLONNES_ANNONCES = ["isbn13", "etat", "prix", "titre", "lien", "age_jours", "trouvee_par", "fdp", "lot", "confirmation"]       # fdp : frais ajoutés au prix (Vinted : protection acheteurs et port)
+COLONNES_ANNONCES = ["isbn13", "etat", "prix", "titre", "lien", "age_jours", "trouvee_par", "fdp", "lot", "confirmation", "etat_suppose"]       # etat_suppose : 1 si l'état n'a pas été lu dans l'annonce (valeur par défaut du bot), 0 s'il a été lu ; fdp : frais ajoutés au prix (Vinted : protection acheteurs et port)
 COLONNES_AGREGAT = ["isbn13", "date", "etat", "nb_annonces", "prix_min", "prix_median", "prix_max"]
 
 
@@ -224,7 +224,8 @@ def valider(r, aujourdhui, connues):
             return None, f"lot : confirmation inconnue ({confirmation or 'vide'})"
         lot, isbn = "|".join(livres), livres[0]
     return {"isbn13": isbn, "etat": etat, "prix": f"{prix:.2f}", "fdp": f"{fdp:.2f}", "titre": titre, "lien": lien, "age_jours": age,
-            "trouvee_par": source, "statut": statut, "date": jour.isoformat(), "verif": verif, "lot": lot, "confirmation": confirmation}, None
+            "trouvee_par": source, "statut": statut, "date": jour.isoformat(), "verif": verif, "lot": lot, "confirmation": confirmation,
+            "etat_suppose": (r.get("etat_suppose") or "").strip() if (r.get("etat_suppose") or "").strip() in ("0", "1") else ""}, None
 
 
 def _lire(chemin):
