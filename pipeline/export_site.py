@@ -150,12 +150,12 @@ JOURS_ANNONCES = 120      # une annonce qui n'est plus en ligne reste consultabl
 
 
 
-SOURCES_ETAT_RAPPROCHE = ("vinted", "leboncoin", "isbn", "titre")          # Vinted, Leboncoin, eBay (« isbn » et « titre » : comment l'annonce a été trouvée)
+SOURCES_ETAT_RAPPROCHE = ("vinted", "leboncoin")          # eBay indique son état : il reste tel quel
 
 
 def rapprocher_etat(annonces, revue):
     """Range chaque annonce dans l'état dont la cote est juste en dessous de son prix (convenable si le prix est sous toutes les cotes).
-    L'état ne monte jamais au-dessus de l'état annoncé. Les lots et les librairies ne bougent pas. Renvoie le nombre d'annonces déplacées."""
+    L'état ne monte jamais au-dessus de l'état annoncé. Seules Vinted et Leboncoin sont concernées ; eBay, les lots et les librairies ne bougent pas. Renvoie le nombre d'annonces déplacées."""
     cotes = {(r["isbn"], r["etat"]): r["publie"] for r in revue if r.get("publie")}
     deplacees = 0
     for isbn, par_etat in annonces.items():
