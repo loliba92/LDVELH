@@ -15,14 +15,14 @@
     "Prix demandé (annonce active)",
     "Prix historique"
   ],
-  "nb_prix_actuels": 743,
+  "nb_prix_actuels": 742,
   "calibration": {
     "actif": false,
-    "n_paires": 332,
-    "gain": 0.012,
+    "n_paires": 331,
+    "gain": 0.015,
     "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
     "calcule_le": "2026-12-09",
-    "rapport_global": 1.02,
+    "rapport_global": 1.019,
     "nb_recalibres": 0
   }
 }
