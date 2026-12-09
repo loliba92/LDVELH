@@ -1,9 +1,9 @@
 {
  "date": "2026-12-09",
  "precedent": "2026-12-08",
- "nb_comparees": 1560,
- "nb_modifiees": 1290,
- "mediane_variation": -0.0,
+ "nb_comparees": 1557,
+ "nb_modifiees": 1285,
+ "mediane_variation": -0.001,
  "nouvelles_cotes": 0,
  "hausses": [
   {
@@ -37,13 +37,43 @@
    "nature": "archives",
    "nb": 0,
    "recalibre": false
+  },
+  {
+   "id": "9782070514571",
+   "isbn13": "9782070514571",
+   "titre": "Meurtre au Club Diogène",
+   "serie": "Sherlock Holmes",
+   "numero": "622",
+   "version": "V2",
+   "etat": "convenable",
+   "avant": 21.49,
+   "apres": 18.72,
+   "pct": -0.129,
+   "nature": "archives",
+   "nb": 0,
+   "recalibre": false
+  },
+  {
+   "id": "9782070514571",
+   "isbn13": "9782070514571",
+   "titre": "Meurtre au Club Diogène",
+   "serie": "Sherlock Holmes",
+   "numero": "622",
+   "version": "V2",
+   "etat": "bon",
+   "avant": 25.26,
+   "apres": 22.0,
+   "pct": -0.129,
+   "nature": "annonces",
+   "nb": 6,
+   "recalibre": false
   }
  ],
- "nb_grands_mouvements": 2,
+ "nb_grands_mouvements": 4,
  "modele": {
   "actif": false,
-  "n_paires": 331,
-  "gain": 0.015,
+  "n_paires": 333,
+  "gain": 0.011,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
   "rapport_global": 1.019
  }
