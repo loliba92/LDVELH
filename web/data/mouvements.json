@@ -1,8 +1,8 @@
 {
  "date": "2026-12-10",
  "precedent": "2026-12-09",
- "nb_comparees": 1560,
- "nb_modifiees": 1260,
+ "nb_comparees": 1557,
+ "nb_modifiees": 1261,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -19,6 +19,21 @@
    "pct": 0.211,
    "nature": "annonces",
    "nb": 19,
+   "recalibre": false
+  },
+  {
+   "id": "9782070333301",
+   "isbn13": "9782070333301",
+   "titre": "Le Tyran du Désert",
+   "serie": "Loup Solitaire",
+   "numero": "330",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 10.84,
+   "apres": 12.86,
+   "pct": 0.186,
+   "nature": "annonces",
+   "nb": 17,
    "recalibre": false
   },
   {
@@ -64,6 +79,21 @@
    "pct": 0.135,
    "nature": "prix éditeur",
    "nb": 0,
+   "recalibre": false
+  },
+  {
+   "id": "9782070332878",
+   "isbn13": "9782070332878",
+   "titre": "La Sorcière des Neiges",
+   "serie": "Défis Fantastiques",
+   "numero": "287",
+   "version": "V1",
+   "etat": "bon",
+   "avant": 7.1,
+   "apres": 7.82,
+   "pct": 0.101,
+   "nature": "annonces",
+   "nb": 82,
    "recalibre": false
   }
  ],
@@ -114,12 +144,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 7,
+ "nb_grands_mouvements": 9,
  "modele": {
   "actif": false,
-  "n_paires": 334,
+  "n_paires": 333,
   "gain": 0.011,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.017
+  "rapport_global": 1.019
  }
 }
