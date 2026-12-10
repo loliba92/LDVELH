@@ -1,9 +1,9 @@
 {
  "date": "2026-12-10",
  "precedent": "2026-12-09",
- "nb_comparees": 1560,
- "nb_modifiees": 1270,
- "mediane_variation": -0.001,
+ "nb_comparees": 1557,
+ "nb_modifiees": 1273,
+ "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
   {
@@ -22,6 +22,36 @@
    "recalibre": false
   },
   {
+   "id": "9782070333301",
+   "isbn13": "9782070333301",
+   "titre": "Le Tyran du Désert",
+   "serie": "Loup Solitaire",
+   "numero": "330",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 10.84,
+   "apres": 12.86,
+   "pct": 0.186,
+   "nature": "annonces",
+   "nb": 17,
+   "recalibre": false
+  },
+  {
+   "id": "9782070333264",
+   "isbn13": "9782070333264",
+   "titre": "Le Combattant de l'Autoroute",
+   "serie": "Défis Fantastiques",
+   "numero": "326",
+   "version": "V1",
+   "etat": "bon",
+   "avant": 11.17,
+   "apres": 13.18,
+   "pct": 0.18,
+   "nature": "annonces",
+   "nb": 42,
+   "recalibre": false
+  },
+  {
    "id": "9782070333745",
    "isbn13": "9782070333745",
    "titre": "Le Bourreau de Thalussa",
@@ -34,6 +64,21 @@
    "pct": 0.179,
    "nature": "annonces",
    "nb": 1,
+   "recalibre": false
+  },
+  {
+   "id": "9782070566051",
+   "isbn13": "9782070566051",
+   "titre": "Le Repaire des Morts-Vivants",
+   "serie": "Défis Fantastiques",
+   "numero": "637",
+   "version": "V1",
+   "etat": "convenable",
+   "avant": 17.0,
+   "apres": 19.36,
+   "pct": 0.139,
+   "nature": "ventes",
+   "nb": 2,
    "recalibre": false
   },
   {
@@ -129,12 +174,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 8,
+ "nb_grands_mouvements": 11,
  "modele": {
   "actif": false,
-  "n_paires": 335,
+  "n_paires": 334,
   "gain": 0.011,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.005
+  "rapport_global": 1.008
  }
 }
