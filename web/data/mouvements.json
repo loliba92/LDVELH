@@ -1,7 +1,7 @@
 {
  "date": "2026-12-10",
  "precedent": "2026-12-09",
- "nb_comparees": 1557,
+ "nb_comparees": 1560,
  "nb_modifiees": 1260,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
@@ -15,25 +15,10 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 10.74,
-   "apres": 13.0,
-   "pct": 0.21,
+   "apres": 13.01,
+   "pct": 0.211,
    "nature": "annonces",
-   "nb": 18,
-   "recalibre": false
-  },
-  {
-   "id": "9782070333301",
-   "isbn13": "9782070333301",
-   "titre": "Le Tyran du Désert",
-   "serie": "Loup Solitaire",
-   "numero": "330",
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 10.84,
-   "apres": 12.86,
-   "pct": 0.186,
-   "nature": "annonces",
-   "nb": 17,
+   "nb": 19,
    "recalibre": false
   },
   {
@@ -129,12 +114,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 8,
+ "nb_grands_mouvements": 7,
  "modele": {
   "actif": false,
-  "n_paires": 333,
+  "n_paires": 334,
   "gain": 0.011,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.019
+  "rapport_global": 1.017
  }
 }
