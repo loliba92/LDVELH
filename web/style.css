@@ -2195,6 +2195,13 @@ a.maj-ligne:hover { background: var(--surface-2); }
 .maj-ligne.maj-long { grid-template-columns: auto minmax(0, 1fr); row-gap: 2px; }          /* texte long (limite d'appels eBay…) : sous le nom, pas à côté */
 .maj-ligne.maj-long .maj-quand { grid-column: 2; text-align: left; }
 .maj-quand { color: var(--muted); font-size:var(--t-sm); text-align: right; }
+.maj-tick { grid-column: 2 / -1; color: var(--muted); font-size: var(--t-sm); }
+.maj-tick b { color: var(--text); }
+.maj-badge { display: inline-block; padding: 1px 10px; border: 1px solid var(--line-strong); border-radius: 999px; line-height: 1.5; }
+.maj-badge-haut { color: #7fd69c; border-color: #7fd69c; }
+.maj-badge-bas { color: #e8a13a; border-color: #e8a13a; }
+.maj-badge-zero { color: #f08f99; border-color: #e0604f; background: rgba(224, 96, 79, .12); }
+.maj-badge-haut b, .maj-badge-bas b, .maj-badge-zero b { color: inherit; }
 .maj-echec .maj-quand { color: #f2a0a8; }
 .maj-vide { opacity: .65; }
 .maj-aide { margin: 0; padding: 0 14px 4px; font-size:var(--t-base); border-top: 1px solid var(--line); }

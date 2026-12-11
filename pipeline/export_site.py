@@ -272,11 +272,16 @@ HEURES_GARDEES = 24 * 24          # les comptages par heure restent 24 jours
 def mettre_a_jour_captures(captures, annonces, premieres, aujourdhui, jours_gardes=90, oubli_jours=14, maintenant=None):
     """Annonces captées par jour et par source, chacune comptée une fois, le jour de sa première apparition.
     `heures` : les mêmes captures par heure (24 derniers jours : trois semaines pour la moyenne des mêmes jours de la semaine, plus la semaine en cours), pour les ajouts sur 24 h de l'accueil et le graphique du rythme. À la première fois,
-    les annonces déjà connues et encore en ligne remplissent les heures d'après leur première apparition."""
+    les annonces déjà connues et encore en ligne remplissent les heures d'après leur première apparition.
+    `heures_src` : les captures par heure et par source (mêmes 24 jours), comptées seulement à partir de leur mise en place (pas d'amorce) ; `heures_src_depuis` : le jour où ce comptage a commencé,
+    dont les heures sont incomplètes."""
     maintenant = maintenant or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     captures = captures or {"jours": {}, "vus": {}}
     amorce = "heures" not in captures
     heures = captures.setdefault("heures", {})
+    if "heures_src" not in captures:
+        captures["heures_src_depuis"] = aujourdhui
+    heures_src = captures.setdefault("heures_src", {})
     jours, vus = captures.setdefault("jours", {}), captures.setdefault("vus", {})
     vues_ce_passage = set()
     for par_etat in annonces.values():
@@ -295,6 +300,8 @@ def mettre_a_jour_captures(captures, annonces, premieres, aujourdhui, jours_gard
                     compte[source] = compte.get(source, 0) + 1
                     if len(heure) == 13:
                         heures[heure] = heures.get(heure, 0) + 1
+                        par_source = heures_src.setdefault(heure, {})
+                        par_source[source] = par_source.get(source, 0) + 1
                 elif amorce and len(heure) == 13 and premieres.get(lien):
                     heures[heure] = heures.get(heure, 0) + 1
                 vus[h] = aujourdhui
@@ -304,6 +311,7 @@ def mettre_a_jour_captures(captures, annonces, premieres, aujourdhui, jours_gard
     captures["jours"] = {d: c for d, c in sorted(jours.items()) if d >= limite_jours}
     limite_heures = (datetime.strptime(maintenant[:13], "%Y-%m-%dT%H") - timedelta(hours=HEURES_GARDEES)).strftime("%Y-%m-%dT%H")
     captures["heures"] = {k: v for k, v in sorted(heures.items()) if k >= limite_heures}
+    captures["heures_src"] = {k: v for k, v in sorted(heures_src.items()) if k >= limite_heures}
     captures.setdefault("depuis", aujourdhui)          # début du comptage
     return captures
 
@@ -858,7 +866,7 @@ def main():
                                                           "lots": totaux_lots(annonces, butin),
                                                           "vendues": {a_[2]: vendues_recentes[a_[2]] for par_ in butin.values() for l_ in par_.values() for a_ in l_ if a_[2] in vendues_recentes},
                                                           "corrigees": {a_[2]: {"statut": corrections[a_[2]]["statut"]} for par_ in butin.values() for l_ in par_.values() for a_ in l_ if a_[2] in corrections},
-                                                          "captures": {"jours": dict(list(captures["jours"].items())[-30:]), "depuis": captures.get("depuis"), "heures": captures["heures"], "maj": maintenant},
+                                                          "captures": {"jours": dict(list(captures["jours"].items())[-30:]), "depuis": captures.get("depuis"), "heures": captures["heures"], "heures_src": captures["heures_src"], "heures_src_depuis": captures["heures_src_depuis"], "maj": maintenant},
                                                           "offre": calculer_offre(annonces, ages_ebay, fichiers_ann[-1].stem[-10:] if fichiers_ann else None, fichiers_lbc[-1].stem[-10:] if fichiers_lbc else None, vendues_recentes, premieres, args.aujourdhui.isoformat())},
                                                          ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (sortie / "revue.json").write_text(json.dumps(revue, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

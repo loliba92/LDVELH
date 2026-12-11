@@ -198,6 +198,18 @@ class TestCaptures(unittest.TestCase):
         c = mettre_a_jour_captures(c, ann, prem, "2026-11-22", maintenant="2026-11-22T09:30Z")          # 24 jours moins une heure plus tard : l'heure de 8 h est oubliée, celle de 10 h reste
         self.assertEqual(c["heures"], {"2026-10-29T10": 1})
 
+    def test_les_heures_par_source_commencent_a_la_mise_en_place(self):
+        from export_site import mettre_a_jour_captures
+        prem = {"https://a/1": "2026-10-29T08:10Z", "https://a/2": "2026-10-29T08:50Z", "https://a/3": "2026-10-29T10:00Z", "https://a/4": "2026-10-30T09:00Z"}
+        ann = self.annonces(("https://a/1", "vinted"), ("https://a/2", "isbn"), ("https://a/3", "leboncoin"))
+        c = mettre_a_jour_captures({"jours": {}, "vus": {}, "heures": {}}, ann, prem, "2026-10-29", maintenant="2026-10-29T11:00Z")          # relevé déjà suivi par heure, sans comptage par source
+        self.assertEqual(c["heures_src"], {"2026-10-29T08": {"vinted": 1, "ebay": 1}, "2026-10-29T10": {"leboncoin": 1}})
+        self.assertEqual(c["heures_src_depuis"], "2026-10-29")
+        ann = self.annonces(("https://a/1", "vinted"), ("https://a/4", "vinted"))
+        c = mettre_a_jour_captures(c, ann, prem, "2026-10-30", maintenant="2026-10-30T10:00Z")
+        self.assertEqual(c["heures_src"]["2026-10-30T09"], {"vinted": 1})
+        self.assertEqual(c["heures_src_depuis"], "2026-10-29")          # le jour de départ ne change pas
+
     def test_premiere_fois_les_annonces_deja_connues_remplissent_les_heures_sans_double_compte(self):
         from export_site import mettre_a_jour_captures
         prem = {"https://a/1": "2026-10-29T08:10Z", "https://a/2": "2026-10-29T09:00Z"}
