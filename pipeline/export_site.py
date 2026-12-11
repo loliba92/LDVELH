@@ -266,9 +266,12 @@ def source_de_ligne(origine):
     return origine if origine in ("leboncoin", "vinted", "librairie") + importer_leboncoin.REVENDEURS else "ebay"
 
 
+HEURES_GARDEES = 24 * 24          # les comptages par heure restent 24 jours
+
+
 def mettre_a_jour_captures(captures, annonces, premieres, aujourdhui, jours_gardes=90, oubli_jours=14, maintenant=None):
     """Annonces captées par jour et par source, chacune comptée une fois, le jour de sa première apparition.
-    `heures` : les mêmes captures par heure (72 dernières heures), pour les ajouts sur 24 h de l'accueil. À la première fois,
+    `heures` : les mêmes captures par heure (24 derniers jours : trois semaines pour la moyenne des mêmes jours de la semaine, plus la semaine en cours), pour les ajouts sur 24 h de l'accueil et le graphique du rythme. À la première fois,
     les annonces déjà connues et encore en ligne remplissent les heures d'après leur première apparition."""
     maintenant = maintenant or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     captures = captures or {"jours": {}, "vus": {}}
@@ -299,7 +302,7 @@ def mettre_a_jour_captures(captures, annonces, premieres, aujourdhui, jours_gard
     captures["vus"] = {h: d for h, d in vus.items() if d >= limite_vus}
     limite_jours = (date.fromisoformat(aujourdhui) - timedelta(days=jours_gardes)).isoformat()
     captures["jours"] = {d: c for d, c in sorted(jours.items()) if d >= limite_jours}
-    limite_heures = (datetime.strptime(maintenant[:13], "%Y-%m-%dT%H") - timedelta(hours=72)).strftime("%Y-%m-%dT%H")
+    limite_heures = (datetime.strptime(maintenant[:13], "%Y-%m-%dT%H") - timedelta(hours=HEURES_GARDEES)).strftime("%Y-%m-%dT%H")
     captures["heures"] = {k: v for k, v in sorted(heures.items()) if k >= limite_heures}
     captures.setdefault("depuis", aujourdhui)          # début du comptage
     return captures

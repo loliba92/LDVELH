@@ -880,41 +880,46 @@
     // Heure par heure (axe x = heure de Paris) : aujourd'hui, hier, et la moyenne des autres jours gardés
     const heureParis = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Paris' });
     const jourParis = (t) => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+    const MOYENNE_JOURS_H = 3 * 86400000, SEMAINES_H = 3;          // la « moyenne » porte sur les 3 derniers jours ; « le même jour de la semaine », sur les 3 dernières semaines
     function courbesHoraires(heures, maintenant) {
-      const par = {};
+      const par = {}, parRecent = {}, cles = Object.keys(heures || {}).map((k) => Date.parse(k + ':00:00Z')).filter((t) => !Number.isNaN(t));
+      const fin = cles.length ? Math.max(...cles) : maintenant;
       Object.entries(heures || {}).forEach(([cle, n]) => {
         const t = Date.parse(cle + ':00:00Z'); if (Number.isNaN(t)) return;
         const j = jourParis(t), h = Number(heureParis.format(t));
         if (JOURS_ECARTES_CAPT.includes(j)) return;
-        (par[j] = par[j] || Array(24).fill(null));
-        par[j][h] = (par[j][h] ?? 0) + n;
+        [[par, true], [parRecent, t >= fin - MOYENNE_JOURS_H]].forEach(([cible, garde]) => { if (!garde) return; (cible[j] = cible[j] || Array(24).fill(null)); cible[j][h] = (cible[j][h] ?? 0) + n; });
       });
       const aujj = jourParis(maintenant), hier = jourParis(maintenant - 86400000);
       const aujourd = par[aujj] || Array(24).fill(null), veille = par[hier] || Array(24).fill(null);
-      const autres = Object.keys(par).filter((j) => j !== aujj).map((j) => par[j]);
-      const moyenne = Array.from({ length: 24 }, (_, h) => { const v = autres.map((x) => x[h]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; });
-      return { aujourd, veille, moyenne, heureCourante: Number(heureParis.format(maintenant)), nbAutres: autres.length };
+      const moyenneDe = (liste) => Array.from({ length: 24 }, (_, h) => { const v = liste.map((x) => x[h]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; });
+      const autres = Object.keys(parRecent).filter((j) => j !== aujj).map((j) => parRecent[j]);
+      const jourSemaine = (j) => new Date(j + 'T12:00:00Z').getUTCDay();
+      const memes = Object.keys(par).filter((j) => j < aujj && jourSemaine(j) === jourSemaine(aujj) && j >= jourParis(maintenant - (SEMAINES_H * 7 + 1) * 86400000)).sort().slice(-SEMAINES_H);
+      const nomJour = new Date(aujj + 'T12:00:00Z').toLocaleDateString('fr-FR', { weekday: 'long', timeZone: 'UTC' });
+      return { aujourd, veille, moyenne: moyenneDe(autres), semaine: moyenneDe(memes.map((j) => par[j])), nbSemaine: memes.length, nomJour, heureCourante: Number(heureParis.format(maintenant)), nbAutres: autres.length };
     }
     // Cumul depuis 5 h : chaque courbe est le total des annonces arrivées depuis 5 h (aujourd'hui jusqu'à l'heure en cours, hier et la moyenne jusqu'à 23 h)
     const DEBUT_H = 5;
     function cumulHoraire(c) {
       const cumul = (valeurs, jusqu) => { let total = 0, vu = false; return valeurs.slice(DEBUT_H).map((v, k) => { if (k > jusqu) return null; if (v != null) { total += v; vu = true; } return vu ? total : null; }); };
       const n = 24 - DEBUT_H, courante = Math.min(Math.max(c.heureCourante - DEBUT_H, -1), n - 1);
-      return { aujourd: cumul(c.aujourd, courante), veille: cumul(c.veille, n - 1), moyenne: cumul(c.moyenne, n - 1), courante, brut: { a: c.aujourd.slice(DEBUT_H), v: c.veille.slice(DEBUT_H), m: c.moyenne.slice(DEBUT_H) } };
+      return { aujourd: cumul(c.aujourd, courante), veille: cumul(c.veille, n - 1), moyenne: cumul(c.moyenne, n - 1), semaine: c.nbSemaine ? cumul(c.semaine, n - 1) : null, courante, brut: { a: c.aujourd.slice(DEBUT_H), v: c.veille.slice(DEBUT_H), m: c.moyenne.slice(DEBUT_H) } };
     }
     // La comparaison à l'heure en cours : ce que dit le graphique d'un coup d'œil
+    const libelleSemaine = (c) => (c.nbSemaine > 1 ? `moyenne des ${c.nbSemaine} derniers ${c.nomJour}s` : `dernier ${c.nomJour}`);
     function texteHoraire(c) {
       const x = cumulHoraire(c), k = x.courante;
       if (k < 0 || x.aujourd[k] == null) return 'Touchez un point pour voir les chiffres de l\'heure.';
-      const m = x.moyenne[k];
-      return `À ${k + DEBUT_H} h : ${x.aujourd[k]} annonce${x.aujourd[k] > 1 ? 's' : ''} depuis 5 h aujourd'hui · hier à la même heure : ${x.veille[k] ?? '–'} · moyenne : ${m == null ? '–' : Math.round(m)}. Touchez un point pour une autre heure.`;
+      const m = x.moyenne[k], sem = x.semaine ? ` · ${libelleSemaine(c)} : ${x.semaine[k] == null ? '–' : Math.round(x.semaine[k])}` : '';
+      return `À ${k + DEBUT_H} h : ${x.aujourd[k]} annonce${x.aujourd[k] > 1 ? 's' : ''} depuis 5 h aujourd'hui · hier à la même heure : ${x.veille[k] ?? '–'} · moyenne : ${m == null ? '–' : Math.round(m)}${sem}. Touchez un point pour une autre heure.`;
     }
     function svgHoraire(c, largeur) {
       // Axe de 5 h à 23 h : la nuit, le bot ne tourne pas. Échelle à gauche, repères horizontaux.
       const debut = DEBUT_H, n = 24 - debut, H = 150, gauche = 34, g = 8, b = 22, h = H - b - 16, pas = (largeur - gauche - g) / n;
       const px = (k) => gauche + k * pas + pas / 2;
-      const { aujourd, veille, moyenne, courante, brut } = cumulHoraire(c);
-      const toutes = [...aujourd, ...veille, ...moyenne].filter((v) => v != null);
+      const { aujourd, veille, moyenne, semaine, courante, brut } = cumulHoraire(c);
+      const toutes = [...aujourd, ...veille, ...moyenne, ...(semaine || [])].filter((v) => v != null);
       const max = Math.max(10, ...toutes), y = (v) => 16 + h - (v / max) * h;
       const ligne = (valeurs, cls) => {
         const pts = valeurs.map((v, k) => (v == null ? null : `${px(k).toFixed(1)},${y(v).toFixed(1)}`)).filter(Boolean);
@@ -923,21 +928,22 @@
       const echelle = [0, Math.round(max / 2), Math.round(max)];
       let svg = echelle.map((v) => `<line x1="${gauche}" x2="${largeur - g}" y1="${y(v)}" y2="${y(v)}" class="cp-grille"/><text x="${gauche - 5}" y="${y(v) + 4}" class="cp-axe cp-echelle" text-anchor="end">${v}</text>`).join('');
       svg += ligne(moyenne, 'cp-h cp-h-moy');
+      if (semaine) svg += ligne(semaine, 'cp-h cp-h-sem');
       svg += ligne(veille, 'cp-h cp-h-veille');
       svg += ligne(aujourd, 'cp-h cp-h-jour');
       if (courante >= 0) {          // l'heure en cours : un point sur chacune des trois courbes, pour comparer à la même heure
-        [[moyenne, 'cp-h-pt cp-h-pt-moy'], [veille, 'cp-h-pt cp-h-pt-veille'], [aujourd, 'cp-h-pt']].forEach(([serie, cls]) => { if (serie[courante] != null) svg += `<circle cx="${px(courante)}" cy="${y(serie[courante])}" r="3.5" class="${cls}"/>`; });
+        [[moyenne, 'cp-h-pt cp-h-pt-moy'], ...(semaine ? [[semaine, 'cp-h-pt cp-h-pt-sem']] : []), [veille, 'cp-h-pt cp-h-pt-veille'], [aujourd, 'cp-h-pt']].forEach(([serie, cls]) => { if (serie[courante] != null) svg += `<circle cx="${px(courante)}" cy="${y(serie[courante])}" r="3.5" class="${cls}"/>`; });
       }
       // Zones cliquables : chaque heure donne les chiffres sous le graphique
       for (let k = 0; k < n; k += 1) {
-        const a = aujourd[k], v = veille[k], m = moyenne[k], ref = a ?? v ?? m;
+        const a = aujourd[k], v = veille[k], m = moyenne[k], sm = semaine ? semaine[k] : null, ref = a ?? v ?? m ?? sm;
         if (ref == null) continue;
         const dont = brut.a[k] != null && a != null ? ` (dont ${brut.a[k]} à cette heure)` : '';
-        const txt = `À ${k + debut} h, depuis 5 h : aujourd'hui ${a ?? '–'}${dont} · hier ${v ?? '–'} · moyenne ${m == null ? '–' : Math.round(m)}`;
+        const txt = `À ${k + debut} h, depuis 5 h : aujourd'hui ${a ?? '–'}${dont} · hier ${v ?? '–'} · moyenne ${m == null ? '–' : Math.round(m)}${semaine ? ` · ${libelleSemaine(c)} ${sm == null ? '–' : Math.round(sm)}` : ''}`;
         svg += `<circle cx="${px(k)}" cy="${y(ref)}" r="10" class="cp-h-hit" data-txt="${esc(txt)}" tabindex="0" role="button" aria-label="${esc(txt)}"/>`;
       }
       for (let k = debut; k < 24; k += 3) svg += `<text x="${px(k - debut)}" y="${H - 6}" class="cp-axe" text-anchor="middle">${k}h</text>`;
-      return `<svg class="cp-svg" viewBox="0 0 ${largeur} ${H}" width="100%" role="img" aria-label="Annonces nouvelles cumulées depuis 5 h, de 5 h à 23 h : aujourd'hui, hier et la moyenne des jours précédents, échelle en nombre d'annonces">${svg}</svg>`;
+      return `<svg class="cp-svg" viewBox="0 0 ${largeur} ${H}" width="100%" role="img" aria-label="Annonces nouvelles cumulées depuis 5 h, de 5 h à 23 h : aujourd'hui, hier, la moyenne des jours précédents${semaine ? ` et la ${libelleSemaine(c)}` : ''}, échelle en nombre d'annonces">${svg}</svg>`;
     }
     const dessinerCaptures = () => {
       const statsZone = document.getElementById('stats-analyse');          // onglet « Marché » : statistiques par plateforme et par tranche de prix
@@ -992,7 +998,7 @@
         <div class="cp-cadre">${svgCaptures(jours, c.depuis, largeur)}<div class="cp-bulle" hidden></div></div>
         <p class="sous">Nouvelles annonces par jour.${aujourdhui || estimes ? ' Pointillés : jour en cours ou estimé.' : ''}</p>
         <p class="sous cp-titre-total">Cumul depuis 5 h, au fil de la journée (heure de Paris)</p>
-        <p class="sous cp-legende-h"><span class="cp-h-l cp-h-jour"></span>aujourd'hui <span class="cp-h-l cp-h-veille"></span>hier <span class="cp-h-l cp-h-moy"></span>moyenne de ${horaires.nbAutres} jour${horaires.nbAutres > 1 ? 's' : ''} précédent${horaires.nbAutres > 1 ? 's' : ''}</p>
+        <p class="sous cp-legende-h"><span class="cp-h-l cp-h-jour"></span>aujourd'hui <span class="cp-h-l cp-h-veille"></span>hier <span class="cp-h-l cp-h-moy"></span>moyenne de ${horaires.nbAutres} jour${horaires.nbAutres > 1 ? 's' : ''} précédent${horaires.nbAutres > 1 ? 's' : ''}${horaires.nbSemaine ? ` <span class="cp-h-l cp-h-sem"></span>${esc(libelleSemaine(horaires))}` : ''}</p>
         <div class="cp-cadre">${svgHoraire(horaires, largeur)}</div>
         <p class="cp-info-h" aria-live="polite">${esc(texteHoraire(horaires))}</p>
         <p class="sous cp-titre-total">Total des annonces par jour</p>

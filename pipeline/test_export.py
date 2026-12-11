@@ -185,7 +185,7 @@ class TestCaptures(unittest.TestCase):
         c = mettre_a_jour_captures(c, self.annonces(("https://a/1", "vinted"), ("https://a/2", "vinted")), prem, "2026-11-01")   # revenue vite : pas recomptée
         self.assertEqual(sum(sum(j.values()) for j in c["jours"].values()), 2)
 
-    def test_les_heures_comptent_les_captures_et_gardent_72_heures(self):
+    def test_les_heures_comptent_les_captures_et_gardent_24_jours(self):
         from export_site import mettre_a_jour_captures
         prem = {"https://a/1": "2026-10-29T08:10Z", "https://a/2": "2026-10-29T08:50Z", "https://a/3": "2026-10-29T10:00Z", "https://a/4": "2026-10-29"}
         ann = self.annonces(("https://a/1", "vinted"), ("https://a/2", "vinted"), ("https://a/3", "leboncoin"), ("https://a/4", "librairie"))
@@ -193,7 +193,9 @@ class TestCaptures(unittest.TestCase):
         self.assertEqual(c["heures"], {"2026-10-29T08": 2, "2026-10-29T10": 1})          # une date sans heure ne compte pas dans les heures
         c = mettre_a_jour_captures(c, ann, prem, "2026-10-29", maintenant="2026-10-29T12:00Z")          # déjà vues : rien de plus
         self.assertEqual(c["heures"], {"2026-10-29T08": 2, "2026-10-29T10": 1})
-        c = mettre_a_jour_captures(c, ann, prem, "2026-11-01", maintenant="2026-11-01T09:30Z")          # 72 h plus tard : l'heure de 8 h est oubliée, celle de 10 h reste
+        c = mettre_a_jour_captures(c, ann, prem, "2026-11-01", maintenant="2026-11-01T09:30Z")          # 3 jours plus tard : tout reste
+        self.assertEqual(c["heures"], {"2026-10-29T08": 2, "2026-10-29T10": 1})
+        c = mettre_a_jour_captures(c, ann, prem, "2026-11-22", maintenant="2026-11-22T09:30Z")          # 24 jours moins une heure plus tard : l'heure de 8 h est oubliée, celle de 10 h reste
         self.assertEqual(c["heures"], {"2026-10-29T10": 1})
 
     def test_premiere_fois_les_annonces_deja_connues_remplissent_les_heures_sans_double_compte(self):
