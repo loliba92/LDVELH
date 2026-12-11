@@ -50,5 +50,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # Laisse à GitHub le temps de lister l'artefact avant la mise en ligne.
+      - name: Attendre l'artefact
+        run: sleep 10
       - id: deployment
         uses: actions/deploy-pages@v4
