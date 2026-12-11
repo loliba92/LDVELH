@@ -1836,7 +1836,8 @@
         : `Tout va bien${enCours.length ? ` · ${enCours.length} en cours` : ''}`;
       const rang = { echec: 0, 'en-cours': 1 };                              // les problèmes d'abord, puis ce qui tourne
       const lignes = lots.map((l, i) => [l, i]).sort((a, b) => (rang[a[0].cls] ?? 2) - (rang[b[0].cls] ?? 2) || a[1] - b[1]).map(([l]) => {
-        const corps = `<span class="maj-point" aria-hidden="true"></span><span class="maj-nom">${esc(l.nom)}</span><span class="maj-quand">${esc(l.quand)}</span>`;
+        const tick = l.nom === 'Import eBay' ? 'ebay' : l.source;          // pastille « annonces du jour vs moyenne à cette heure », remplie par majTickers
+        const corps = `<span class="maj-point" aria-hidden="true"></span><span class="maj-nom">${esc(l.nom)}</span><span class="maj-quand">${esc(l.quand)}</span>${tick ? `<span class="maj-tick" data-tick="${tick}">…</span>` : ''}`;
         const sourceAttr = l.source ? ` data-source="${esc(l.source)}"` : '';
         if (l.imports && l.u) { urlJournalImports = l.u; return `<li><button type="button" class="maj-ligne maj-${l.cls}${l.quand.length > 34 ? ' maj-long' : ''}" data-imports${sourceAttr} title="${esc(l.aide)}">${corps}<span class="sr-only"> : ${esc(l.txt)}, ${esc(l.detail)}. Voir les derniers imports</span></button></li>`; }
         return l.u
@@ -1854,7 +1855,49 @@
           }).join('') + '</ul></details></details>';
       bloc.hidden = false;
       majLigneImports();
+      chargerOffre().then(majTickers);
     }).catch(() => { /* historique indisponible (limite de l'interface publique) : rien n'est affiché */ });
+  }
+  // Pastilles des lignes d'import (niveau 3) : annonces nouvelles de la plateforme depuis 5 h jusqu'à l'heure du dernier relevé, et moyenne des 3 jours précédents à la même heure.
+  // Seuls les jours complets comptent (après le début du comptage par plateforme) ; sans eux, la moyenne est « … ».
+  const TICK_DEBUT_H = 5, TICK_JOURS = 3, TICK_SEUIL = 0.1;
+  const tickHeure = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Paris' });
+  const tickJour = (t) => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+  function calculerTickers() {
+    const c = OFFRE && OFFRE.captures;
+    if (!c || !c.heures_src || !c.maj || Number.isNaN(Date.parse(c.maj))) return null;
+    const fin = Date.parse(c.maj), jour0 = tickJour(fin), h0 = Number(tickHeure.format(fin));
+    const cumul = {}, presents = new Set();          // cumul[source][jour] : annonces de 5 h à l'heure du relevé
+    Object.entries(c.heures_src).forEach(([cle, parSource]) => {
+      const t = Date.parse(cle + ':00:00Z'); if (Number.isNaN(t)) return;
+      const j = tickJour(t), h = Number(tickHeure.format(t));
+      presents.add(j);
+      if (h < TICK_DEBUT_H || h > h0) return;
+      Object.entries(parSource).forEach(([src, n]) => { cumul[src] = cumul[src] || {}; cumul[src][j] = (cumul[src][j] || 0) + n; });
+    });
+    const precedents = [];
+    for (let k = 1; k <= TICK_JOURS; k += 1) { const j = tickJour(fin - k * 86400000); if (presents.has(j) && c.heures_src_depuis && j > c.heures_src_depuis) precedents.push(j); }
+    const sortie = { h: h0 };
+    ['vinted', 'leboncoin', 'ebay'].forEach((src) => {
+      const n = (cumul[src] || {})[jour0] || 0;
+      const moy = precedents.length ? precedents.reduce((t, j) => t + ((cumul[src] || {})[j] || 0), 0) / precedents.length : null;
+      sortie[src] = { n, moy, jours: precedents.length };
+    });
+    return sortie;
+  }
+  function majTickers() {
+    const zones = document.querySelectorAll('[data-tick]');
+    if (!zones.length) return;
+    const t = calculerTickers();
+    zones.forEach((z) => {
+      const x = t && t[z.dataset.tick];
+      if (!x) { z.textContent = '…'; z.removeAttribute('title'); return; }
+      const moy = x.moy == null ? '…' : x.moy >= 10 ? String(Math.round(x.moy)) : x.moy.toFixed(1).replace(/\.0$/, '').replace('.', ',');
+      const fleche = x.moy == null || x.moy <= 0 ? '' : x.n > x.moy * (1 + TICK_SEUIL) ? ' ▲' : x.n < x.moy * (1 - TICK_SEUIL) ? ' ▼' : '';
+      const phrase = `${x.n} annonce${x.n > 1 ? 's' : ''} depuis 5 h, à ${t.h} h` + (x.moy == null ? ' · moyenne pas encore disponible (comptage par plateforme commencé récemment)' : ` · moyenne à la même heure : ${moy} (${x.jours} jour${x.jours > 1 ? 's' : ''} précédent${x.jours > 1 ? 's' : ''})${fleche ? (fleche.trim() === '▲' ? ', au-dessus' : ', en dessous') : ', proche'}`);
+      z.innerHTML = `<b>${x.n}</b> annonce${x.n > 1 ? 's' : ''} · moy. ${moy} à ${t.h} h${fleche ? `<span aria-hidden="true">${fleche}</span>` : ''}<span class="sr-only"> : ${esc(phrase)}</span>`;
+      z.title = phrase;
+    });
   }
   // Détecte les erreurs DataDome récentes dans les commentaires de l'issue
   async function verifierErrorDatadome() {
