@@ -2997,15 +2997,18 @@ dialog { border-top: 1px solid var(--line-strong); border-radius: var(--r-carte)
 .cp-h-jour { stroke: #d4a437; }
 .cp-h-veille { stroke: #6cb4ee; stroke-dasharray: 5 4; }
 .cp-h-moy { stroke: #c9c2b0; stroke-dasharray: 1.5 3.5; stroke-width: 2.5; }
+.cp-h-sem { stroke: #7bc47f; stroke-dasharray: 9 4; }
 .cp-h-pt { fill: #d4a437; }
 .cp-h-pt-veille { fill: #6cb4ee; }
 .cp-h-pt-moy { fill: #c9c2b0; }
+.cp-h-pt-sem { fill: #7bc47f; }
 .cp-echelle { font-size: 10px; }
 .cp-legende-h { margin: 2px 0 6px; font-size: var(--t-sm); }
 .cp-h-l { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid; margin: 0 5px 3px 10px; vertical-align: middle; }
 .cp-h-l.cp-h-jour { border-color: #d4a437; }
 .cp-h-l.cp-h-veille { border-color: #6cb4ee; border-top-style: dashed; }
 .cp-h-l.cp-h-moy { border-color: #c9c2b0; border-top-style: dotted; }
+.cp-h-l.cp-h-sem { border-color: #7bc47f; border-top-style: dashed; }
 .cp-h-hit { fill: transparent; cursor: pointer; }
 .cp-h-hit:focus-visible { fill: none; stroke: var(--gold); stroke-width: 1.5; }
 .cp-info-h { min-height: 1.5em; margin: 6px 0 0; font-weight: 600; color: var(--text); font-size: var(--t-sm); }
