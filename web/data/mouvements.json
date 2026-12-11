@@ -1,11 +1,26 @@
 {
  "date": "2026-12-11",
  "precedent": "2026-12-10",
- "nb_comparees": 1557,
- "nb_modifiees": 1264,
+ "nb_comparees": 1560,
+ "nb_modifiees": 1265,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
+  {
+   "id": "9782070332861",
+   "isbn13": "9782070332861",
+   "titre": "Le Manoir de l'Enfer",
+   "serie": "Défis Fantastiques",
+   "numero": "286",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 14.14,
+   "apres": 17.09,
+   "pct": 0.209,
+   "nature": "annonces",
+   "nb": 12,
+   "recalibre": false
+  },
   {
    "id": "9782070333301",
    "isbn13": "9782070333301",
@@ -30,7 +45,7 @@
    "version": "V1",
    "etat": "bon",
    "avant": 61.83,
-   "apres": 69.35,
+   "apres": 69.36,
    "pct": 0.122,
    "nature": "annonces",
    "nb": 1,
@@ -45,20 +60,36 @@
    "version": "V1",
    "etat": "bon",
    "avant": 13.21,
-   "apres": 14.61,
-   "pct": 0.106,
+   "apres": 14.64,
+   "pct": 0.108,
    "nature": "annonces",
-   "nb": 42,
+   "nb": 46,
    "recalibre": false
   }
  ],
- "baisses": [],
- "nb_grands_mouvements": 3,
+ "baisses": [
+  {
+   "id": "9782070333240",
+   "isbn13": "9782070333240",
+   "titre": "La Forêt sans Retour",
+   "serie": "L'Œil Noir",
+   "numero": "324",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 13.77,
+   "apres": 12.16,
+   "pct": -0.117,
+   "nature": "annonces",
+   "nb": 2,
+   "recalibre": false
+  }
+ ],
+ "nb_grands_mouvements": 5,
  "modele": {
   "actif": false,
-  "n_paires": 334,
-  "gain": 0.006,
-  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 0.998
+  "n_paires": 333,
+  "gain": 0.005,
+  "raison": "le modèle ne bat pas assez les archives (gain 0%, 15% exigés)",
+  "rapport_global": 0.999
  }
 }
