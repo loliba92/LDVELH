@@ -1859,8 +1859,9 @@
     }).catch(() => { /* historique indisponible (limite de l'interface publique) : rien n'est affiché */ });
   }
   // Pastilles des lignes d'import (niveau 3) : annonces nouvelles de la plateforme depuis 5 h jusqu'à l'heure du dernier relevé, et moyenne des 3 jours précédents à la même heure.
+  // Badge rouge à 0 annonce, orange sous la moyenne, vert au-dessus ; sans couleur si égal ou sans moyenne.
   // Seuls les jours complets comptent (après le début du comptage par plateforme) ; sans eux, la moyenne est « … ».
-  const TICK_DEBUT_H = 5, TICK_JOURS = 3, TICK_SEUIL = 0.1;
+  const TICK_DEBUT_H = 5, TICK_JOURS = 3;
   const tickHeure = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Paris' });
   const tickJour = (t) => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
   function calculerTickers() {
@@ -1893,9 +1894,12 @@
       const x = t && t[z.dataset.tick];
       if (!x) { z.textContent = '…'; z.removeAttribute('title'); return; }
       const moy = x.moy == null ? '…' : x.moy >= 10 ? String(Math.round(x.moy)) : x.moy.toFixed(1).replace(/\.0$/, '').replace('.', ',');
-      const fleche = x.moy == null || x.moy <= 0 ? '' : x.n > x.moy * (1 + TICK_SEUIL) ? ' ▲' : x.n < x.moy * (1 - TICK_SEUIL) ? ' ▼' : '';
-      const phrase = `${x.n} annonce${x.n > 1 ? 's' : ''} depuis 5 h, à ${t.h} h` + (x.moy == null ? ' · moyenne pas encore disponible (comptage par plateforme commencé récemment)' : ` · moyenne à la même heure : ${moy} (${x.jours} jour${x.jours > 1 ? 's' : ''} précédent${x.jours > 1 ? 's' : ''})${fleche ? (fleche.trim() === '▲' ? ', au-dessus' : ', en dessous') : ', proche'}`);
-      z.innerHTML = `<b>${x.n}</b> annonce${x.n > 1 ? 's' : ''} · moy. ${moy} à ${t.h} h${fleche ? `<span aria-hidden="true">${fleche}</span>` : ''}<span class="sr-only"> : ${esc(phrase)}</span>`;
+      const mref = x.moy == null ? null : x.moy >= 10 ? Math.round(x.moy) : Math.round(x.moy * 10) / 10;          // on compare à la moyenne affichée
+      const etat = x.n === 0 ? 'zero' : mref == null ? '' : x.n < mref ? 'bas' : x.n > mref ? 'haut' : '';
+      const fleche = etat === 'haut' ? ' ▲' : etat === 'bas' ? ' ▼' : '';
+      const verdict = { zero: 'aucune annonce', bas: 'en dessous de la moyenne', haut: 'au-dessus de la moyenne' }[etat] || '';
+      const phrase = `${x.n} annonce${x.n > 1 ? 's' : ''} depuis 5 h, à ${t.h} h` + (x.moy == null ? ' · moyenne pas encore disponible (comptage par plateforme commencé récemment)' : ` · moyenne à la même heure : ${moy} (${x.jours} jour${x.jours > 1 ? 's' : ''} précédent${x.jours > 1 ? 's' : ''})`) + (verdict ? `, ${verdict}` : '');
+      z.innerHTML = `<span class="maj-badge${etat ? ` maj-badge-${etat}` : ''}"><b>${x.n}</b> annonce${x.n > 1 ? 's' : ''} · moy. ${moy} à ${t.h} h${fleche ? `<span aria-hidden="true">${fleche}</span>` : ''}</span><span class="sr-only"> : ${esc(phrase)}</span>`;
       z.title = phrase;
     });
   }
