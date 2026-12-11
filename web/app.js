@@ -2532,6 +2532,8 @@
     });
     return [recents, avant];
   }
+  // Annonce de lot ou signalée vendue : pas comptée dans les compteurs de l'accueil (comme le Butin et « annonces en ligne »)
+  const horsCompteur = (titre, lien) => /^Lot de \d+ livres/.test(titre || '') || !!(ANN.lots && ANN.lots[lien]) || !!(ANN.vendues && ANN.vendues[lien]);
   // Zagor : parmi les annonces en ligne, combien sont plus basses que notre estimation (prix du site pour le même état)
   function nbSousEstimation() {
     if (!ANN || !ANN.annonces) return null;
@@ -2539,10 +2541,10 @@
     Object.entries(ANN.annonces).forEach(([isbn, parEtat]) => {
       const b = DATA.find((x) => x.isbn13 === isbn);
       if (!b || !b.prix) return;
-      Object.entries(parEtat).forEach(([cle, liste]) => (liste || []).forEach(([prix, , , origine, vue]) => {
+      Object.entries(parEtat).forEach(([cle, liste]) => (liste || []).forEach(([prix, titre, lien, origine, vue]) => {
         const pub = b.prix[cle];
         const partie = !!(vue && !enLigne(origine) && ANN.date_ebay && vue < ANN.date_ebay);
-        if (pub && !partie && prix < pub) n += 1;
+        if (pub && !partie && !horsCompteur(titre, lien) && prix < pub) n += 1;
       }));
     });
     return n;
@@ -2555,10 +2557,10 @@
     Object.entries(ANN.annonces).forEach(([isbn, parEtat]) => {
       const b = DATA.find((x) => x.isbn13 === isbn);
       if (!b || !b.prix) return;
-      Object.entries(parEtat).forEach(([cle, liste]) => (liste || []).forEach(([prix, , , origine, vue]) => {
+      Object.entries(parEtat).forEach(([cle, liste]) => (liste || []).forEach(([prix, titre, lien, origine, vue]) => {
         const partie = !!(vue && !enLigne(origine) && ANN.date_ebay && vue < ANN.date_ebay);
         const k = verdictImport(prix, b.prix[cle]);
-        if (!k || partie) return;
+        if (!k || partie || horsCompteur(titre, lien)) return;
         v[k === 'super' ? 'pepite' : k] += 1; v.total += 1;
       }));
     });
