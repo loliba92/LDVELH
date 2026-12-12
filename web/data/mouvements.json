@@ -1,8 +1,8 @@
 {
  "date": "2026-12-12",
  "precedent": "2026-12-11",
- "nb_comparees": 1560,
- "nb_modifiees": 1233,
+ "nb_comparees": 1557,
+ "nb_modifiees": 1235,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -67,6 +67,21 @@
    "recalibre": false
   },
   {
+   "id": "9782075138222",
+   "isbn13": "9782075138222",
+   "titre": "La Créature venue du Chaos",
+   "serie": "Défis Fantastiques",
+   "numero": "000",
+   "version": "V5",
+   "etat": "bon",
+   "avant": 6.63,
+   "apres": 7.47,
+   "pct": 0.127,
+   "nature": "annonces",
+   "nb": 18,
+   "recalibre": false
+  },
+  {
    "id": "9782070332861",
    "isbn13": "9782070332861",
    "titre": "Le Manoir de l'Enfer",
@@ -114,12 +129,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 7,
+ "nb_grands_mouvements": 8,
  "modele": {
   "actif": false,
-  "n_paires": 335,
-  "gain": 0.004,
-  "raison": "le modèle ne bat pas assez les archives (gain 0%, 15% exigés)",
-  "rapport_global": 1.0
+  "n_paires": 336,
+  "gain": 0.006,
+  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
+  "rapport_global": 0.999
  }
 }
