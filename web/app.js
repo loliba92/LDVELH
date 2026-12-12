@@ -1899,7 +1899,7 @@
       const fleche = etat === 'haut' ? ' ▲' : etat === 'bas' ? ' ▼' : '';
       const verdict = { zero: 'aucune annonce', bas: 'en dessous de la moyenne', haut: 'au-dessus de la moyenne' }[etat] || '';
       const phrase = `${x.n} annonce${x.n > 1 ? 's' : ''} depuis 5 h, à ${t.h} h` + (x.moy == null ? ' · moyenne pas encore disponible (comptage par plateforme commencé récemment)' : ` · moyenne à la même heure : ${moy} (${x.jours} jour${x.jours > 1 ? 's' : ''} précédent${x.jours > 1 ? 's' : ''})`) + (verdict ? `, ${verdict}` : '');
-      z.innerHTML = `<span class="maj-badge${etat ? ` maj-badge-${etat}` : ''}"><b>${x.n}</b> annonce${x.n > 1 ? 's' : ''} · moy. ${moy} à ${t.h} h${fleche ? `<span aria-hidden="true">${fleche}</span>` : ''}</span><span class="sr-only"> : ${esc(phrase)}</span>`;
+      z.innerHTML = `<span class="maj-badge${etat ? ` maj-badge-${etat}` : ''}"><b>${x.n}</b> vs ${moy} à ${t.h} h${fleche ? `<span aria-hidden="true">${fleche}</span>` : ''}</span><span class="sr-only"> : ${esc(phrase)}</span>`;
       z.title = phrase;
     });
   }
