@@ -150,13 +150,13 @@ JOURS_ANNONCES = 120      # une annonce qui n'est plus en ligne reste consultabl
 
 
 
-SOURCES_ETAT_RAPPROCHE = ("vinted", "leboncoin")          # eBay indique son état : il reste tel quel
+SOURCES_ETAT_RAPPROCHE = ("vinted", "leboncoin")          # eBay : seulement les annonces dont l'état n'est ni dans le code d'état ni dans le titre
 
 
 def rapprocher_etat(annonces, revue):
     """Range chaque annonce dont l'état n'a pas été lu dans l'annonce (colonne « état supposé » à 1, ou inconnue) dans l'état dont la cote est juste en dessous de son prix
     (convenable si le prix est sous toutes les cotes). L'état ne monte jamais au-dessus de l'état enregistré. Un état lu dans l'annonce est gardé.
-    Seules Vinted et Leboncoin sont concernées ; eBay, les lots et les librairies ne bougent pas. Renvoie le nombre d'annonces déplacées."""
+    Vinted, Leboncoin et eBay sont concernés ; les lots et les librairies ne bougent pas. Renvoie le nombre d'annonces déplacées."""
     cotes = {(r["isbn"], r["etat"]): r["publie"] for r in revue if r.get("publie")}
     deplacees = 0
     for isbn, par_etat in annonces.items():
@@ -165,7 +165,7 @@ def rapprocher_etat(annonces, revue):
                 continue
             restantes = []
             for a in par_etat[etat]:
-                if a[3] not in SOURCES_ETAT_RAPPROCHE or str(a[1]).startswith("Lot de ") or a[5] == 0:
+                if not (a[3] in SOURCES_ETAT_RAPPROCHE or "ebay." in str(a[2])) or str(a[1]).startswith("Lot de ") or a[5] == 0:
                     restantes.append(a)
                     continue
                 dessous = [e for e in ETATS[:ETATS.index(etat) + 1] if cotes.get((isbn, e)) and cotes[(isbn, e)] <= a[0]]

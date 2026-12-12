@@ -12,6 +12,7 @@ Identifiants : variables d'environnement EBAY_CLIENT_ID et EBAY_CLIENT_SECRET (c
 import argparse
 import base64
 import csv
+import json
 import os
 import re
 import statistics
@@ -280,14 +281,15 @@ def retenues(items, jour, titre=None, annees=None, ed=None):
     (gardée pour les statistiques, pas pour la cote). Lots, devises étrangères, autres livres et autres années sont écartés."""
     sortie = []
     for it in items:
-        if titre and not concorde(it.get("title", ""), titre, 1.0 if it.get("_titre_seul") else 0.6):
-            continue
-        if it.get("_titre_seul") and not parle_de_la_collection(it.get("title", ""), ed):
-            continue
-        if it.get("_titre_seul") and titre_ambigu(titre, ed):
-            continue                       # titre = nom de la série : l'annonce peut parler de n'importe quel tome ; seul l'ISBN tranche
-        if not annee_compatible(it.get("title", ""), annees):
-            continue
+        if not it.get("_circuit"):          # une annonce du circuit a déjà son édition (titre, photo, page)
+            if titre and not concorde(it.get("title", ""), titre, 1.0 if it.get("_titre_seul") else 0.6):
+                continue
+            if it.get("_titre_seul") and not parle_de_la_collection(it.get("title", ""), ed):
+                continue
+            if it.get("_titre_seul") and titre_ambigu(titre, ed):
+                continue                       # titre = nom de la série : l'annonce peut parler de n'importe quel tome ; seul l'ISBN tranche
+            if not annee_compatible(it.get("title", ""), annees):
+                continue
         age = age_jours(it, jour)
         ancienne = age is not None and age > MAX_AGE_JOURS     # invendue depuis longtemps : prix probablement trop haut
         etat, _suppose = etat_de(it)
@@ -605,6 +607,9 @@ def essayer_modalites(a, token):
 REQUETES_LARGES = ("ldvelh", "livre dont vous êtes le héros", "ldvelh lot", "ldvelh graal", "ldvelh livre dont vous êtes le héros",
                    "ldvelh loup solitaire", "dungeons", "ldvelh sorcellerie", "défis fantastiques", "livre jeu",
                    "alkonost", "elder craft", "scriptarium")          # éditeurs de livres-jeux modernes : 53, 3 et 13 éditions du catalogue
+AUTEURS_LARGES = ("joe dever", "ian livingstone", "steve jackson", "dave morris", "robin waterfield", "mark smith", "paul vernon", "keith martin",
+                  "stephen hand", "jonathan green", "herbie brennan")          # auteurs du genre, comme les recherches du bot sur Vinted
+REQUETES_LARGES = REQUETES_LARGES + ("ldvleh", "dont vous êtes le héros", "dragon d'or", "quête du graal") + AUTEURS_LARGES
 SERIES_TROP_LARGES = {"non classée", "livre-jeu", "histoire", "reine", "duel", "tempus", "les contes", "recto verso", "métamorphose", "destins"}
 
 
@@ -630,6 +635,30 @@ def annonces_connues(dossier):
         return set()
     with open(fichiers[-1], newline="", encoding="utf-8") as f:
         return {m.group(1) for r in csv.DictReader(f) for m in [re.search(r"/itm/(\d+)", r.get("lien", ""))] if m}
+
+
+FICHIER_CIRCUIT = "ebay-circuit.json"          # annonces écartées par le circuit, gardées d'un relevé à l'autre
+
+
+def decisions_precedentes(dossier):
+    """({numéro d'annonce: ISBN} du dernier relevé, numéros des annonces déjà écartées) : le circuit ne les refait pas."""
+    connues, fichiers = {}, sorted(Path(dossier).glob("annonces-20??-??-??.csv"))
+    if fichiers:
+        with open(fichiers[-1], newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                m = re.search(r"/itm/(\d+)", r.get("lien", ""))
+                if m and r.get("isbn13"):
+                    connues[m.group(1)] = r["isbn13"]
+    try:
+        rejetees = set(json.loads((Path(dossier) / FICHIER_CIRCUIT).read_text(encoding="utf-8")).get("rejetees", []))
+    except (OSError, ValueError):
+        rejetees = set()
+    return connues, rejetees
+
+
+def ecrire_rejetees(dossier, rejetees, maximum=50000):
+    """Garde les `maximum` numéros d'annonces écartées les plus récents."""
+    (Path(dossier) / FICHIER_CIRCUIT).write_text(json.dumps({"rejetees": sorted(rejetees, key=int)[-maximum:]}), encoding="utf-8")
 
 
 # Relevé quotidien par balayage : plus aucune recherche par ISBN ni édition par édition (décision du propriétaire). Les recherches larges ramènent toutes
@@ -751,7 +780,7 @@ def main():
     p.add_argument("--essais", type=int, help="compare plusieurs requêtes (ISBN-13, ISBN-10, titre…) sur N éditions, sans enregistrement")
     p.add_argument("--essai-modalites", dest="essai_modalites", type=int, help="compare les annonces à prix fixe, aux enchères et en petites annonces sur N éditions (comptages seulement)")
     p.add_argument("--essai-large", dest="essai_large", type=int, help="balayage large (« ldvelh »…) : N pages de 200 annonces par requête, comptages seulement (3 conseillé)")
-    p.add_argument("--complet", dest="complet", action="store_true", help="force un relevé complet (balayage et recherche édition par édition), même si le dernier date de moins de deux jours")
+    p.add_argument("--complet", dest="complet", action="store_true", help="force l'écriture de la cote (relevé complet), même si le dernier date de moins de deux jours")
     p.add_argument("--balayage-seul", dest="balayage_seul", action="store_true", help="force un relevé de balayage seul (environ 200 appels), sans écrire de ligne de cote")
     p.add_argument("--essai-releve", dest="essai_releve", action="store_true", help="relevé complet par balayage SANS enregistrement : comptages et comparaison avec le dernier relevé")
     p.add_argument("--essai-version", dest="essai_version", type=int, help="essai en deux étapes (titre, description, image) sur N éditions « archive seule » (aucun enregistrement)")
@@ -803,19 +832,15 @@ def main():
     if not pool:
         sys.exit("Le balayage n'a renvoyé aucune annonce : relevé abandonné, rien n'est enregistré.")
     print(f"Balayage : {len(pool)} annonces renvoyées par les recherches larges.")
-    par_isbn = rattacher(pool, cat, fiches, jour)
-    if complet:
-        print("Relevé complet : recherche édition par édition en plus du balayage.")
-        par_edition = {}
-        for isbn, titre, nb_ed, livre, annees in cat:
-            par_edition[isbn] = chercher_elargi(isbn, titre, token, fiches.get(isbn), pause=PAUSE)
-        par_isbn = fusionner_recherches(par_edition, par_isbn)          # les annonces trouvées par ISBN d'abord : elles n'ont pas à passer la concordance stricte du titre
-    else:
+    import circuit_ebay
+    import rapprochement_bot
+    catalogue_titres = rapprochement_bot.charger()
+    connues, rejetees = decisions_precedentes(sortie)
+    classees, bilan, rejetees = circuit_ebay.classer({k: {**v, "_circuit": True} for k, v in pool.items()}, catalogue_titres, token, connues, rejetees)
+    par_isbn = {isbn: classees.get(isbn, []) for isbn, *_ in cat}
+    print("Circuit : " + ", ".join(f"{k} {v}" for k, v in sorted(bilan.items())))
+    if not complet:
         print("Relevé de balayage seul : pas de ligne de cote, les annonces du dernier relevé non retrouvées sont reportées.")
-    import reconciliation_image                                  # réconciliation par image : une annonce vue sous plusieurs éditions va à celle dont la jaquette lui ressemble
-    par_isbn = reconciliation_image.reconcilier(par_isbn, {c[0]: c[3] for c in cat}, RACINE / "web" / "covers")
-    par_isbn = reconciliation_image.verifier_photos(par_isbn, RACINE / "web" / "covers")      # toute annonce retenue : la photo doit montrer l'édition à laquelle elle est rattachée
-    par_isbn = ecarter_ambigues(par_isbn, {c[0]: c[3] for c in cat})
     annonces_gardees = []
     tbe = prix_aberrant.charger_tbe()          # prix du très bon état publié : une annonce à 2 fois ce prix ou plus reste affichée mais n'entre pas dans la cote
     for isbn, titre, nb_ed, livre, annees in cat:
@@ -828,6 +853,7 @@ def main():
               f"{len(lignes)} lignes de cote ; dernier relevé : {len(connues)} annonces ; nouvelles : {len(gardees - connues)} ; connues non retrouvées : {len(connues - gardees)}.")
         return
     sortie.mkdir(parents=True, exist_ok=True)
+    ecrire_rejetees(sortie, rejetees)
     if not complet:
         reportees = lignes_reportees(sortie, jour, [r.get("lien") for r in annonces_gardees])
         annonces_gardees = annonces_gardees + reportees

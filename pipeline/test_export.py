@@ -411,6 +411,12 @@ class TestRapprocherEtat(unittest.TestCase):
         self.assertEqual([l[2] for l in a["1"]["bon"]], ["u1"])
         self.assertEqual({l[2] for l in a["1"]["convenable"]}, {"u2", "u3"})
 
+    def test_ebay_seulement_si_l_etat_est_suppose(self):
+        a = {"1": {"tres_bon": [[17.35, "L", "https://www.ebay.fr/itm/1", "isbn", None, 1], [17.35, "L", "https://www.ebay.fr/itm/2", "titre", None, 0]]}}
+        self.assertEqual(rapprocher_etat(a, self.REVUE), 1)
+        self.assertEqual([l[2] for l in a["1"]["tres_bon"]], ["https://www.ebay.fr/itm/2"])
+        self.assertEqual([l[2] for l in a["1"]["convenable"]], ["https://www.ebay.fr/itm/1"])
+
 
 if __name__ == "__main__":
     unittest.main()
