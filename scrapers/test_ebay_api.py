@@ -183,6 +183,14 @@ class TestEtatNonPrecise(unittest.TestCase):
         self.assertEqual(ebay_api.etat_de({"conditionId": ""}), ("tres_bon", True))
         self.assertEqual(ebay_api.etat_de({"conditionId": "4000"}), ("tres_bon", False))
 
+    def test_etat_lu_dans_le_titre_quand_le_code_manque(self):
+        t = lambda x, c="": ebay_api.etat_de({"conditionId": c, "title": x})
+        self.assertEqual(t("Quête du graal | Livre | état acceptable"), ("convenable", False))
+        self.assertEqual(t("Dragon d'or | Livre | état bon", "3000"), ("bon", False))
+        self.assertEqual(t("Titre | Livre | état très bon"), ("tres_bon", False))
+        self.assertEqual(t("Titre sans état"), ("tres_bon", True))
+        self.assertEqual(t("Titre | état acceptable", "5000"), ("bon", False))     # le code eBay prime
+
     def test_neuf_et_pieces_restent_ecartes(self):
         for code in ("1000", "1500", "7000"):
             self.assertEqual(ebay_api.etat_de({"conditionId": code}), (None, False))
