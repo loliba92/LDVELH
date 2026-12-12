@@ -18,6 +18,7 @@ import rapprochement_bot as cote
 OUVERTURES_MAX = 300          # pages d'annonces ouvertes au plus par jour
 PHOTOS_MAX_PAR_JOUR = 500     # annonces dont la photo est lue au plus par jour (les moins chères d'abord) ; les autres reviennent au relevé suivant
 EDITIONS_POSSIBLES_MAX = 5    # une annonce d'édition incertaine est rattachée à deux à cinq éditions au plus
+PART_TITRE_SEUL = 0.4         # au plus 40 % des photos du jour pour les annonces dont le titre ne désigne aucun livre (comme le bot)
 PAUSE_PHOTOS = 1.0            # secondes entre deux photos téléchargées
 PAUSE_PAGES = 1.0             # secondes entre deux pages ouvertes
 URL_ARTICLE = "https://api.ebay.com/buy/browse/v1/item/{id}"
@@ -187,7 +188,7 @@ def classer(pool, catalogue, token, connues=None, rejetees=None, http=requests, 
     connues, rejetees = dict(connues or {}), set(rejetees or ())
     lot = lot or cote.est_un_lot
     par_isbn, bilan, a_lire = {}, {}, []
-    photos_lues, debut = 0, time.time()
+    photos_lues, photos_genre, debut = 0, 0, time.time()
     pool = dict(sorted(pool.items(), key=lambda kv: prix_total(kv[1])))          # les moins chères d'abord : ce sont celles qui peuvent être au Butin
 
     def noter(cle):
@@ -231,10 +232,11 @@ def classer(pool, catalogue, token, connues=None, rejetees=None, http=requests, 
             else:
                 a_lire.append((numero, it, livre, False, r["jaquette"]))
             continue
-        if cote.cite_le_genre(titre, "") and photos_lues >= photos_max:
-            noter("photo reportée (plafond du jour)"); continue
         if cote.cite_le_genre(titre, ""):
+            if photos_lues >= photos_max or photos_genre >= PART_TITRE_SEUL * photos_max:
+                noter("photo reportée (plafond du jour)"); continue
             photos_lues += 1
+            photos_genre += 1
         r = reconnaitre_au_catalogue(it, catalogue, titre, http) if cote.cite_le_genre(titre, "") else None
         if r is None:
             rejetees.add(numero); noter("ni le titre ni la photo ne reconnaissent un livre"); continue
