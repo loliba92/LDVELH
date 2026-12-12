@@ -41,6 +41,9 @@ ETATS = {"2750": "tres_bon", "4000": "tres_bon", "5000": "bon", "6000": "convena
 # Les annonces « neuf » (1000, 1500…) et « pour pièces » (7000) restent écartées.
 ETAT_SUPPOSE = "tres_bon"
 CODES_NON_PRECISES = {"", "3000"}
+# État écrit dans le titre (« | Livre | état acceptable »).
+ETAT_TITRE = re.compile(r"\bétat\s+(acceptable|très\s+bon|tres\s+bon|bon)\b", re.I)
+ETATS_TITRE = {"acceptable": "convenable", "bon": "bon"}
 
 
 def etat_de(item):
@@ -49,6 +52,10 @@ def etat_de(item):
     if code in ETATS:
         return ETATS[code], False
     if code in CODES_NON_PRECISES:
+        m = ETAT_TITRE.search(item.get("title") or "")
+        if m:
+            mot = re.sub(r"\s+", " ", m.group(1).lower())
+            return ETATS_TITRE.get(mot, "tres_bon"), False
         return ETAT_SUPPOSE, True
     return None, False
 LOT = re.compile(r"\b(lots?|collection|set|pack|x\s?\d+|\d+\s?x|\d+\s+livres|\d+\s+tomes|au choix|a choisir|à choisir|votre choix|au choix parmi|plusieurs titres)\b", re.I)    # « au choix » : une annonce unique pour plusieurs livres, le prix ne dit rien d'un titre précis
