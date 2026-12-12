@@ -1,8 +1,8 @@
 {
  "date": "2026-12-12",
  "precedent": "2026-12-11",
- "nb_comparees": 1557,
- "nb_modifiees": 1234,
+ "nb_comparees": 1560,
+ "nb_modifiees": 1233,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -34,21 +34,6 @@
    "pct": 0.207,
    "nature": "prix éditeur",
    "nb": 0,
-   "recalibre": false
-  },
-  {
-   "id": "9782070333837",
-   "isbn13": "9782070333837",
-   "titre": "Les Spectres de l'Angoisse",
-   "serie": "Défis Fantastiques",
-   "numero": "383",
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 31.29,
-   "apres": 37.33,
-   "pct": 0.193,
-   "nature": "annonces",
-   "nb": 15,
    "recalibre": false
   },
   {
@@ -129,7 +114,7 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 8,
+ "nb_grands_mouvements": 7,
  "modele": {
   "actif": false,
   "n_paires": 336,
