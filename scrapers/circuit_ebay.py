@@ -16,6 +16,7 @@ import jaquette_bot as jaquette
 import rapprochement_bot as cote
 
 OUVERTURES_MAX = 300          # pages d'annonces ouvertes au plus par jour
+PHOTOS_MAX_PAR_JOUR = 500     # annonces dont la photo est lue au plus par jour (les moins chères d'abord) ; les autres reviennent au relevé suivant
 EDITIONS_POSSIBLES_MAX = 5    # une annonce d'édition incertaine est rattachée à deux à cinq éditions au plus
 PAUSE_PHOTOS = 1.0            # secondes entre deux photos téléchargées
 PAUSE_PAGES = 1.0             # secondes entre deux pages ouvertes
@@ -180,12 +181,14 @@ def prix_total(item):
         return 0.0
 
 
-def classer(pool, catalogue, token, connues=None, rejetees=None, http=requests, ouvertures=OUVERTURES_MAX, lot=None):
+def classer(pool, catalogue, token, connues=None, rejetees=None, http=requests, ouvertures=OUVERTURES_MAX, lot=None, photos_max=PHOTOS_MAX_PAR_JOUR):
     """Passe les annonces du balayage dans le circuit. Renvoie ({isbn: [annonces]}, bilan, rejetees).
     `connues` : {numéro: isbn} des annonces déjà rattachées au relevé précédent (rien n'est refait) ; `rejetees` : numéros déjà écartés ; `lot(titre)` : vrai pour un lot."""
     connues, rejetees = dict(connues or {}), set(rejetees or ())
     lot = lot or cote.est_un_lot
     par_isbn, bilan, a_lire = {}, {}, []
+    photos_lues, debut = 0, time.time()
+    pool = dict(sorted(pool.items(), key=lambda kv: prix_total(kv[1])))          # les moins chères d'abord : ce sont celles qui peuvent être au Butin
 
     def noter(cle):
         bilan[cle] = bilan.get(cle, 0) + 1
@@ -197,7 +200,9 @@ def classer(pool, catalogue, token, connues=None, rejetees=None, http=requests, 
             return True
         return False
 
-    for numero, it in pool.items():
+    for rang, (numero, it) in enumerate(pool.items(), 1):
+        if rang % 100 == 0:
+            print(f"  circuit : {rang} annonces sur {len(pool)}, {photos_lues} photos lues, {int(time.time() - debut)} s", flush=True)
         titre = it.get("title", "")
         if numero in connues:
             ranger(numero, it, connues[numero]); noter("déjà rattachée"); continue
@@ -212,6 +217,9 @@ def classer(pool, catalogue, token, connues=None, rejetees=None, http=requests, 
                 if ranger(numero, it, edition_choisie(catalogue, titre, "", None)):
                     noter("réglée par le titre")
                 continue
+            if photos_lues >= photos_max:
+                noter("photo reportée (plafond du jour)"); continue
+            photos_lues += 1
             r = reconnaitre_photo(it, catalogue, titre, http)
             if r is None:
                 a_lire.append((numero, it, livre, False, None)); continue
@@ -223,6 +231,10 @@ def classer(pool, catalogue, token, connues=None, rejetees=None, http=requests, 
             else:
                 a_lire.append((numero, it, livre, False, r["jaquette"]))
             continue
+        if cote.cite_le_genre(titre, "") and photos_lues >= photos_max:
+            noter("photo reportée (plafond du jour)"); continue
+        if cote.cite_le_genre(titre, ""):
+            photos_lues += 1
         r = reconnaitre_au_catalogue(it, catalogue, titre, http) if cote.cite_le_genre(titre, "") else None
         if r is None:
             rejetees.add(numero); noter("ni le titre ni la photo ne reconnaissent un livre"); continue
@@ -255,4 +267,5 @@ def classer(pool, catalogue, token, connues=None, rejetees=None, http=requests, 
         else:
             rejetees.add(numero); noter("page sans édition")
     bilan["pages ouvertes"] = lues
+    bilan["photos lues"] = photos_lues
     return par_isbn, bilan, rejetees

@@ -836,7 +836,8 @@ def main():
     import rapprochement_bot
     catalogue_titres = rapprochement_bot.charger()
     connues, rejetees = decisions_precedentes(sortie)
-    classees, bilan, rejetees = circuit_ebay.classer({k: {**v, "_circuit": True} for k, v in pool.items()}, catalogue_titres, token, connues, rejetees)
+    classees, bilan, rejetees = circuit_ebay.classer({k: {**v, "_circuit": True} for k, v in pool.items()}, catalogue_titres, token, connues, rejetees,
+                                                **({"photos_max": 60, "ouvertures": 20} if a.essai_releve else {}))          # l'essai mesure sur un échantillon
     par_isbn = {isbn: classees.get(isbn, []) for isbn, *_ in cat}
     print("Circuit : " + ", ".join(f"{k} {v}" for k, v in sorted(bilan.items())))
     if not complet:

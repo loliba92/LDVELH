@@ -70,6 +70,14 @@ class TestCircuit(unittest.TestCase):
         self.classer(pool, http, ouvertures=10)
         self.assertLessEqual(http.appels, 1)
 
+    def test_plafond_de_photos_reporte_les_annonces(self):
+        e = self.cat.editions[0]
+        pool = {"1": annonce(1, e["titre"], "5"), "2": annonce(2, e["titre"], "9")}
+        http = Http()
+        par_isbn, bilan, rejetees = self.classer(pool, http, photos_max=0)
+        self.assertEqual((par_isbn, rejetees, http.appels), ({}, set(), 0))
+        self.assertEqual(bilan.get("photo reportée (plafond du jour)"), 2)
+
     def test_photos_de_l_annonce(self):
         it = {"image": {"imageUrl": "https://a/1.jpg"}, "additionalImages": [{"imageUrl": "https://a/2.jpg"}, {"imageUrl": "https://a/1.jpg"}, {"imageUrl": "http://a/3.jpg"}]}
         self.assertEqual(ce.photos(it), ["https://a/1.jpg", "https://a/2.jpg"])
