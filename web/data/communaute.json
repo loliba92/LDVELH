@@ -9,22 +9,10 @@
     "date": "2026-12-07"
   },
   {
-    "nom": "La lettre du héros : décembre 2026",
-    "adresse": "https://lacoteduheros.fr/lettre-du-heros-2026-12.html",
-    "description": "Les V1 Gallimard les plus chers, les prix qui bougent et le nuage de points du marché.",
-    "texte_flux": "La lettre du héros de décembre 2026 est en ligne ! Les V1 Gallimard les plus chers, les prix qui bougent et le nuage de points du marché. Gratuite, à télécharger et à partager.\n\nLe marché en bref : cote médiane des V1 Gallimard à 20 € ou plus, 30 € en bon état (+9 % en un mois).",
-    "image": "data/communaute/lettre-du-heros-2026-12.jpg",
-    "image_flux": "data/communaute/lettre-du-heros-2026-12-partage.jpg",
-    "date": "2026-12-05"
-  },
-  {
-    "nom": "Le marché de décembre",
-    "adresse": "https://lacoteduheros.fr/marche-decembre-2026.html",
-    "description": "Le point sur les prix de décembre : plus fortes baisses et hausses sur 4 semaines, livres à surveiller et conseils.",
-    "texte_flux": "Le marché en décembre : les livres dont vous êtes le héros.\n\nCe qui a le plus baissé\n- La Forêt de la Malédiction (Défis Fantastiques 269, V3) : -54 %, de 7,37 € à 3,38 €\n- Le Talisman de la mort (Défis Fantastiques 289, V4) : -54 %, de 10,98 € à 5,08 €\n- La Vengeance du Ninja (La Voie du Tigre 373, V1) : -52 %, de 18,86 € à 9,01 €\n\nCe qui a le plus monté\n- L'Emeraude de la Rivière Noire (Sherlock Holmes 623, V2) : +138 %, de 10,59 € à 25,23 €\n- Le Combat des Loups (Loup Solitaire 720, V1) : +121 %, de 14,01 € à 30,96 €\n- La Malédiction de Naar (Loup Solitaire 749, V1) : +75 %, de 36,74 € à 64,31 €\n\nSur 358 livres suivis, la variation médiane est de -9 % sur le mois.\n\nLes livres à surveiller\nLeur cote baisse régulièrement depuis 4 semaines et une annonce est déjà au niveau de la nouvelle cote, ou en dessous. 40 en ce moment :\n- La Vengeance du Ninja (La Voie du Tigre 373, V1) : cote de 18,86 € à 9,01 €, annonce à partir de 8,95 €\n- La Conspiration des Dynamiteurs (Sherlock Holmes 650, V1) : cote de 28,94 € à 16,42 €, annonce à partir de 14,20 €\n- La Métropole de la Peur (Loup Solitaire 472, V3) : cote de 17,23 € à 10,47 €, annonce à partir de 8,63 €\n\nNos conseils\n- Une baisse qui dure plusieurs semaines en dit plus qu'une variation d'un jour : c'est le bon moment pour compléter une série.\n- Méfiez-vous des fortes hausses : elles reposent parfois sur peu de ventes.\n- Vérifiez toujours l'édition (V1, V2…), l'état et les frais de port avant d'acheter.\n- Une annonce très en dessous de la cote peut cacher une autre édition ou un livre abîmé : ouvrez-la et lisez-la en entier.\n- Ces repères aident à choisir, ils ne garantissent aucun prix futur.\n\nLe guide de référence de décembre est prêt : compte gratuit avec Google.",
-    "image": "data/communaute/marche-decembre-2026.jpg",
-    "image_flux": "data/communaute/marche-decembre-2026-partage.jpg",
-    "date": "2026-12-01"
+    "nom": "Fatum, par JDR Ninja",
+    "adresse": "https://jdr.ninja/jdr-solo",
+    "description": "Des aventures dont vous êtes le héros à lire gratuitement dans le navigateur, avec fiche de personnage, combats et sauvegarde de la partie. Les auteurs peuvent aussi y écrire et publier leurs propres livres-jeux.",
+    "image": "data/communaute/328a43b8a5de.jpg"
   },
   {
     "nom": "Guide de référence : édition de décembre 2026",
@@ -37,13 +25,13 @@
     "guid": "https://lacoteduheros.fr/guide-reference.html#guide-2026-12-marche"
   },
   {
-    "nom": "Trouver les bonnes affaires",
-    "adresse": "https://lacoteduheros.fr/trouver-les-bonnes-affaires.html",
-    "description": "Comment chercher les annonces, les filtrer, lancer la Chasse et repérer les livres pas chers dans le Butin.",
-    "texte_flux": "Trouver les bonnes affaires : le mode d'emploi.\n\nPour chercher un livre pas cher, ouvrez « Butins et Annonces » dans le menu.\n\n1. L'onglet Butin : les annonces à 50 % du prix du site ou moins, même édition, même état, au moins 3 € d'économie.\n2. L'onglet Annonces : toutes les annonces reçues. Touchez « Chasse » pour ne garder que les pépites et les annonces moins chères que le site, les plus récentes d'abord.\n3. Affinez avec les filtres : ★ À trouver, Pépites, Pas cher et mieux, origine, série, éditeur, état, prix.\n\nOuvrez toujours l'annonce pour vérifier le livre, l'état et les frais de port.",
-    "image": "data/communaute/trouver-les-bonnes-affaires.jpg",
-    "image_flux": "data/communaute/trouver-les-bonnes-affaires-partage.jpg",
-    "date": "2026-12-01"
+    "nom": "La lettre du héros : décembre 2026",
+    "adresse": "https://lacoteduheros.fr/lettre-du-heros-2026-12.html",
+    "description": "Les V1 Gallimard les plus chers, les prix qui bougent et le nuage de points du marché.",
+    "texte_flux": "La lettre du héros de décembre 2026 est en ligne ! Les V1 Gallimard les plus chers, les prix qui bougent et le nuage de points du marché. Gratuite, à télécharger et à partager.\n\nLe marché en bref : cote médiane des V1 Gallimard à 20 € ou plus, 30 € en bon état (+9 % en un mois).",
+    "image": "data/communaute/lettre-du-heros-2026-12.jpg",
+    "image_flux": "data/communaute/lettre-du-heros-2026-12-partage.jpg",
+    "date": "2026-12-05"
   },
   {
     "nom": "Le guide de référence, offert",
@@ -55,15 +43,6 @@
     "date": "2026-11-22"
   },
   {
-    "nom": "Trois mois de Sorcier offerts",
-    "adresse": "https://lacoteduheros.fr/essai-sorcier.html",
-    "description": "Créez votre compte Héros : pendant 3 mois, les outils du Sorcier sont offerts. Ce que vous découvrez, expliqué simplement.",
-    "texte_flux": "Trois mois de Sorcier offerts.\n\nVous créez votre compte Héros ? Dès votre première connexion, vous profitez aussi de tous les outils du Sorcier pendant 3 mois, sans rien faire : l'accès aux annonces, le Butin (les annonces à 50 % du prix du site ou moins), toutes les pépites, l'évolution des prix, le lot d'achat et de vente, l'ajout de livres par ISBN et le guide de référence en PDF.\n\nLe compte est gratuit, passe par Google, et votre collection reste dans votre propre Google Drive.",
-    "image": "data/communaute/essai-sorcier.jpg",
-    "image_flux": "data/communaute/essai-sorcier-partage.jpg",
-    "date": "2026-11-21"
-  },
-  {
     "nom": "Le lot d'achat et de vente",
     "adresse": "https://lacoteduheros.fr/lot.html",
     "description": "Un outil réservé aux Sorciers : cochez plusieurs livres et voyez le prix à offrir, le prix à afficher et le port du lot, avec un exemple pas à pas.",
@@ -71,6 +50,15 @@
     "image": "data/communaute/lot.jpg",
     "image_flux": "data/communaute/lot-partage.jpg",
     "date": "2026-11-05"
+  },
+  {
+    "nom": "Le marché de décembre",
+    "adresse": "https://lacoteduheros.fr/marche-decembre-2026.html",
+    "description": "Le point sur les prix de décembre : plus fortes baisses et hausses sur 4 semaines, livres à surveiller et conseils.",
+    "texte_flux": "Le marché en décembre : les livres dont vous êtes le héros.\n\nCe qui a le plus baissé\n- La Forêt de la Malédiction (Défis Fantastiques 269, V3) : -54 %, de 7,37 € à 3,38 €\n- Le Talisman de la mort (Défis Fantastiques 289, V4) : -54 %, de 10,98 € à 5,08 €\n- La Vengeance du Ninja (La Voie du Tigre 373, V1) : -52 %, de 18,86 € à 9,01 €\n\nCe qui a le plus monté\n- L'Emeraude de la Rivière Noire (Sherlock Holmes 623, V2) : +138 %, de 10,59 € à 25,23 €\n- Le Combat des Loups (Loup Solitaire 720, V1) : +121 %, de 14,01 € à 30,96 €\n- La Malédiction de Naar (Loup Solitaire 749, V1) : +75 %, de 36,74 € à 64,31 €\n\nSur 358 livres suivis, la variation médiane est de -9 % sur le mois.\n\nLes livres à surveiller\nLeur cote baisse régulièrement depuis 4 semaines et une annonce est déjà au niveau de la nouvelle cote, ou en dessous. 40 en ce moment :\n- La Vengeance du Ninja (La Voie du Tigre 373, V1) : cote de 18,86 € à 9,01 €, annonce à partir de 8,95 €\n- La Conspiration des Dynamiteurs (Sherlock Holmes 650, V1) : cote de 28,94 € à 16,42 €, annonce à partir de 14,20 €\n- La Métropole de la Peur (Loup Solitaire 472, V3) : cote de 17,23 € à 10,47 €, annonce à partir de 8,63 €\n\nNos conseils\n- Une baisse qui dure plusieurs semaines en dit plus qu'une variation d'un jour : c'est le bon moment pour compléter une série.\n- Méfiez-vous des fortes hausses : elles reposent parfois sur peu de ventes.\n- Vérifiez toujours l'édition (V1, V2…), l'état et les frais de port avant d'acheter.\n- Une annonce très en dessous de la cote peut cacher une autre édition ou un livre abîmé : ouvrez-la et lisez-la en entier.\n- Ces repères aident à choisir, ils ne garantissent aucun prix futur.\n\nLe guide de référence de décembre est prêt : compte gratuit avec Google.",
+    "image": "data/communaute/marche-decembre-2026.jpg",
+    "image_flux": "data/communaute/marche-decembre-2026-partage.jpg",
+    "date": "2026-12-01"
   },
   {
     "nom": "Le profil Sorcier arrive",
@@ -89,12 +77,6 @@
     "date": "2026-11-05"
   },
   {
-    "nom": "Fatum, par JDR Ninja",
-    "adresse": "https://jdr.ninja/jdr-solo",
-    "description": "Des aventures dont vous êtes le héros à lire gratuitement dans le navigateur, avec fiche de personnage, combats et sauvegarde de la partie. Les auteurs peuvent aussi y écrire et publier leurs propres livres-jeux.",
-    "image": "data/communaute/328a43b8a5de.jpg"
-  },
-  {
     "nom": "Les éditions Alkonost",
     "adresse": "https://alkonost-editions.com/",
     "description": "Maison d’édition associative qui publie des livres-jeux de très grande qualité, du « Livre dont vous êtes le héros » aux créations francophones d’aujourd’hui, ainsi qu’un magazine en ligne. Son esprit : le rêve, le frisson et l’extraordinaire.",
@@ -105,5 +87,14 @@
     "adresse": "https://www.editionselvyon.com/",
     "description": "Éditeur de livres-jeux, de LDVELH et de RPG solo, qui publie aussi des jeux de société. Ses projets naissent de campagnes de financement sur La Ruche. Nous avons hâte de découvrir La Quête du Guerrier, et L’Auberge de l’Épouvante, que l’on peut même jouer directement dans le navigateur.",
     "image": "data/communaute/c1f5a31f4684.jpg"
+  },
+  {
+    "nom": "Trouver les bonnes affaires",
+    "adresse": "https://lacoteduheros.fr/trouver-les-bonnes-affaires.html",
+    "description": "Comment chercher les annonces, les filtrer, lancer la Chasse et repérer les livres pas chers dans le Butin.",
+    "texte_flux": "Trouver les bonnes affaires : le mode d'emploi.\n\nPour chercher un livre pas cher, ouvrez « Butins et Annonces » dans le menu.\n\n1. L'onglet Butin : les annonces à 50 % du prix du site ou moins, même édition, même état, au moins 3 € d'économie.\n2. L'onglet Annonces : toutes les annonces reçues. Touchez « Chasse » pour ne garder que les pépites et les annonces moins chères que le site, les plus récentes d'abord.\n3. Affinez avec les filtres : ★ À trouver, Pépites, Pas cher et mieux, origine, série, éditeur, état, prix.\n\nOuvrez toujours l'annonce pour vérifier le livre, l'état et les frais de port.",
+    "image": "data/communaute/trouver-les-bonnes-affaires.jpg",
+    "image_flux": "data/communaute/trouver-les-bonnes-affaires-partage.jpg",
+    "date": "2026-12-01"
   }
 ]
