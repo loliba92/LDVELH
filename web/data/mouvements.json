@@ -2,9 +2,9 @@
  "date": "2026-12-13",
  "precedent": "2026-12-12",
  "nb_comparees": 1557,
- "nb_modifiees": 1219,
+ "nb_modifiees": 1217,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 3,
+ "nouvelles_cotes": 0,
  "hausses": [
   {
    "id": "9782075227285",
@@ -133,8 +133,8 @@
  "modele": {
   "actif": false,
   "n_paires": 337,
-  "gain": 0.005,
+  "gain": 0.008,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 0.999
+  "rapport_global": 0.998
  }
 }
