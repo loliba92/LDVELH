@@ -2,9 +2,9 @@
  "date": "2026-12-13",
  "precedent": "2026-12-12",
  "nb_comparees": 1557,
- "nb_modifiees": 1219,
+ "nb_modifiees": 1223,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
   {
    "id": "9782075227285",
@@ -30,8 +30,8 @@
    "version": "V2",
    "etat": "bon",
    "avant": 9.86,
-   "apres": 11.28,
-   "pct": 0.144,
+   "apres": 11.29,
+   "pct": 0.145,
    "nature": "archives",
    "nb": 0,
    "recalibre": false
@@ -49,21 +49,6 @@
    "pct": 0.115,
    "nature": "annonces",
    "nb": 19,
-   "recalibre": false
-  },
-  {
-   "id": "9782070519040",
-   "isbn13": "9782070519040",
-   "titre": "Le Démon des Profondeurs",
-   "serie": "Loup Solitaire",
-   "numero": "946",
-   "version": "V2",
-   "etat": "bon",
-   "avant": 50.32,
-   "apres": 55.5,
-   "pct": 0.103,
-   "nature": "annonces",
-   "nb": 26,
    "recalibre": false
   },
   {
@@ -114,12 +99,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 7,
+ "nb_grands_mouvements": 6,
  "modele": {
   "actif": false,
   "n_paires": 337,
-  "gain": 0.008,
+  "gain": 0.006,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 0.992
+  "rapport_global": 0.998
  }
 }
