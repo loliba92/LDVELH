@@ -4,7 +4,7 @@
  "nb_comparees": 1557,
  "nb_modifiees": 1219,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
   {
    "id": "9782075227285",
@@ -133,8 +133,8 @@
  "modele": {
   "actif": false,
   "n_paires": 337,
-  "gain": 0.008,
+  "gain": 0.005,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 0.998
+  "rapport_global": 0.999
  }
 }
