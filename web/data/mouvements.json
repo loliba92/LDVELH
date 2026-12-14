@@ -4,21 +4,21 @@
  "nb_comparees": 1557,
  "nb_modifiees": 1214,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
   {
-   "id": "9782070333837",
-   "isbn13": "9782070333837",
-   "titre": "Les Spectres de l'Angoisse",
+   "id": "9782070334148",
+   "isbn13": "9782070334148",
+   "titre": "L'Epée du Samourai",
    "serie": "Défis Fantastiques",
-   "numero": "383",
+   "numero": "414",
    "version": "V1",
    "etat": "tres_bon",
-   "avant": 30.39,
-   "apres": 36.02,
-   "pct": 0.185,
-   "nature": "annonces",
-   "nb": 15,
+   "avant": 17.64,
+   "apres": 20.48,
+   "pct": 0.161,
+   "nature": "ventes",
+   "nb": 2,
    "recalibre": false
   },
   {
@@ -47,7 +47,7 @@
    "version": "V4",
    "etat": "bon",
    "avant": 30.58,
-   "apres": 26.32,
+   "apres": 26.33,
    "pct": -0.139,
    "nature": "annonces",
    "nb": 4,
@@ -72,9 +72,9 @@
  "nb_grands_mouvements": 4,
  "modele": {
   "actif": false,
-  "n_paires": 337,
-  "gain": 0.011,
+  "n_paires": 338,
+  "gain": 0.009,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 0.999
+  "rapport_global": 1.0
  }
 }
