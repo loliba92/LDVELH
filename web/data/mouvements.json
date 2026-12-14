@@ -2,9 +2,9 @@
  "date": "2026-12-14",
  "precedent": "2026-12-13",
  "nb_comparees": 1557,
- "nb_modifiees": 1210,
+ "nb_modifiees": 1214,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
   {
    "id": "9782070333837",
@@ -19,6 +19,21 @@
    "pct": 0.185,
    "nature": "annonces",
    "nb": 15,
+   "recalibre": false
+  },
+  {
+   "id": "9782070334148",
+   "isbn13": "9782070334148",
+   "titre": "L'Epée du Samourai",
+   "serie": "Défis Fantastiques",
+   "numero": "414",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 17.64,
+   "apres": 20.48,
+   "pct": 0.161,
+   "nature": "ventes",
+   "nb": 2,
    "recalibre": false
   },
   {
@@ -52,14 +67,29 @@
    "nature": "annonces",
    "nb": 4,
    "recalibre": false
+  },
+  {
+   "id": "9782070520312",
+   "isbn13": "9782070520312",
+   "titre": "Initiation au Jeu d'Aventure",
+   "serie": "L'Œil Noir",
+   "numero": "000",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 99.98,
+   "apres": 87.04,
+   "pct": -0.129,
+   "nature": "annonces",
+   "nb": 7,
+   "recalibre": false
   }
  ],
- "nb_grands_mouvements": 3,
+ "nb_grands_mouvements": 5,
  "modele": {
   "actif": false,
-  "n_paires": 336,
-  "gain": 0.009,
+  "n_paires": 338,
+  "gain": 0.006,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.0
+  "rapport_global": 0.999
  }
 }
