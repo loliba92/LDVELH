@@ -4,7 +4,7 @@
  "nb_comparees": 1557,
  "nb_modifiees": 1200,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
   {
    "id": "9782070334148",
@@ -30,8 +30,8 @@
    "version": "V4",
    "etat": "tres_bon",
    "avant": 6.92,
-   "apres": 8.06,
-   "pct": 0.165,
+   "apres": 8.08,
+   "pct": 0.168,
    "nature": "prix éditeur",
    "nb": 0,
    "recalibre": false
@@ -45,8 +45,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 27.45,
-   "apres": 31.5,
-   "pct": 0.148,
+   "apres": 31.57,
+   "pct": 0.15,
    "nature": "annonces",
    "nb": 2,
    "recalibre": false
@@ -107,18 +107,18 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 87.04,
-   "apres": 77.99,
-   "pct": -0.104,
+   "apres": 77.46,
+   "pct": -0.11,
    "nature": "annonces",
-   "nb": 7,
+   "nb": 6,
    "recalibre": false
   }
  ],
  "nb_grands_mouvements": 7,
  "modele": {
   "actif": false,
-  "n_paires": 337,
-  "gain": 0.01,
+  "n_paires": 339,
+  "gain": 0.008,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
   "rapport_global": 1.001
  }
