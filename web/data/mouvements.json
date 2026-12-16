@@ -1,8 +1,8 @@
 {
  "date": "2026-12-16",
  "precedent": "2026-12-15",
- "nb_comparees": 1560,
- "nb_modifiees": 1192,
+ "nb_comparees": 1557,
+ "nb_modifiees": 1191,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -92,8 +92,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 17.77,
-   "apres": 15.93,
-   "pct": -0.104,
+   "apres": 15.81,
+   "pct": -0.11,
    "nature": "annonces",
    "nb": 7,
    "recalibre": false
@@ -102,9 +102,9 @@
  "nb_grands_mouvements": 6,
  "modele": {
   "actif": false,
-  "n_paires": 337,
-  "gain": 0.013,
+  "n_paires": 338,
+  "gain": 0.008,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.003
+  "rapport_global": 1.002
  }
 }
