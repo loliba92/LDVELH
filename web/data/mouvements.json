@@ -1,8 +1,8 @@
 {
  "date": "2026-12-16",
  "precedent": "2026-12-15",
- "nb_comparees": 1557,
- "nb_modifiees": 1190,
+ "nb_comparees": 1560,
+ "nb_modifiees": 1192,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -22,6 +22,21 @@
    "recalibre": false
   },
   {
+   "id": "9782070333356",
+   "isbn13": "9782070333356",
+   "titre": "Rendez-vous avec la M.O.R.T",
+   "serie": "Défis Fantastiques",
+   "numero": "335",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 10.35,
+   "apres": 12.46,
+   "pct": 0.204,
+   "nature": "annonces",
+   "nb": 8,
+   "recalibre": false
+  },
+  {
    "id": "9782070333288",
    "isbn13": "9782070333288",
    "titre": "Les Portes de l'Au-delà",
@@ -30,10 +45,10 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 11.44,
-   "apres": 13.69,
-   "pct": 0.197,
+   "apres": 13.72,
+   "pct": 0.199,
    "nature": "annonces",
-   "nb": 18,
+   "nb": 19,
    "recalibre": false
   },
   {
@@ -67,12 +82,28 @@
    "recalibre": false
   }
  ],
- "baisses": [],
- "nb_grands_mouvements": 4,
+ "baisses": [
+  {
+   "id": "9782070335039",
+   "isbn13": "9782070335039",
+   "titre": "Caïthness l'Elémentaliste",
+   "serie": "Défis et Sortilèges",
+   "numero": "503",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 17.77,
+   "apres": 15.93,
+   "pct": -0.104,
+   "nature": "annonces",
+   "nb": 7,
+   "recalibre": false
+  }
+ ],
+ "nb_grands_mouvements": 6,
  "modele": {
   "actif": false,
-  "n_paires": 338,
-  "gain": 0.008,
+  "n_paires": 337,
+  "gain": 0.013,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
   "rapport_global": 1.003
  }
