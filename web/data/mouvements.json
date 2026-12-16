@@ -1,8 +1,8 @@
 {
  "date": "2026-12-16",
  "precedent": "2026-12-15",
- "nb_comparees": 1560,
- "nb_modifiees": 1192,
+ "nb_comparees": 1557,
+ "nb_modifiees": 1191,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -102,8 +102,8 @@
  "nb_grands_mouvements": 6,
  "modele": {
   "actif": false,
-  "n_paires": 337,
-  "gain": 0.013,
+  "n_paires": 338,
+  "gain": 0.01,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
   "rapport_global": 1.003
  }
