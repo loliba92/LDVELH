@@ -1893,6 +1893,24 @@
    "le": "2026-11-06",
    "par": "loliba (superadmin)"
   },
+  "9782070566389|bon": {
+   "prix": 22.47,
+   "decision": "corrige",
+   "le": "2026-12-16",
+   "par": "loliba (superadmin)"
+  },
+  "9782070566389|convenable": {
+   "prix": 15.0,
+   "decision": "corrige",
+   "le": "2026-12-16",
+   "par": "loliba (superadmin)"
+  },
+  "9782070566389|tres_bon": {
+   "prix": 30.0,
+   "decision": "corrige",
+   "le": "2026-12-16",
+   "par": "loliba (superadmin)"
+  },
   "9782070566440|bon": {
    "prix": 6.48,
    "decision": "corrige",
