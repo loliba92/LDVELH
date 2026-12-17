@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-16",
+  "genere_le": "2026-12-17",
   "nb_versions": 539,
   "nb_livres": 296,
   "nb_series": 47,
@@ -15,13 +15,13 @@
     "Prix demandé (annonce active)",
     "Prix historique"
   ],
-  "nb_prix_actuels": 729,
+  "nb_prix_actuels": 728,
   "calibration": {
     "actif": false,
-    "n_paires": 336,
-    "gain": 0.008,
+    "n_paires": 337,
+    "gain": 0.005,
     "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-    "calcule_le": "2026-12-16",
+    "calcule_le": "2026-12-17",
     "rapport_global": 1.003,
     "nb_recalibres": 0
   }
