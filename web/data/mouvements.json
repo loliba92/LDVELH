@@ -1,8 +1,8 @@
 {
  "date": "2026-12-17",
  "precedent": "2026-12-16",
- "nb_comparees": 1560,
- "nb_modifiees": 1186,
+ "nb_comparees": 1557,
+ "nb_modifiees": 1183,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -20,13 +20,28 @@
    "nature": "prix éditeur",
    "nb": 0,
    "recalibre": false
+  },
+  {
+   "id": "9782070669097",
+   "isbn13": "9782070669097",
+   "titre": "Retour à la Montagne de Feu",
+   "serie": "Défis Fantastiques",
+   "numero": "717",
+   "version": "V4",
+   "etat": "bon",
+   "avant": 4.21,
+   "apres": 4.72,
+   "pct": 0.121,
+   "nature": "ventes",
+   "nb": 1,
+   "recalibre": false
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 1,
+ "nb_grands_mouvements": 2,
  "modele": {
   "actif": false,
-  "n_paires": 336,
+  "n_paires": 337,
   "gain": 0.006,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
   "rapport_global": 1.003
