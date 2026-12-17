@@ -2578,6 +2578,16 @@
     const legende = VERDICTS_DONUT.map(([k, lib, c]) => `<li><i style="background:${c}"></i>${lib} <b>${f(v[k] || 0)}</b></li>`).join('');
     return `<div class="tb-donut"><svg viewBox="0 0 36 36" width="64" height="64" role="img" aria-label="Répartition des annonces en ligne : ${VERDICTS_DONUT.map(([k, lib]) => lib + ' ' + f(v[k] || 0)).join(', ')}"><g transform="rotate(-90 18 18)">${segments}</g></svg><ul>${legende}</ul></div>`;
   };
+  // Barres horizontales : une ligne par verdict, largeur proportionnelle au plus grand effectif (minimum visible)
+  const barresVerdicts = (v, f) => {
+    if (!v || !v.total) return '';
+    const max = Math.max(...VERDICTS_DONUT.map(([k]) => v[k] || 0), 1);
+    const lignes = VERDICTS_DONUT.map(([k, lib, c]) => {
+      const n = v[k] || 0, w = n ? Math.max(2, (100 * n) / max) : 0;
+      return `<li><span>${lib}</span><em><i style="width:${w.toFixed(1)}%;background:${c}"></i></em><b>${f(n)}</b></li>`;
+    }).join('');
+    return `<ul class="tb-barres" aria-label="Annonces en ligne par verdict">${lignes}</ul>`;
+  };
   // Les totaux restent affichés : gardés sur l'appareil (derniers chiffres connus), « … » tant qu'on n'en a aucun, jamais une carte qui disparaît
   const CLE_COMPTEURS = 'cdh-compteurs-accueil';
   const compteursGardes = () => { try { return JSON.parse(localStorage.getItem(CLE_COMPTEURS) || 'null') || {}; } catch (e) { return {}; } };
@@ -2593,7 +2603,10 @@
     if (na != null) d.na = na;
     if (sous != null) d.sous = sous;
     const rep = niv3 && DATA.length ? repartitionVerdicts() : null;
-    if (rep && rep.total) d.v = rep;
+    if (rep && rep.total) {
+      if (nb != null && nb !== rep.pepite) { rep.total += nb - rep.pepite; rep.pepite = nb; }          // « Pépite » reprend le compte du Butin (mêmes exclusions)
+      d.v = rep;
+    }
     const aj = ajoutsSur24h();
     if (aj) d.aj = aj;
     if (nb != null || na != null || sous != null || aj || rep) garderCompteurs(d);
@@ -2611,7 +2624,7 @@
       <p class="tb-titre">Butins et Annonces</p>
       <div class="tb-chiffres">
         <div class="tb-chiffre tb-butin"><b>${f(d.nb)}</b><span>pépite${d.nb > 1 ? 's' : ''} au Butin</span><small>- de 50\u00a0% du prix</small></div>
-        <div class="tb-chiffre tb-annonces"><b>${f(d.na)}</b><span>annonce${d.na > 1 ? 's' : ''} en ligne</span><small>${sousTxt}</small></div>${niv3 ? donutVerdicts(d.v, f) : ''}
+        <div class="tb-chiffre tb-annonces"><b>${f(d.na)}</b><span>annonce${d.na > 1 ? 's' : ''} en ligne</span><small>${sousTxt}</small></div>${niv3 ? donutVerdicts(d.v, f) + barresVerdicts(d.v, f) : ''}
         <div class="tb-chiffre tb-ajouts"><b>${d.aj ? '+' + f(d.aj[0]) : '…'}</b><span>ajoutée${d.aj && d.aj[0] > 1 ? 's' : ''} sur 24\u00a0h</span><small>${evolTxt}</small></div>
       </div>
       <div class="tb-liens"><a class="bouton" href="butin.html#pepites">Voir le Butin</a><a class="bouton bouton-clair" href="butin.html#recues">Voir les annonces</a>${niv3 ? '<a class="bouton bouton-clair" href="butin.html#analyse">Analyse</a>' : ''}</div>
