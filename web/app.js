@@ -2603,7 +2603,10 @@
     if (na != null) d.na = na;
     if (sous != null) d.sous = sous;
     const rep = niv3 && DATA.length ? repartitionVerdicts() : null;
-    if (rep && rep.total) d.v = rep;
+    if (rep && rep.total) {
+      if (nb != null && nb !== rep.pepite) { rep.total += nb - rep.pepite; rep.pepite = nb; }          // « Pépite » reprend le compte du Butin (mêmes exclusions)
+      d.v = rep;
+    }
     const aj = ajoutsSur24h();
     if (aj) d.aj = aj;
     if (nb != null || na != null || sous != null || aj || rep) garderCompteurs(d);
