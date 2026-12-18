@@ -2194,6 +2194,7 @@ a.maj-ligne:hover { background: var(--surface-2); }
 .maj-nom { font-weight: 700; }
 .maj-ligne.maj-long { grid-template-columns: auto minmax(0, 1fr); row-gap: 2px; }          /* texte long (limite d'appels eBay…) : sous le nom, pas à côté */
 .maj-ligne.maj-long .maj-quand { grid-column: 2; text-align: left; }
+@media (max-width: 600px) { .maj-ligne.maj-long-tel { grid-template-columns: auto minmax(0, 1fr); row-gap: 2px; } .maj-ligne.maj-long-tel .maj-quand { grid-column: 2; text-align: left; } }          /* import : texte ajouté après l'affichage */
 .maj-quand { color: var(--muted); font-size:var(--t-sm); text-align: right; }
 .maj-tick { grid-column: 2 / -1; color: var(--muted); font-size: var(--t-sm); }
 .maj-tick b { color: var(--text); }
