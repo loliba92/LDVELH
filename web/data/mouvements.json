@@ -1,11 +1,26 @@
 {
  "date": "2026-12-18",
  "precedent": "2026-12-17",
- "nb_comparees": 1557,
- "nb_modifiees": 1159,
+ "nb_comparees": 1563,
+ "nb_modifiees": 1176,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
+  {
+   "id": "9782070520350",
+   "isbn13": "9782070520350",
+   "titre": "Talisman 1",
+   "serie": "Jeux Gallimard",
+   "numero": "1",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 0.01,
+   "apres": 0.74,
+   "pct": 73.0,
+   "nature": "archives",
+   "nb": 0,
+   "recalibre": false
+  },
   {
    "id": "9782075123150",
    "isbn13": "9782075123150",
@@ -15,8 +30,8 @@
    "version": "V5",
    "etat": "tres_bon",
    "avant": 7.25,
-   "apres": 8.75,
-   "pct": 0.207,
+   "apres": 8.8,
+   "pct": 0.214,
    "nature": "annonces",
    "nb": 7,
    "recalibre": false
@@ -33,7 +48,22 @@
    "apres": 12.34,
    "pct": 0.183,
    "nature": "annonces",
-   "nb": 18,
+   "nb": 19,
+   "recalibre": false
+  },
+  {
+   "id": "9782070334858",
+   "isbn13": "9782070334858",
+   "titre": "Pour l'Indépendance",
+   "serie": "Histoire",
+   "numero": "485",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 26.39,
+   "apres": 31.19,
+   "pct": 0.182,
+   "nature": "annonces",
+   "nb": 6,
    "recalibre": false
   },
   {
@@ -52,21 +82,6 @@
    "recalibre": false
   },
   {
-   "id": "9782070334858",
-   "isbn13": "9782070334858",
-   "titre": "Pour l'Indépendance",
-   "serie": "Histoire",
-   "numero": "485",
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 26.39,
-   "apres": 30.8,
-   "pct": 0.167,
-   "nature": "annonces",
-   "nb": 6,
-   "recalibre": false
-  },
-  {
    "id": "9782070566891",
    "isbn13": "9782070566891",
    "titre": "Un Duel dans le Yorkshire",
@@ -75,8 +90,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 27.48,
-   "apres": 31.37,
-   "pct": 0.142,
+   "apres": 31.46,
+   "pct": 0.145,
    "nature": "annonces",
    "nb": 2,
    "recalibre": false
@@ -95,6 +110,21 @@
    "nature": "annonces",
    "nb": 11,
    "recalibre": false
+  },
+  {
+   "id": "9782070333424",
+   "isbn13": "9782070333424",
+   "titre": "Le Navire des Âmes Perdues",
+   "serie": "L'Œil Noir",
+   "numero": "342",
+   "version": "V1",
+   "etat": "bon",
+   "avant": 12.36,
+   "apres": 13.88,
+   "pct": 0.123,
+   "nature": "annonces",
+   "nb": 23,
+   "recalibre": false
   }
  ],
  "baisses": [
@@ -107,19 +137,19 @@
    "version": "V1",
    "etat": "bon",
    "avant": 31.32,
-   "apres": 27.82,
-   "pct": -0.112,
+   "apres": 27.84,
+   "pct": -0.111,
    "nature": "annonces",
    "nb": 25,
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 7,
+ "nb_grands_mouvements": 9,
  "modele": {
   "actif": false,
-  "n_paires": 337,
-  "gain": 0.002,
-  "raison": "le modèle ne bat pas assez les archives (gain 0%, 15% exigés)",
-  "rapport_global": 1.0
+  "n_paires": 335,
+  "gain": 0.006,
+  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
+  "rapport_global": 1.01
  }
 }
