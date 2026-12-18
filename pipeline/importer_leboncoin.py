@@ -346,7 +346,8 @@ def _agreger(lignes, jour, lots=None, datees=False, tbe=None):
         lot = lots.get(r["lien"])
         if lot:
             for isbn, part in repartir_lot(float(r["prix"]), lot):
-                groupes.setdefault((isbn, r["etat"], quand(r)), []).append(round(part, 2))
+                if round(part, 2) >= 0.01:          # une part arrondie à 0 n'est pas un prix : le livre n'est pas coté par ce lot
+                    groupes.setdefault((isbn, r["etat"], quand(r)), []).append(round(part, 2))
             continue
         groupes.setdefault((r["isbn13"], r["etat"], quand(r)), []).append(float(r["prix"]))
     return [{"isbn13": i, "date": d, "etat": e, "nb_annonces": len(p), "prix_min": f"{min(p):.2f}",
