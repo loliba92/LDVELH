@@ -1937,7 +1937,9 @@
   let derniereMajImports = 0, derniereErreurImports = false;
   const afficherQuandImports = () => Object.entries(QUAND_IMPORTS).forEach(([source, x]) => {
     const cible = document.querySelector(`[data-imports][data-source="${source}"] .maj-quand`);
-    if (cible) cible.textContent = `${x.dernier ? depuisMin(new Date(x.dernier)) : 'aucun import'}${x.reste}`;
+    if (!cible) return;
+    cible.textContent = `${x.dernier ? depuisMin(new Date(x.dernier)) : 'aucun import'}${x.reste}`;
+    cible.closest('.maj-ligne').classList.toggle('maj-long-tel', cible.textContent.length > 34);          // texte long : sous le nom sur téléphone, pas à côté
   });
   setInterval(afficherQuandImports, 60000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && derniereMajImports && Date.now() - derniereMajImports > 300000) majLigneImports(); });
