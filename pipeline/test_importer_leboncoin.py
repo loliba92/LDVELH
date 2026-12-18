@@ -363,6 +363,12 @@ class TestDatePublication(unittest.TestCase):
         r = imp._agreger(lignes, "2026-10-24", lots, datees=True)
         self.assertEqual({(x["isbn13"], x["date"], x["prix_median"]) for x in r}, {(ISBN_A, "2026-10-14", "10.00"), (ISBN_B, "2026-10-14", "10.00")})
 
+    def test_une_part_de_lot_arrondie_a_zero_n_est_pas_enregistree(self):
+        lots = {"https://www.vinted.fr/items/9": {"isbns": [ISBN_A, ISBN_B], "poids": {ISBN_A: 0.01, ISBN_B: 20.0}}}
+        lignes = [{"isbn13": ISBN_B, "etat": "bon", "prix": "10.00", "lien": "https://www.vinted.fr/items/9", "age_jours": "0"}]
+        r = imp._agreger(lignes, "2026-10-24", lots, datees=True)
+        self.assertEqual([(x["isbn13"], x["prix_median"]) for x in r], [(ISBN_B, "10.00")])
+
 
 if __name__ == "__main__":
     unittest.main()
