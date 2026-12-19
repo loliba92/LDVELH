@@ -1,11 +1,86 @@
 {
  "date": "2026-12-19",
  "precedent": "2026-12-18",
- "nb_comparees": 1560,
- "nb_modifiees": 1171,
+ "nb_comparees": 1545,
+ "nb_modifiees": 1187,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 3,
+ "nouvelles_cotes": 0,
  "hausses": [
+  {
+   "id": "9791097577315",
+   "isbn13": "9791097577315",
+   "titre": "Les Richesses du Golnir",
+   "serie": "Fabled Lands",
+   "numero": "2",
+   "version": "V3",
+   "etat": "convenable",
+   "avant": 3.73,
+   "apres": 8.0,
+   "pct": 1.145,
+   "nature": "validé",
+   "nb": 0,
+   "recalibre": false
+  },
+  {
+   "id": "9791097577315",
+   "isbn13": "9791097577315",
+   "titre": "Les Richesses du Golnir",
+   "serie": "Fabled Lands",
+   "numero": "2",
+   "version": "V3",
+   "etat": "bon",
+   "avant": 6.24,
+   "apres": 10.47,
+   "pct": 0.678,
+   "nature": "validé",
+   "nb": 0,
+   "recalibre": false
+  },
+  {
+   "id": "9791097577315",
+   "isbn13": "9791097577315",
+   "titre": "Les Richesses du Golnir",
+   "serie": "Fabled Lands",
+   "numero": "2",
+   "version": "V3",
+   "etat": "tres_bon",
+   "avant": 9.04,
+   "apres": 15.0,
+   "pct": 0.659,
+   "nature": "validé",
+   "nb": 0,
+   "recalibre": false
+  },
+  {
+   "id": "9782075166836",
+   "isbn13": "9782075166836",
+   "titre": "Le Tyran du désert",
+   "serie": "Loup Solitaire",
+   "numero": "000",
+   "version": "V5",
+   "etat": "tres_bon",
+   "avant": 11.35,
+   "apres": 13.25,
+   "pct": 0.167,
+   "nature": "prix éditeur",
+   "nb": 0,
+   "recalibre": false
+  },
+  {
+   "id": "9782070575237",
+   "isbn13": "9782070575237",
+   "titre": "Le Combat des Loups",
+   "serie": "Loup Solitaire",
+   "numero": "720",
+   "version": "V3",
+   "etat": "bon",
+   "avant": 6.83,
+   "apres": 7.83,
+   "pct": 0.146,
+   "nature": "annonces",
+   "nb": 13,
+   "recalibre": false
+  },
   {
    "id": "9782075227285",
    "isbn13": "9782075227285",
@@ -23,12 +98,12 @@
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 1,
+ "nb_grands_mouvements": 6,
  "modele": {
   "actif": false,
-  "n_paires": 336,
-  "gain": 0.004,
-  "raison": "le modèle ne bat pas assez les archives (gain 0%, 15% exigés)",
-  "rapport_global": 1.014
+  "n_paires": 337,
+  "gain": 0.01,
+  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
+  "rapport_global": 1.005
  }
 }
