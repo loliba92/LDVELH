@@ -1,10 +1,10 @@
 {
  "date": "2026-12-19",
  "precedent": "2026-12-18",
- "nb_comparees": 1545,
- "nb_modifiees": 1188,
+ "nb_comparees": 1551,
+ "nb_modifiees": 1195,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
   {
    "id": "9791097577315",
@@ -52,6 +52,36 @@
    "recalibre": false
   },
   {
+   "id": "9791097577209",
+   "isbn13": "9791097577209",
+   "titre": "L'Hiver des hommes",
+   "serie": "Destins",
+   "numero": null,
+   "version": "V2",
+   "etat": "tres_bon",
+   "avant": 9.74,
+   "apres": 12.11,
+   "pct": 0.243,
+   "nature": "annonces",
+   "nb": 2,
+   "recalibre": false
+  },
+  {
+   "id": "9791097577209",
+   "isbn13": "9791097577209",
+   "titre": "L'Hiver des hommes",
+   "serie": "Destins",
+   "numero": null,
+   "version": "V2",
+   "etat": "convenable",
+   "avant": 3.94,
+   "apres": 4.71,
+   "pct": 0.195,
+   "nature": "archives",
+   "nb": 0,
+   "recalibre": false
+  },
+  {
    "id": "9782075166836",
    "isbn13": "9782075166836",
    "titre": "Le Tyran du désert",
@@ -64,6 +94,21 @@
    "pct": 0.167,
    "nature": "prix éditeur",
    "nb": 0,
+   "recalibre": false
+  },
+  {
+   "id": "9791097577209",
+   "isbn13": "9791097577209",
+   "titre": "L'Hiver des hommes",
+   "serie": "Destins",
+   "numero": null,
+   "version": "V2",
+   "etat": "bon",
+   "avant": 6.57,
+   "apres": 7.61,
+   "pct": 0.158,
+   "nature": "annonces",
+   "nb": 1,
    "recalibre": false
   },
   {
@@ -98,12 +143,12 @@
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 6,
+ "nb_grands_mouvements": 9,
  "modele": {
   "actif": false,
-  "n_paires": 337,
-  "gain": 0.01,
-  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.005
+  "n_paires": 336,
+  "gain": 0.004,
+  "raison": "le modèle ne bat pas assez les archives (gain 0%, 15% exigés)",
+  "rapport_global": 1.012
  }
 }
