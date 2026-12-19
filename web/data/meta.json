@@ -18,11 +18,11 @@
   "nb_prix_actuels": 733,
   "calibration": {
     "actif": false,
-    "n_paires": 337,
-    "gain": 0.01,
-    "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
+    "n_paires": 336,
+    "gain": 0.004,
+    "raison": "le modèle ne bat pas assez les archives (gain 0%, 15% exigés)",
     "calcule_le": "2026-12-19",
-    "rapport_global": 1.005,
+    "rapport_global": 1.012,
     "nb_recalibres": 0
   }
 }
