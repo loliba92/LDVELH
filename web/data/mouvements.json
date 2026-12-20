@@ -2,9 +2,9 @@
  "date": "2026-12-20",
  "precedent": "2026-12-19",
  "nb_comparees": 1545,
- "nb_modifiees": 1188,
+ "nb_modifiees": 1191,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 9,
+ "nouvelles_cotes": 6,
  "hausses": [
   {
    "id": "9782070519040",
@@ -15,10 +15,10 @@
    "version": "V2",
    "etat": "bon",
    "avant": 53.53,
-   "apres": 62.99,
-   "pct": 0.177,
+   "apres": 63.31,
+   "pct": 0.183,
    "nature": "annonces",
-   "nb": 27,
+   "nb": 28,
    "recalibre": false
   },
   {
@@ -87,8 +87,8 @@
  "modele": {
   "actif": false,
   "n_paires": 336,
-  "gain": 0.004,
-  "raison": "le modèle ne bat pas assez les archives (gain 0%, 15% exigés)",
-  "rapport_global": 1.012
+  "gain": 0.01,
+  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
+  "rapport_global": 1.008
  }
 }
