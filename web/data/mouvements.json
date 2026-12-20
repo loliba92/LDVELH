@@ -4,7 +4,7 @@
  "nb_comparees": 1545,
  "nb_modifiees": 1189,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 6,
+ "nouvelles_cotes": 9,
  "hausses": [
   {
    "id": "9782070519040",
@@ -87,8 +87,8 @@
  "modele": {
   "actif": false,
   "n_paires": 336,
-  "gain": 0.01,
-  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.008
+  "gain": 0.004,
+  "raison": "le modèle ne bat pas assez les archives (gain 0%, 15% exigés)",
+  "rapport_global": 1.012
  }
 }
