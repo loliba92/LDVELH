@@ -2885,6 +2885,7 @@ dialog { border-top: 1px solid var(--line-strong); border-radius: var(--r-carte)
 .tb-barres em { display: block; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .06); overflow: hidden; }
 .tb-barres em i { display: block; height: 100%; border-radius: 4px; }
 .tb-barres b { font: inherit; color: var(--text); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.tb-barres li.tb-note { display: block; margin-top: 4px; color: var(--muted); line-height: 1.4; }
 .tb-liens { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .tb-liens .bouton { min-height: 40px; padding: 6px 16px; font-size: var(--t-base); }
 @media (max-width: 600px) {

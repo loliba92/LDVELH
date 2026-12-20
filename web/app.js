@@ -2588,7 +2588,7 @@
       const n = v[k] || 0, w = n ? Math.max(2, (100 * n) / max) : 0;
       return `<li><span>${lib}</span><em><i style="width:${w.toFixed(1)}%;background:${c}"></i></em><b>${f(n)}</b></li>`;
     }).join('');
-    return `<ul class="tb-barres" aria-label="Annonces en ligne par verdict">${lignes}</ul>`;
+    return `<ul class="tb-barres" aria-label="Annonces en ligne par verdict">${lignes}<li class="tb-note">Prix livré (frais compris) comparé à la cote sans\u00a0frais.</li></ul>`;
   };
   // Les totaux restent affichés : gardés sur l'appareil (derniers chiffres connus), « … » tant qu'on n'en a aucun, jamais une carte qui disparaît
   const CLE_COMPTEURS = 'cdh-compteurs-accueil';
