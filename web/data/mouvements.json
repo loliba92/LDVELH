@@ -2,10 +2,25 @@
  "date": "2026-12-20",
  "precedent": "2026-12-19",
  "nb_comparees": 1545,
- "nb_modifiees": 1192,
+ "nb_modifiees": 1188,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 6,
+ "nouvelles_cotes": 9,
  "hausses": [
+  {
+   "id": "9782070519040",
+   "isbn13": "9782070519040",
+   "titre": "Le Démon des Profondeurs",
+   "serie": "Loup Solitaire",
+   "numero": "946",
+   "version": "V2",
+   "etat": "bon",
+   "avant": 53.53,
+   "apres": 62.99,
+   "pct": 0.177,
+   "nature": "annonces",
+   "nb": 27,
+   "recalibre": false
+  },
   {
    "id": "9782070334858",
    "isbn13": "9782070334858",
@@ -50,15 +65,30 @@
    "nature": "prix éditeur",
    "nb": 0,
    "recalibre": false
+  },
+  {
+   "id": "9782070332960",
+   "isbn13": "9782070332960",
+   "titre": "Les Grottes de Kalte",
+   "serie": "Loup Solitaire",
+   "numero": "296",
+   "version": "V1",
+   "etat": "convenable",
+   "avant": 5.28,
+   "apres": 5.81,
+   "pct": 0.1,
+   "nature": "ventes",
+   "nb": 1,
+   "recalibre": false
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 3,
+ "nb_grands_mouvements": 5,
  "modele": {
   "actif": false,
   "n_paires": 336,
-  "gain": 0.01,
-  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.008
+  "gain": 0.004,
+  "raison": "le modèle ne bat pas assez les archives (gain 0%, 15% exigés)",
+  "rapport_global": 1.012
  }
 }
