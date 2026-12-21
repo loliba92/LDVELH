@@ -1,8 +1,8 @@
 {
  "date": "2026-12-21",
  "precedent": "2026-12-20",
- "nb_comparees": 1554,
- "nb_modifiees": 1175,
+ "nb_comparees": 1551,
+ "nb_modifiees": 1189,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 9,
  "hausses": [
@@ -105,7 +105,7 @@
    "version": "V2",
    "etat": "bon",
    "avant": 63.31,
-   "apres": 70.15,
+   "apres": 70.16,
    "pct": 0.108,
    "nature": "annonces",
    "nb": 28,
@@ -189,6 +189,21 @@
    "recalibre": false
   },
   {
+   "id": "9782070335404",
+   "isbn13": "9782070335404",
+   "titre": "Les Esclaves de l'Eternité",
+   "serie": "Défis Fantastiques",
+   "numero": "540",
+   "version": "V1",
+   "etat": "bon",
+   "avant": 23.68,
+   "apres": 21.21,
+   "pct": -0.104,
+   "nature": "annonces",
+   "nb": 25,
+   "recalibre": false
+  },
+  {
    "id": "9782070333424",
    "isbn13": "9782070333424",
    "titre": "Le Navire des Âmes Perdues",
@@ -204,12 +219,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 13,
+ "nb_grands_mouvements": 14,
  "modele": {
   "actif": false,
-  "n_paires": 338,
-  "gain": 0.003,
+  "n_paires": 337,
+  "gain": 0.004,
   "raison": "le modèle ne bat pas assez les archives (gain 0%, 15% exigés)",
-  "rapport_global": 0.997
+  "rapport_global": 0.999
  }
 }
