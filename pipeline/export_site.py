@@ -662,6 +662,7 @@ def main():
     versions = []
     cle_de = {}
     nb_valides = 0
+    nb_plafonnes_neuf = 0
     for r in cx.execute(REQUETE):
         cle_de[r["id"]] = r["version_key"]
         p = dict(prix.get(r["version_key"], {}))
@@ -669,6 +670,8 @@ def main():
         # Un prix validé vaut le jour de la validation ; ensuite il sert de prix de la veille et converge vers la cible.
         nb_valides += validations.appliquer(p, isbn, valides, args.aujourdhui.isoformat(), {e: veille.get(f"{isbn}|{e}") for e in ETATS},
                                             sans_valide.get(r["version_key"], {}), gains) if isbn else 0
+        if isbn and isbn in editeur and editeur[isbn]["source"] == "editeur":          # en vente neuve : aucun état au-dessus du prix du neuf
+            nb_plafonnes_neuf += etats.plafonner_au_neuf(p, editeur[isbn]["prix"])
         etats.reordonner(p)                                        # après le glissement des prix validés : bon état jamais au-dessus du très bon
         image = editions.cle_image(r["id"], isbn)                  # ISBN, ou identifiant simplifié pour une fiche sans ISBN
         ver = f"?v={versions_jaquettes[image]}" if image in versions_jaquettes else ""          # jaquette remplacée depuis le site : adresse neuve, la copie des navigateurs est renouvelée
@@ -688,7 +691,7 @@ def main():
             "prix": {e: (p.get(e) or {}).get("prix") for e in ETATS},
             **({"prix_editeur": editeur[isbn]} if isbn and isbn in editeur else {}),
             "nb_obs": {e: len(brut.get(r["version_key"], {}).get(e, [])) for e in ETATS},
-            "prix_info": {e: {**{k: p[e][k] for k in ("source", "nature", "nb", "date", "confiance", "ajuste", "recalibre", "deduit", "repartition", "valide", "calcule", "decision", "par", "neuf", "plafonne_marche", "coherence") if k in p[e]},
+            "prix_info": {e: {**{k: p[e][k] for k in ("source", "nature", "nb", "date", "confiance", "ajuste", "recalibre", "deduit", "repartition", "valide", "calcule", "decision", "par", "neuf", "plafonne_marche", "plafonne_neuf", "coherence") if k in p[e]},
                               **({"sans_validation": [round(sv["prix"], 2), sv.get("source")]} if p[e].get("valide") and (sv := (sans_valide.get(r["version_key"], {}).get(e) or {})).get("prix") else {})}
                           for e in ETATS if p.get(e)},
         })
@@ -706,6 +709,7 @@ def main():
         mv = mouvements.mettre_a_jour(versions, args.aujourdhui, base, modele, hist_chemin, sortie / "mouvements.json")
         print(f"Prix validés par le propriétaire appliqués : {nb_valides}")
         print(f"Marché : {nb_plafonnes} cote(s) ramenée(s) à la médiane des annonces en ligne ; cohérence des états : {nb_coherents} prix ajusté(s)")
+        print(f"Neuf : {nb_plafonnes_neuf} prix ramené(s) au prix du neuf")
         print(f"États répartis 40/60 sur les éditions à prix actuel : {nb_repartis} prix modifiés ; états déduits pour les autres : {nb_deduits} ({ratios})")
         print(f"Annonces de toutes anciennetés ajoutées à la cote : {nb_toutes} lignes (décotes : {decotes}) ; incertitude de l'archive apprise : {sig_arch}")
         print(f"Mouvements depuis {mv['precedent']} : {mv['nb_modifiees']} prix modifiés sur {mv['nb_comparees']}, "
