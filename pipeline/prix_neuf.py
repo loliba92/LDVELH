@@ -208,6 +208,7 @@ def main():
         print("Aucune édition n'a d'exemplaire d'occasion en librairie : rien à relire (le relevé complet les cherche).")
         return
     lignes, occasion, erreurs = [], [], 0
+    precedentes = {r["isbn13"]: r for r in lire_csv(SORTIE) if r.get("isbn13")}
     for n, isbn in enumerate(isbns, 1):
         try:
             r = prix_neuf(isbn)
@@ -215,7 +216,9 @@ def main():
             sys.exit(f"Refus du site ({e}) : relevé arrêté, le fichier précédent est conservé. Prochain passage à l'heure habituelle.")
         if r is None:
             erreurs += 1
-            print(f"  {isbn} : aucune source n'a répondu, ignoré")
+            print(f"  {isbn} : aucune source n'a répondu, ligne précédente gardée" if isbn in precedentes else f"  {isbn} : aucune source n'a répondu, ignoré")
+            if isbn in precedentes:          # un échec passager ne retire pas le prix du neuf connu
+                lignes.append(precedentes[isbn])
             continue
         lignes.append({"isbn13": isbn, "prix": "" if r["prix"] is None else r["prix"], "disponibilite": r["disponibilite"],
                        "prix_occasion": "" if r["prix_occasion"] is None else r["prix_occasion"], "date": r["date"], "source": r["source"]})

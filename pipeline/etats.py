@@ -215,6 +215,17 @@ def lisser_coherence(par_etat):
     return n
 
 
+def plafonner_au_neuf(par_etat, prix_neuf):
+    """Une édition encore en vente neuve : aucun état n'est coté au-dessus du prix du neuf. Un prix validé par le propriétaire n'est jamais touché.
+    Renvoie le nombre d'états ramenés au prix du neuf."""
+    n = 0
+    for e, x in par_etat.items():
+        if x and x.get("prix") and x["prix"] > prix_neuf + 1e-9 and x.get("source") != "validé":
+            par_etat[e] = {**x, "prix": round(prix_neuf, 2), "plafonne_neuf": True}
+            n += 1
+    return n
+
+
 def reordonner(par_etat):
     """Dernier contrôle, après les prix validés et leur glissement : le bon état ne dépasse pas le très bon, le convenable ne dépasse pas le bon.
     L'état trop haut est ramené à la valeur de l'état du dessus. Renvoie le nombre d'états ramenés."""

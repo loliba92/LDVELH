@@ -103,6 +103,24 @@ class TestReleveLeger(unittest.TestCase):
         nouvelles = [{"isbn13": "2", "x": "B"}, {"isbn13": "3", "x": "c"}]
         self.assertEqual(p.fusionner(anciennes, nouvelles), [{"isbn13": "1", "x": "a"}, {"isbn13": "2", "x": "B"}, {"isbn13": "3", "x": "c"}])
 
+    def test_une_lecture_ratee_garde_la_ligne_precedente_au_releve_complet(self):
+        import tempfile
+        def faux(isbn):
+            if isbn == self.A:
+                return None          # aucune source n'a répondu
+            return {"isbn13": isbn, "prix": None, "disponibilite": "indisponible", "prix_occasion": None, "source": "leslibraires.fr", "date": "2026-10-24"}
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t); self.ecrire_sortie(t)
+            sauve = (p.SORTIE, p.OCCASION, p.prix_neuf, p.a_interroger, p.time.sleep, sys.argv)
+            try:
+                p.SORTIE, p.OCCASION, p.prix_neuf, p.a_interroger, p.time.sleep, sys.argv = t / "prix_neuf.csv", t / "occ", faux, (lambda l: [self.A, self.B]), (lambda s: None), ["prix_neuf.py"]
+                p.main()
+            finally:
+                p.SORTIE, p.OCCASION, p.prix_neuf, p.a_interroger, p.time.sleep, sys.argv = sauve
+            lignes = {r["isbn13"]: r for r in p.lire_csv(t / "prix_neuf.csv")}
+            self.assertEqual((lignes[self.A]["date"], lignes[self.A]["prix"], lignes[self.A]["disponibilite"]), ("2026-10-01", "13.5", "en_stock"))      # gardée
+            self.assertEqual(lignes[self.B]["date"], "2026-10-24")                                                                                  # relue
+
     def test_le_releve_leger_ne_lit_que_ces_fiches_et_garde_le_reste(self):
         import tempfile
         lues = []

@@ -240,5 +240,21 @@ class TestCoherenceEtMarche(unittest.TestCase):
         self.assertEqual(etats.plafonner_au_marche(p, {"bon": [20.0, 24.0]}), 0)
 
 
+class TestPlafondDuNeuf(unittest.TestCase):
+    def test_aucun_etat_au_dessus_du_neuf(self):
+        p = {"bon": {"prix": 12.0, "source": "actuel"}, "tres_bon": {"prix": 32.65, "source": "actuel"}}
+        self.assertEqual(etats.plafonner_au_neuf(p, 13.9), 1)
+        self.assertEqual((p["bon"]["prix"], p["tres_bon"]["prix"], p["tres_bon"].get("plafonne_neuf")), (12.0, 13.9, True))
+
+    def test_un_prix_valide_n_est_jamais_touche(self):
+        p = {"tres_bon": {"prix": 20.0, "source": "validé"}}
+        self.assertEqual(etats.plafonner_au_neuf(p, 13.9), 0)
+        self.assertEqual(p["tres_bon"]["prix"], 20.0)
+
+    def test_un_prix_sous_le_neuf_ne_change_pas(self):
+        p = {"tres_bon": {"prix": 9.73, "source": "neuf"}}
+        self.assertEqual(etats.plafonner_au_neuf(p, 13.9), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
