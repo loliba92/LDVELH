@@ -1,11 +1,26 @@
 {
  "date": "2026-12-21",
  "precedent": "2026-12-20",
- "nb_comparees": 1551,
- "nb_modifiees": 1195,
+ "nb_comparees": 1554,
+ "nb_modifiees": 1181,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 9,
  "hausses": [
+  {
+   "id": "9782070332700",
+   "isbn13": "9782070332700",
+   "titre": "La Galaxie Tragique",
+   "serie": "Défis Fantastiques",
+   "numero": "270",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 10.73,
+   "apres": 12.97,
+   "pct": 0.209,
+   "nature": "annonces",
+   "nb": 15,
+   "recalibre": false
+  },
   {
    "id": "9782070584635",
    "isbn13": "9782070584635",
@@ -17,21 +32,6 @@
    "avant": 42.38,
    "apres": 51.15,
    "pct": 0.207,
-   "nature": "annonces",
-   "nb": 15,
-   "recalibre": false
-  },
-  {
-   "id": "9782070332700",
-   "isbn13": "9782070332700",
-   "titre": "La Galaxie Tragique",
-   "serie": "Défis Fantastiques",
-   "numero": "270",
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 10.73,
-   "apres": 12.94,
-   "pct": 0.206,
    "nature": "annonces",
    "nb": 15,
    "recalibre": false
@@ -144,21 +144,6 @@
    "recalibre": false
   },
   {
-   "id": "9791097577186",
-   "isbn13": "9791097577186",
-   "titre": "Alice au pays des cauchemars",
-   "serie": "Les Contes",
-   "numero": null,
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 17.0,
-   "apres": 13.9,
-   "pct": -0.182,
-   "nature": "prix éditeur",
-   "nb": 0,
-   "recalibre": false
-  },
-  {
    "id": "9782070511990",
    "isbn13": "9782070511990",
    "titre": "La Crypte du Sorcier",
@@ -189,21 +174,6 @@
    "recalibre": false
   },
   {
-   "id": "9782070335404",
-   "isbn13": "9782070335404",
-   "titre": "Les Esclaves de l'Eternité",
-   "serie": "Défis Fantastiques",
-   "numero": "540",
-   "version": "V1",
-   "etat": "bon",
-   "avant": 23.68,
-   "apres": 21.21,
-   "pct": -0.104,
-   "nature": "annonces",
-   "nb": 25,
-   "recalibre": false
-  },
-  {
    "id": "9782070333424",
    "isbn13": "9782070333424",
    "titre": "Le Navire des Âmes Perdues",
@@ -219,12 +189,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 14,
+ "nb_grands_mouvements": 12,
  "modele": {
   "actif": false,
-  "n_paires": 337,
-  "gain": 0.006,
-  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
+  "n_paires": 338,
+  "gain": 0.0,
+  "raison": "le modèle ne bat pas assez les archives (gain 0%, 15% exigés)",
   "rapport_global": 1.0
  }
 }
