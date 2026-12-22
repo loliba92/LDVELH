@@ -184,15 +184,19 @@
   const texte = $('#aj-texte');
   if (texte) {
     const b = bouton('scan-liste');
-    b.addEventListener('click', () => scanner(null, {
+    const guide = {};          // livres déjà au guide : {isbn13: titre}, lus au premier scan
+    let guideLu = null;
+    const lireGuide = () => guideLu || (guideLu = fetch('data/versions.json').then((r) => r.json()).then((d) => d.forEach((v) => { if (v.isbn13) guide[v.isbn13] = v.titre || 'titre inconnu'; })).catch(() => { guideLu = null; }));
+    b.addEventListener('click', () => lireGuide().then(() => { scanner(null, {
       etats: false,
       traiter(isbn) {
+        if (guide[isbn]) return { ok: false, texte: `${isbn} : déjà au guide (${guide[isbn]}). Rien à ajouter.` };
         texte.value = (texte.value.trim() ? texte.value.replace(/\s*$/, '\n') : '') + isbn + '\n';
         texte.dispatchEvent(new Event('input', { bubbles: true }));
         document.dispatchEvent(new CustomEvent('cdh-scan-ajout'));        // revue.js vérifie puis envoie la liste, sans clic
         return { ok: true, texte: `✓ ${isbn} ajouté à la liste` };
       },
-    }));
+    }); }));
     const zone = document.getElementById('aj-scan');          // en haut de la carte, pleine largeur
     if (zone) zone.appendChild(b); else texte.parentNode.insertBefore(b, texte.nextSibling);
   }
