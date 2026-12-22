@@ -2,10 +2,25 @@
  "date": "2026-12-22",
  "precedent": "2026-12-21",
  "nb_comparees": 1560,
- "nb_modifiees": 1176,
+ "nb_modifiees": 1175,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 3,
+ "nouvelles_cotes": 0,
  "hausses": [
+  {
+   "id": "9782070333141",
+   "isbn13": "9782070333141",
+   "titre": "L'Antre des Dragons",
+   "serie": "Quête du Graal",
+   "numero": "314",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 10.76,
+   "apres": 12.46,
+   "pct": 0.158,
+   "nature": "annonces",
+   "nb": 18,
+   "recalibre": false
+  },
   {
    "id": "9782070584635",
    "isbn13": "9782070584635",
@@ -32,19 +47,19 @@
    "version": "V3",
    "etat": "bon",
    "avant": 8.57,
-   "apres": 7.66,
-   "pct": -0.106,
+   "apres": 7.65,
+   "pct": -0.107,
    "nature": "annonces",
    "nb": 10,
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 2,
+ "nb_grands_mouvements": 3,
  "modele": {
   "actif": false,
-  "n_paires": 337,
-  "gain": 0.006,
+  "n_paires": 338,
+  "gain": 0.005,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.001
+  "rapport_global": 1.002
  }
 }
