@@ -19,8 +19,8 @@
   "calibration": {
     "actif": false,
     "n_paires": 338,
-    "gain": 0.003,
-    "raison": "le modèle ne bat pas assez les archives (gain 0%, 15% exigés)",
+    "gain": 0.007,
+    "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
     "calcule_le": "2026-12-23",
     "rapport_global": 1.0,
     "nb_recalibres": 0
