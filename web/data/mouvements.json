@@ -4,7 +4,7 @@
  "nb_comparees": 1560,
  "nb_modifiees": 1188,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
   {
    "id": "9782070333271",
@@ -19,21 +19,6 @@
    "pct": 0.308,
    "nature": "ventes",
    "nb": 2,
-   "recalibre": false
-  },
-  {
-   "id": "9782070333288",
-   "isbn13": "9782070333288",
-   "titre": "Les Portes de l'Au-delà",
-   "serie": "Quête du Graal",
-   "numero": "328",
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 11.71,
-   "apres": 14.08,
-   "pct": 0.202,
-   "nature": "annonces",
-   "nb": 19,
    "recalibre": false
   },
   {
@@ -113,12 +98,12 @@
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 7,
+ "nb_grands_mouvements": 6,
  "modele": {
   "actif": false,
   "n_paires": 338,
-  "gain": 0.005,
-  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
+  "gain": 0.003,
+  "raison": "le modèle ne bat pas assez les archives (gain 0%, 15% exigés)",
   "rapport_global": 1.0
  }
 }
