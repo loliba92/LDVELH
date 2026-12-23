@@ -2,9 +2,9 @@
  "date": "2026-12-23",
  "precedent": "2026-12-22",
  "nb_comparees": 1560,
- "nb_modifiees": 1186,
+ "nb_modifiees": 1188,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 3,
+ "nouvelles_cotes": 0,
  "hausses": [
   {
    "id": "9782070333271",
@@ -117,7 +117,7 @@
  "modele": {
   "actif": false,
   "n_paires": 338,
-  "gain": 0.006,
+  "gain": 0.008,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
   "rapport_global": 1.002
  }
