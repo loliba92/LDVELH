@@ -2,25 +2,10 @@
  "date": "2026-12-23",
  "precedent": "2026-12-22",
  "nb_comparees": 1560,
- "nb_modifiees": 1182,
+ "nb_modifiees": 1186,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 3,
+ "nouvelles_cotes": 0,
  "hausses": [
-  {
-   "id": "9782070333288",
-   "isbn13": "9782070333288",
-   "titre": "Les Portes de l'Au-delà",
-   "serie": "Quête du Graal",
-   "numero": "328",
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 11.71,
-   "apres": 13.99,
-   "pct": 0.195,
-   "nature": "annonces",
-   "nb": 18,
-   "recalibre": false
-  },
   {
    "id": "9782070333141",
    "isbn13": "9782070333141",
@@ -30,10 +15,25 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 10.37,
-   "apres": 12.31,
-   "pct": 0.187,
+   "apres": 12.53,
+   "pct": 0.208,
    "nature": "annonces",
-   "nb": 18,
+   "nb": 19,
+   "recalibre": false
+  },
+  {
+   "id": "9782070333288",
+   "isbn13": "9782070333288",
+   "titre": "Les Portes de l'Au-delà",
+   "serie": "Quête du Graal",
+   "numero": "328",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 11.71,
+   "apres": 14.02,
+   "pct": 0.197,
+   "nature": "annonces",
+   "nb": 19,
    "recalibre": false
   },
   {
@@ -45,8 +45,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 32.24,
-   "apres": 37.79,
-   "pct": 0.172,
+   "apres": 37.82,
+   "pct": 0.173,
    "nature": "annonces",
    "nb": 7,
    "recalibre": false
@@ -80,15 +80,30 @@
    "nature": "annonces",
    "nb": 7,
    "recalibre": false
+  },
+  {
+   "id": "9782070647378",
+   "isbn13": "9782070647378",
+   "titre": "La Pierre de la sagesse",
+   "serie": "Loup Solitaire",
+   "numero": "369",
+   "version": "V4",
+   "etat": "bon",
+   "avant": 5.78,
+   "apres": 6.4,
+   "pct": 0.107,
+   "nature": "annonces",
+   "nb": 9,
+   "recalibre": false
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 5,
+ "nb_grands_mouvements": 6,
  "modele": {
   "actif": false,
-  "n_paires": 337,
-  "gain": 0.006,
+  "n_paires": 338,
+  "gain": 0.007,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.001
+  "rapport_global": 1.0
  }
 }
