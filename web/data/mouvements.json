@@ -4,8 +4,23 @@
  "nb_comparees": 1560,
  "nb_modifiees": 1186,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
+  {
+   "id": "9782070333271",
+   "isbn13": "9782070333271",
+   "titre": "Le Seigneur de l'Ombre",
+   "serie": "Dragon d'Or",
+   "numero": "327",
+   "version": "V1",
+   "etat": "convenable",
+   "avant": 6.14,
+   "apres": 8.03,
+   "pct": 0.308,
+   "nature": "ventes",
+   "nb": 2,
+   "recalibre": false
+  },
   {
    "id": "9782070333141",
    "isbn13": "9782070333141",
@@ -15,8 +30,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 10.37,
-   "apres": 12.53,
-   "pct": 0.208,
+   "apres": 12.58,
+   "pct": 0.213,
    "nature": "annonces",
    "nb": 19,
    "recalibre": false
@@ -30,8 +45,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 11.71,
-   "apres": 14.02,
-   "pct": 0.197,
+   "apres": 14.06,
+   "pct": 0.201,
    "nature": "annonces",
    "nb": 19,
    "recalibre": false
@@ -98,11 +113,11 @@
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 6,
+ "nb_grands_mouvements": 7,
  "modele": {
   "actif": false,
   "n_paires": 338,
-  "gain": 0.008,
+  "gain": 0.006,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
   "rapport_global": 1.002
  }
