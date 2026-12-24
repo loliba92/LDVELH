@@ -2,10 +2,25 @@
  "date": "2026-12-24",
  "precedent": "2026-12-23",
  "nb_comparees": 1560,
- "nb_modifiees": 1173,
+ "nb_modifiees": 1179,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
+  {
+   "id": "9782070335039",
+   "isbn13": "9782070335039",
+   "titre": "Caïthness l'Elémentaliste",
+   "serie": "Défis et Sortilèges",
+   "numero": "503",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 12.65,
+   "apres": 15.93,
+   "pct": 0.259,
+   "nature": "ventes",
+   "nb": 3,
+   "recalibre": false
+  },
   {
    "id": "9782075123150",
    "isbn13": "9782075123150",
@@ -50,6 +65,66 @@
    "nature": "prix éditeur",
    "nb": 0,
    "recalibre": false
+  },
+  {
+   "id": "9782070333530",
+   "isbn13": "9782070333530",
+   "titre": "L'Horreur dans la Vallée",
+   "serie": "Les Portes Interdites",
+   "numero": "353",
+   "version": "V1",
+   "etat": "convenable",
+   "avant": 8.04,
+   "apres": 9.05,
+   "pct": 0.126,
+   "nature": "annonces",
+   "nb": 4,
+   "recalibre": false
+  },
+  {
+   "id": "9782070333530",
+   "isbn13": "9782070333530",
+   "titre": "L'Horreur dans la Vallée",
+   "serie": "Les Portes Interdites",
+   "numero": "353",
+   "version": "V1",
+   "etat": "bon",
+   "avant": 9.46,
+   "apres": 10.65,
+   "pct": 0.126,
+   "nature": "annonces",
+   "nb": 55,
+   "recalibre": false
+  },
+  {
+   "id": "9782070506743",
+   "isbn13": "9782070506743",
+   "titre": "Les Cryptes de la Terreur",
+   "serie": "Loup*Ardent",
+   "numero": "319",
+   "version": "V2",
+   "etat": "bon",
+   "avant": 5.01,
+   "apres": 5.61,
+   "pct": 0.12,
+   "nature": "annonces",
+   "nb": 11,
+   "recalibre": false
+  },
+  {
+   "id": "9782070336203",
+   "isbn13": "9782070336203",
+   "titre": "Les Treize Mages",
+   "serie": "L'Epée de Légende",
+   "numero": "620",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 43.18,
+   "apres": 48.32,
+   "pct": 0.119,
+   "nature": "ventes",
+   "nb": 2,
+   "recalibre": false
   }
  ],
  "baisses": [
@@ -69,11 +144,11 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 4,
+ "nb_grands_mouvements": 9,
  "modele": {
   "actif": false,
   "n_paires": 338,
-  "gain": 0.01,
+  "gain": 0.008,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
   "rapport_global": 1.002
  }
