@@ -4,7 +4,7 @@
  "nb_comparees": 1560,
  "nb_modifiees": 1184,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
   {
    "id": "9782070335039",
@@ -135,8 +135,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 43.18,
-   "apres": 48.16,
-   "pct": 0.115,
+   "apres": 48.18,
+   "pct": 0.116,
    "nature": "ventes",
    "nb": 2,
    "recalibre": false
@@ -157,13 +157,28 @@
    "nature": "archives",
    "nb": 0,
    "recalibre": false
+  },
+  {
+   "id": "9782070507009",
+   "isbn13": "9782070507009",
+   "titre": "La Villa des Revenants",
+   "serie": "Super Sherlock",
+   "numero": "679",
+   "version": "V2",
+   "etat": "tres_bon",
+   "avant": 31.7,
+   "apres": 28.47,
+   "pct": -0.102,
+   "nature": "annonces",
+   "nb": 6,
+   "recalibre": false
   }
  ],
- "nb_grands_mouvements": 10,
+ "nb_grands_mouvements": 11,
  "modele": {
   "actif": false,
-  "n_paires": 339,
-  "gain": 0.012,
+  "n_paires": 340,
+  "gain": 0.013,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
   "rapport_global": 1.001
  }
