@@ -2,9 +2,9 @@
  "date": "2026-12-24",
  "precedent": "2026-12-23",
  "nb_comparees": 1560,
- "nb_modifiees": 1179,
+ "nb_modifiees": 1184,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 3,
+ "nouvelles_cotes": 0,
  "hausses": [
   {
    "id": "9782070335039",
@@ -15,8 +15,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 12.65,
-   "apres": 15.93,
-   "pct": 0.259,
+   "apres": 15.65,
+   "pct": 0.237,
    "nature": "ventes",
    "nb": 3,
    "recalibre": false
@@ -64,6 +64,21 @@
    "pct": 0.15,
    "nature": "prix éditeur",
    "nb": 0,
+   "recalibre": false
+  },
+  {
+   "id": "9782070336319",
+   "isbn13": "9782070336319",
+   "titre": "Le Port des Assassins",
+   "serie": "L'Epée de Légende",
+   "numero": "631",
+   "version": "V1",
+   "etat": "bon",
+   "avant": 34.34,
+   "apres": 39.3,
+   "pct": 0.144,
+   "nature": "annonces",
+   "nb": 28,
    "recalibre": false
   },
   {
@@ -120,8 +135,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 43.18,
-   "apres": 48.32,
-   "pct": 0.119,
+   "apres": 48.16,
+   "pct": 0.115,
    "nature": "ventes",
    "nb": 2,
    "recalibre": false
@@ -144,12 +159,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 9,
+ "nb_grands_mouvements": 10,
  "modele": {
   "actif": false,
-  "n_paires": 338,
-  "gain": 0.008,
+  "n_paires": 339,
+  "gain": 0.012,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.002
+  "rapport_global": 1.001
  }
 }
