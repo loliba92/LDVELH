@@ -2,25 +2,10 @@
  "date": "2026-12-25",
  "precedent": "2026-12-24",
  "nb_comparees": 1560,
- "nb_modifiees": 1178,
+ "nb_modifiees": 1174,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
-  {
-   "id": "9782070511990",
-   "isbn13": "9782070511990",
-   "titre": "La Crypte du Sorcier",
-   "serie": "Défis Fantastiques",
-   "numero": "474",
-   "version": "V2",
-   "etat": "tres_bon",
-   "avant": 12.59,
-   "apres": 14.98,
-   "pct": 0.19,
-   "nature": "annonces",
-   "nb": 9,
-   "recalibre": false
-  },
   {
    "id": "9782070566891",
    "isbn13": "9782070566891",
@@ -129,6 +114,21 @@
    "recalibre": false
   },
   {
+   "id": "9782070332687",
+   "isbn13": "9782070332687",
+   "titre": "La Citadelle du Chaos",
+   "serie": "Défis Fantastiques",
+   "numero": "268",
+   "version": "V1",
+   "etat": "convenable",
+   "avant": 7.08,
+   "apres": 6.19,
+   "pct": -0.126,
+   "nature": "annonces",
+   "nb": 7,
+   "recalibre": false
+  },
+  {
    "id": "9782070585151",
    "isbn13": "9782070585151",
    "titre": "La Légende de Zagor",
@@ -162,8 +162,8 @@
  "nb_grands_mouvements": 10,
  "modele": {
   "actif": false,
-  "n_paires": 343,
-  "gain": 0.008,
+  "n_paires": 342,
+  "gain": 0.01,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
   "rapport_global": 1.001
  }
