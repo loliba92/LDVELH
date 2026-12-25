@@ -2,9 +2,9 @@
  "date": "2026-12-25",
  "precedent": "2026-12-24",
  "nb_comparees": 1560,
- "nb_modifiees": 1164,
+ "nb_modifiees": 1174,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 3,
+ "nouvelles_cotes": 0,
  "hausses": [
   {
    "id": "9782070511990",
@@ -30,8 +30,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 25.88,
-   "apres": 30.05,
-   "pct": 0.161,
+   "apres": 30.06,
+   "pct": 0.162,
    "nature": "annonces",
    "nb": 2,
    "recalibre": false
@@ -45,10 +45,25 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 15.65,
-   "apres": 17.75,
-   "pct": 0.134,
+   "apres": 17.76,
+   "pct": 0.135,
    "nature": "ventes",
    "nb": 3,
+   "recalibre": false
+  },
+  {
+   "id": "9782070509393",
+   "isbn13": "9782070509393",
+   "titre": "Au Royaume de l'Epouvante",
+   "serie": "Quête du Graal",
+   "numero": "349",
+   "version": "V2",
+   "etat": "bon",
+   "avant": 5.58,
+   "apres": 6.31,
+   "pct": 0.131,
+   "nature": "annonces",
+   "nb": 15,
    "recalibre": false
   },
   {
@@ -60,8 +75,8 @@
    "version": "V1",
    "etat": "bon",
    "avant": 41.31,
-   "apres": 46.27,
-   "pct": 0.12,
+   "apres": 46.22,
+   "pct": 0.119,
    "nature": "annonces",
    "nb": 7,
    "recalibre": false
@@ -92,10 +107,10 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 61.73,
-   "apres": 52.96,
-   "pct": -0.142,
+   "apres": 52.89,
+   "pct": -0.143,
    "nature": "annonces",
-   "nb": 10,
+   "nb": 9,
    "recalibre": false
   },
   {
@@ -122,10 +137,10 @@
    "version": "V1",
    "etat": "bon",
    "avant": 50.44,
-   "apres": 45.06,
-   "pct": -0.107,
+   "apres": 44.98,
+   "pct": -0.108,
    "nature": "annonces",
-   "nb": 37,
+   "nb": 36,
    "recalibre": false
   },
   {
@@ -144,12 +159,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 9,
+ "nb_grands_mouvements": 10,
  "modele": {
   "actif": false,
-  "n_paires": 341,
-  "gain": 0.008,
+  "n_paires": 343,
+  "gain": 0.006,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 0.999
+  "rapport_global": 1.0
  }
 }
