@@ -4,7 +4,7 @@
  "nb_comparees": 1560,
  "nb_modifiees": 1182,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
   {
    "id": "9782070566891",
@@ -75,8 +75,8 @@
    "version": "V1",
    "etat": "bon",
    "avant": 15.6,
-   "apres": 17.27,
-   "pct": 0.107,
+   "apres": 17.28,
+   "pct": 0.108,
    "nature": "annonces",
    "nb": 90,
    "recalibre": false
@@ -207,9 +207,9 @@
  "nb_grands_mouvements": 13,
  "modele": {
   "actif": false,
-  "n_paires": 343,
+  "n_paires": 342,
   "gain": 0.012,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.003
+  "rapport_global": 1.004
  }
 }
