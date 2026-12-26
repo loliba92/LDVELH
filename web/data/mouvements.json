@@ -2,9 +2,9 @@
  "date": "2026-12-26",
  "precedent": "2026-12-25",
  "nb_comparees": 1560,
- "nb_modifiees": 1174,
+ "nb_modifiees": 1175,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
   {
    "id": "9782070511990",
@@ -77,8 +77,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 52.89,
-   "apres": 46.56,
-   "pct": -0.12,
+   "apres": 46.6,
+   "pct": -0.119,
    "nature": "annonces",
    "nb": 9,
    "recalibre": false
@@ -102,9 +102,9 @@
  "nb_grands_mouvements": 6,
  "modele": {
   "actif": false,
-  "n_paires": 341,
+  "n_paires": 342,
   "gain": 0.012,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.005
+  "rapport_global": 1.004
  }
 }
