@@ -1,8 +1,8 @@
 {
  "date": "2026-12-27",
  "precedent": "2026-12-26",
- "nb_comparees": 1560,
- "nb_modifiees": 1177,
+ "nb_comparees": 1563,
+ "nb_modifiees": 1178,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -15,10 +15,25 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 14.83,
-   "apres": 17.76,
-   "pct": 0.198,
+   "apres": 17.95,
+   "pct": 0.21,
    "nature": "ventes",
    "nb": 3,
+   "recalibre": false
+  },
+  {
+   "id": "9782070333288",
+   "isbn13": "9782070333288",
+   "titre": "Les Portes de l'Au-delà",
+   "serie": "Quête du Graal",
+   "numero": "328",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 12.26,
+   "apres": 14.33,
+   "pct": 0.169,
+   "nature": "annonces",
+   "nb": 19,
    "recalibre": false
   },
   {
@@ -67,13 +82,29 @@
    "recalibre": false
   }
  ],
- "baisses": [],
- "nb_grands_mouvements": 4,
+ "baisses": [
+  {
+   "id": "9782070586134",
+   "isbn13": "9782070586134",
+   "titre": "Le Sépulcre des Ombres",
+   "serie": "Défis Fantastiques",
+   "numero": "740",
+   "version": "V1",
+   "etat": "bon",
+   "avant": 75.68,
+   "apres": 63.63,
+   "pct": -0.159,
+   "nature": "annonces",
+   "nb": 3,
+   "recalibre": false
+  }
+ ],
+ "nb_grands_mouvements": 6,
  "modele": {
   "actif": false,
-  "n_paires": 342,
-  "gain": 0.01,
+  "n_paires": 341,
+  "gain": 0.012,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.011
+  "rapport_global": 1.01
  }
 }
