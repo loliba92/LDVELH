@@ -1,8 +1,8 @@
 {
  "date": "2026-12-27",
  "precedent": "2026-12-26",
- "nb_comparees": 1563,
- "nb_modifiees": 1178,
+ "nb_comparees": 1560,
+ "nb_modifiees": 1181,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -30,10 +30,10 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 12.26,
-   "apres": 14.33,
-   "pct": 0.169,
+   "apres": 14.4,
+   "pct": 0.175,
    "nature": "annonces",
-   "nb": 19,
+   "nb": 20,
    "recalibre": false
   },
   {
@@ -80,6 +80,36 @@
    "nature": "annonces",
    "nb": 13,
    "recalibre": false
+  },
+  {
+   "id": "9782010119927",
+   "isbn13": "9782010119927",
+   "titre": "Les Adorateurs du mal",
+   "serie": "La Saga du Prêtre Jean",
+   "numero": "5",
+   "version": "V1",
+   "etat": "bon",
+   "avant": 164.95,
+   "apres": 181.81,
+   "pct": 0.102,
+   "nature": "annonces",
+   "nb": 22,
+   "recalibre": false
+  },
+  {
+   "id": "9782010119927",
+   "isbn13": "9782010119927",
+   "titre": "Les Adorateurs du mal",
+   "serie": "La Saga du Prêtre Jean",
+   "numero": "5",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 164.95,
+   "apres": 181.81,
+   "pct": 0.102,
+   "nature": "archives",
+   "nb": 0,
+   "recalibre": false
   }
  ],
  "baisses": [
@@ -99,7 +129,7 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 6,
+ "nb_grands_mouvements": 8,
  "modele": {
   "actif": false,
   "n_paires": 341,
