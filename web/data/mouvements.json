@@ -4,7 +4,7 @@
  "nb_comparees": 1560,
  "nb_modifiees": 1174,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 3,
+ "nouvelles_cotes": 0,
  "hausses": [
   {
    "id": "9782070662296",
@@ -30,10 +30,10 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 11.19,
-   "apres": 13.27,
-   "pct": 0.186,
+   "apres": 13.46,
+   "pct": 0.203,
    "nature": "annonces",
-   "nb": 18,
+   "nb": 19,
    "recalibre": false
   },
   {
@@ -89,7 +89,7 @@
   "actif": false,
   "n_paires": 342,
   "gain": 0.015,
-  "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
-  "rapport_global": 1.011
+  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
+  "rapport_global": 1.007
  }
 }
