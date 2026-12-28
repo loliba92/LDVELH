@@ -2,9 +2,9 @@
  "date": "2026-12-28",
  "precedent": "2026-12-27",
  "nb_comparees": 1560,
- "nb_modifiees": 1177,
+ "nb_modifiees": 1179,
  "mediane_variation": 0.0,
- "nouvelles_cotes": 0,
+ "nouvelles_cotes": 3,
  "hausses": [
   {
    "id": "9782070662296",
@@ -112,12 +112,27 @@
    "nature": "prix éditeur",
    "nb": 0,
    "recalibre": false
+  },
+  {
+   "id": "9782070334728",
+   "isbn13": "9782070334728",
+   "titre": "La Métropole de la Peur",
+   "serie": "Loup Solitaire",
+   "numero": "472",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 22.35,
+   "apres": 19.39,
+   "pct": -0.132,
+   "nature": "ventes",
+   "nb": 3,
+   "recalibre": false
   }
  ],
- "nb_grands_mouvements": 7,
+ "nb_grands_mouvements": 8,
  "modele": {
   "actif": false,
-  "n_paires": 343,
+  "n_paires": 341,
   "gain": 0.013,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
   "rapport_global": 1.001
