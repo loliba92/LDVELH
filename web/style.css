@@ -3515,3 +3515,6 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
   :root .page-etagere .hero-recherche [type="submit"]::before { width: 20px; height: 20px; margin: 0; }
   :root .page-etagere .hero-recherche .scan-bouton { grid-area: 1 / 3; width: auto; height: 50px; min-height: 0; margin: 0; padding: 0 0 0 14px; }
 }
+
+/* Mention « relevé », « estimé » ou « validé » sous chaque prix de la fiche */
+.prix-origine { display: block; margin-top: 2px; font-size: .8rem; line-height: 1.3; color: var(--muted); }

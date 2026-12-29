@@ -400,6 +400,13 @@
   const estActuel = (i) => !!i && i.source !== 'archives';
   const NATURES = { annonces: 'annonce', ventes: 'vente', rachats: 'rachat' };
   const dateCourte = (iso) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  // Mention sous chaque prix : « relevé » s'il vient d'annonces ou de ventes, « estimé » s'il est calculé ou d'archives, « validé » s'il est confirmé à la main
+  function originePrix(b, k) {
+    const i = infoPrix(b, k);
+    if (b.prix[k] == null) return '';
+    if (i && i.valide) return 'validé';
+    return estActuel(i) && !i.neuf && !i.deduit && !i.repartition && !i.recalibre && !i.ajuste ? 'relevé' : 'estimé';
+  }
   function legendePrix(b, k) {
     const i = infoPrix(b, k);
     if (b.prix[k] == null) return '';
@@ -1565,8 +1572,8 @@
             ${cotesMasquees() ? `<h3 class="fiche-cotes-titre">Prix de cette édition${estNiveau2() ? blocTendance(b, sel.k) : ''}</h3>
         <div class="cotes">${ETATS.map((e) => `<div class="${e.k === sel.k ? 'choisi' : ''}"><span class="petit">${e.k === 'tres_bon' ? '<abbr title="Très bon état">TBE</abbr>' : e.court}</span><span class="valeur repere" aria-label="${b.prix[e.k] == null ? 'sans cote' : 'niveau de prix ' + niveauCote(b.prix[e.k], e.k) + ' sur 5'}">${repere(b.prix[e.k], e.k)}</span></div>`).join('')}</div>
         <p class="sous legende-prix"><span class="niveaux">${LEGENDE_NIVEAUX}</span>Les prix estimés sont réservés aux comptes connectés.</p>` : `<h3 class="fiche-cotes-titre">Prix de cette édition${estNiveau2() ? blocTendance(b, sel.k) : ''}</h3>
-        <div class="cotes">${ETATS.map((e) => `<div class="${e.k === sel.k ? 'choisi' : ''}"><span class="petit">${e.k === 'tres_bon' ? '<abbr title="Très bon état">TBE</abbr>' : e.court}</span><span class="valeur">${fmt(b.prix[e.k])}</span></div>`).join('')}</div>
-        <p class="sous legende-prix">${legendePrix(b, sel.k)}</p>`}
+        <div class="cotes">${ETATS.map((e) => `<div class="${e.k === sel.k ? 'choisi' : ''}"><span class="petit">${e.k === 'tres_bon' ? '<abbr title="Très bon état">TBE</abbr>' : e.court}</span><span class="valeur">${fmt(b.prix[e.k])}</span>${originePrix(b, e.k) ? `<span class="prix-origine">${originePrix(b, e.k)}</span>` : ''}</div>`).join('')}</div>
+        <p class="sous legende-prix">${legendePrix(b, sel.k) ? `<b>${esc(sel.long)} :</b> ${legendePrix(b, sel.k)}` : ''}</p>`}
           </div>
         </div>
         ${estNiveau3() ? `<details class="fiche-carte fiche-acc fiche-cotes-gestion"><summary>${iconeAcc('outils')}Outils de cotes</summary>
