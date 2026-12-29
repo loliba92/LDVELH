@@ -3755,3 +3755,7 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
   :root .livre-carte .etats-carte button[aria-pressed="true"] { border-bottom-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 }
 :root .surtitre-hero { text-transform: uppercase; letter-spacing: .02em; }
+/* Jauges : du vert (favorable à l'acheteur) au rouge ; sens inverse pour le nombre d'annonces */
+:root .fp-piste { background: linear-gradient(90deg, #40a364, #e0b13c 50%, #d9434f); }
+:root .fp-piste.fp-inverse { background: linear-gradient(90deg, #d9434f, #e0b13c 50%, #40a364); }
+:root .fp-piste :is(.fp-tick, .rd-tick) { background: var(--text); opacity: .75; }
