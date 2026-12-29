@@ -1523,13 +1523,16 @@
     const PRESETS = {
       chasse: ['pépites et annonces moins chères que le site, les plus récentes d\'abord.', () => { bonRc.checked = true; triRc.value = 'recent'; }],
       veille: ['annonces arrivées aujourd\'hui, les plus récentes d\'abord.', () => { periode = 'auj'; boutonsQuand.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.quand === 'auj'))); triRc.value = 'recent'; }],
+      trouver: ['annonces de vos livres à trouver, les plus récentes d\'abord.', () => { trouverRc.checked = true; triRc.value = 'recent'; }],
     };
+    const sansTrouver = () => (Object.values(souhaits()).some(Boolean) ? 'aucune annonce pour vos livres à trouver en ce moment.' : 'aucun livre marqué pour l\'instant. Touchez «\u00a0À trouver\u00a0» sous un livre de l\'étagère.');
     document.querySelectorAll('#rc-presets [data-preset]').forEach((b) => b.addEventListener('click', () => {
       const p = PRESETS[b.dataset.preset]; if (!p) return;
       const relache = presetActif === b.dataset.preset;          // un second appui revient à toutes les annonces
       razFiltres();
-      if (!relache) { p[1](); marquerPreset(b.dataset.preset, `${b.textContent} : ${p[0]}`); }
+      if (!relache) p[1]();
       dessinerRecues();
+      if (!relache) marquerPreset(b.dataset.preset, `${b.textContent} : ${b.dataset.preset === 'trouver' && !liste.querySelector('article') ? sansTrouver() : p[0]}`);
     }));
     // « Sans réserve » et « À vérifier » s'excluent
     if (sansRc && verifRc) { sansRc.addEventListener('change', () => { if (sansRc.checked) verifRc.checked = false; }); verifRc.addEventListener('change', () => { if (verifRc.checked) sansRc.checked = false; limite = 60; dessinerRecues(); }); }

@@ -236,7 +236,7 @@ RECUES_PANNEAU = '''<div class="rv-pane" id="pane-recues" role="tabpanel" hidden
     <div class="contenu">
       <div class="rc-presets" id="rc-presets" role="group" aria-label="Préréglages">
         <span class="etiquette">Préréglages</span>
-        <div class="rc-seg"><button type="button" data-preset="chasse" aria-pressed="false">Chasse</button><button type="button" data-preset="veille" aria-pressed="false">Veille</button></div>
+        <div class="rc-seg"><button type="button" data-preset="chasse" aria-pressed="false">Chasse</button><button type="button" data-preset="veille" aria-pressed="false">Veille</button><button type="button" data-preset="trouver" aria-pressed="false">À trouver</button></div>
       </div>
       <p class="sous rc-preset-txt" id="rc-preset-txt" hidden></p>
       <p class="sous" id="rc-etat" role="status" aria-live="polite"></p>
