@@ -63,6 +63,13 @@ class TestFiches(unittest.TestCase):
         self.assertEqual({r["id"] for r in editions.load(base)}, {"9782070593378", "9782070332885"})
         self.assertEqual(list(json.loads(prix.read_text(encoding="utf-8"))["valides"]), ["9782070332885|bon"])
 
+    def test_suppression_envoyee_deux_fois_sans_echec(self):
+        base, prix = self.base()
+        for attendu in ("ok", "deja"):
+            self.assertEqual(c.appliquer("9782075237192 ; supprimer", base, prix, jaquettes=False)[0][0], attendu)
+        self.assertEqual(c.appliquer("9782075237192 ; supprimer", base, prix, jaquettes=False, role="admin")[0][0], "refuse")
+        self.assertEqual(c.appliquer("9782075237192 ; titre ; X", base, prix, jaquettes=False)[0][0], "refuse")
+
     def test_les_caracteres_invisibles_sont_retires(self):
         base, prix = self.base()
         c.appliquer("9782075237192 ; titre ; ‎Le  Héros‏ de Minuit", base, prix)

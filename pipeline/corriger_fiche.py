@@ -57,11 +57,14 @@ def _retirer_prix(ident, chemin):
 
 
 def appliquer(texte, base=None, chemin_prix=validations.CHEMIN, jaquettes=True, role="superadmin"):
-    """Applique les corrections. Renvoie [(statut, identifiant, texte)] ; statut : ok | refuse. La suppression d'une édition est réservée au Zagor."""
+    """Applique les corrections. Renvoie [(statut, identifiant, texte)] ; statut : ok | deja | refuse. La suppression d'une édition est réservée au Zagor."""
     rows = editions.load(base)
     bilan = []
     for e in lire(texte):
         r = next((x for x in rows if x["id"] == e["id"]), None)
+        if r is None and e["champ"] == "supprimer" and role == "superadmin":          # suppression envoyée deux fois : rien à refaire
+            bilan.append(("deja", e["id"], "fiche déjà absente de la base"))
+            continue
         if r is None:
             bilan.append(("refuse", e["id"], "fiche absente de la base"))
             continue
@@ -112,10 +115,10 @@ def main():
         sys.exit(__doc__)
     bilan = appliquer(" | ".join(sys.argv[1:]), role=os.environ.get("ROLE_AUTEUR", ""))      # rôle vérifié par identite.py ; absent : pas de suppression
     for s, ident, t in bilan:
-        print(f"{'+' if s == 'ok' else '✗'} {ident}  {t}")
+        print(f"{ {'ok': '+', 'deja': '='}.get(s, '✗') } {ident}  {t}")
     ok = sum(1 for s, _, _ in bilan if s == "ok")
     print(f"{ok} correction(s) appliquée(s) sur {len(bilan)} ligne(s).")
-    if ok == 0:
+    if all(s == "refuse" for s, _, _ in bilan):
         sys.exit(1)
 
 
