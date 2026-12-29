@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <script>if (/^#(recherche$|(?!c=).*=)/.test(location.hash)) location.replace("etagere.html" + location.search + (location.hash === "#recherche" ? "" : location.hash));</script>
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=426">
+<link rel="stylesheet" href="style.css?v=430">
 </head>
 <body data-page="accueil">
 <a class="evitement" href="#main">Aller au contenu</a>
@@ -40,7 +40,7 @@
   <div class="cadre bandeau-in">
     <a class="marque" href="#haut" aria-label="La Cote du Héros, accueil">
       <span class="marque-sceau" aria-hidden="true"></span>
-      <span class="marque-nom">La Cote du Héros</span>
+      <span class="marque-nom">La Cote du <b>Héros</b></span>
     </a>
     <nav class="menu" aria-label="Navigation">
       <a class="menu-maison" href="#haut" data-sec="haut"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a>
@@ -58,13 +58,12 @@
 
 <div class="cadre"><section id="rv-maj" aria-label="Mises à jour automatiques du site" hidden></section></div>
 
-<p class="bande bande-titre">GUIDE DE COTE DES LIVRES DONT <b>VOUS</b> ÊTES LE HÉROS</p>
-
 <main id="main">
 <section class="hero" id="haut" aria-label="Présentation du guide">
   <div class="cadre hero-in">
     <div class="hero-texte">
-      <h1><span>La Cote du Héros</span></h1>
+      <p class="surtitre-hero">Guide de cote des livres dont <b>vous</b> êtes le héros</p>
+      <h1 class="titre-marque"><span>La Cote du <b>Héros</b></span></h1>
       <p class="chapeau" id="hero-chapeau">Retrouvez la cote de chaque édition des livres-jeux.</p>
       <p class="hero-chiffres" id="chiffres-hero"></p>
       <form class="hero-recherche" id="hero-recherche" role="search">
@@ -72,6 +71,7 @@
         <input type="search" id="h-q" placeholder="Titre, auteur ou ISBN" autocomplete="off" enterkeyhint="search">
         <button type="submit" class="bouton">Chercher</button>
       </form>
+      <button type="button" class="des" id="des"><svg viewBox="0 0 54 32" aria-hidden="true"><g class="de de-1"><rect x="3" y="5" width="22" height="22" rx="4"/><circle cx="8.5" cy="10.5" r="2"/><circle cx="19.5" cy="10.5" r="2"/><circle cx="14" cy="16" r="2"/><circle cx="8.5" cy="21.5" r="2"/><circle cx="19.5" cy="21.5" r="2"/></g><g class="de de-2"><rect x="29" y="5" width="22" height="22" rx="4"/><circle cx="34.5" cy="10.5" r="2"/><circle cx="40" cy="16" r="2"/><circle cx="45.5" cy="21.5" r="2"/></g></svg><span><b>Lancez les dés</b> : un livre au hasard</span></button>
     </div>
     <div class="hero-visuel" aria-hidden="true"><img src="covers/medium/9782070332526.webp" alt="" width="600" height="981"><img src="covers/medium/9782070332687.webp" alt="" width="600" height="981"><img src="covers/medium/9782070332939.webp" alt="" width="600" height="981"></div>
   </div>
@@ -79,7 +79,7 @@
 
 <div class="cadre rang" id="rang-accueil">
   <section class="carte carte-coll hero-coll" id="hero-coll" aria-labelledby="hc-titre">
-    <header><h2 id="hc-titre">Ma collection</h2></header>
+    <header><h2 id="hc-titre">Ma collection</h2><small id="hc-sous" hidden>Votre feuille d'aventure</small></header>
     <div id="hc-corps"></div>
   </section>
   <div id="pepite-accueil-zone"></div>
@@ -92,9 +92,6 @@
       <summary id="ap-titre">À paraître</summary>
       <ul class="ap-liste" id="ap-liste"></ul>
     </details>
-  </section>
-  <section class="carte carte-etagere" aria-label="L'étagère">
-    <p class="actions"><a class="bouton" href="etagere.html">Voir toute l'étagère</a></p>
   </section>
 </div>
 </main>
@@ -175,6 +172,6 @@
 <script src="cloud.js"></script>
 <script src="scan.js"></script>
 <script src="compte.js"></script>
-<script src="app.js?v=474"></script>
+<script src="app.js?v=478"></script>
 </body>
 </html>
