@@ -3462,3 +3462,37 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 :root .rayon .livre-carte.trouver-oui { background: var(--menthe); }
 :root .rayon .livre-carte:is(.vendre-oui, .trouver-oui) :is(.infos, .souhait-carte) { margin-bottom: 0; padding: 0 10px; background: none; }
 :root .rayon .livre-carte:is(.vendre-oui, .trouver-oui) .souhait-carte { margin-top: 2px; }
+
+/* Étagère : onglets soulignés, choix dans une barre pleine, tri sur une ligne */
+:root .outils .segments { display: flex; flex-wrap: nowrap; gap: 0; border: 1px solid var(--line-strong); }
+:root .outils .segments label { display: flex; flex: 1 1 auto; min-width: 0; margin: 0; }
+:root .outils .segments label[hidden] { display: none; }
+:root .outils .segments label + label { border-left: 1px solid var(--line); }
+:root .outils .segments span { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 44px; padding: 4px 12px; box-sizing: border-box; border: 0; background: none; color: var(--text); font: 600 var(--t-sm)/1.2 var(--f-ui); white-space: nowrap; }
+:root .outils .segments span b { margin-left: .3em; color: inherit; }
+:root .outils .segments input:checked + span { background: var(--text); color: var(--bg); }
+@media (max-width: 700px) {
+  :root .selecteur { overflow: visible; margin: 0; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  :root .selecteur-tete { position: static; flex-wrap: nowrap; align-items: center; margin: 0; padding: 0; min-height: 44px; }
+  :root .selecteur h2 { font-size: 1.15rem; white-space: nowrap; }
+  :root .selecteur-actions { align-items: center; gap: 12px; white-space: nowrap; }
+  :root .selecteur .resume { margin: 0 0 6px; }
+  :root .disposition { gap: 10px; }
+  :root .onglets-vue { margin: 0; gap: 0; }
+  :root .onglets-vue [role="tab"] { min-height: 46px; font-size: 1rem; white-space: nowrap; }
+  :root .etagere { margin: 0; padding: 14px 0 0; border: 0; }
+  :root .etagere-tete { margin-bottom: 14px; padding: 0; border: 0; }
+  :root .outils { gap: 10px; }
+  :root .outils .segments { width: 100%; }
+  :root .outils #f-coll span { flex-direction: column; min-height: 50px; padding: 4px 5px; font-size: .82rem; }
+  :root .outils #f-coll span b { margin: 2px 0 0; }
+  :root .outils .champ-ligne:not([hidden]) { display: flex; flex-direction: row; align-items: center; gap: 12px; margin: 0; }
+  :root .outils .champ-ligne label { flex: none; margin: 0; }
+  :root .outils .champ-ligne select { flex: 1; min-width: 0; min-height: 44px; }
+}
+@media (max-width: 700px) {
+  :root #f-coll#f-coll:has(#seg-cherche:not([hidden])):has(#seg-vendre:not([hidden])) { display: flex; }
+  :root #f-coll#f-coll:has(#seg-cherche:not([hidden])):has(#seg-vendre:not([hidden])) label:nth-child(n+3) span { border: 0; }
+  :root #f-coll#f-coll label { min-width: 0; }
+  :root :is(.contenu > .etagere, .contenu > .cote) { border-top: 0; margin-top: 0; }
+}
