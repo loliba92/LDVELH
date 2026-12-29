@@ -1355,22 +1355,28 @@
       const p = liste.querySelector('#rc-plus'); if (!p) return;
       if (limite >= d.vues.length) p.parentElement.remove(); else p.textContent = libelleSuite(limite, d.vues.length);
     };
-    const carteGrilleBase = (a, extra) => {
+    const carteGrilleBase = (a, extra, offrir = '') => {
       const corr = panneauCorrection(a, true);
       const info = INFO_ED[a.ed.id] || {}, fiche = `etagere.html#fiche=${encodeURIComponent(a.ed.id)}`;
       const image = info.mini ? `<img src="${esc(info.mini)}" alt="Jaquette de ${esc(a.ed.titre)}" width="320" height="523" loading="lazy" decoding="async">` : `<span class="jaq-vide pp-sans-jaq"><span>${esc(a.ed.titre)}</span></span>`;
       return `<article class="an-carte${a.butin ? ' rc-butin' : ''}">
+        ${window.bandeSerie(a.ed.serie)}
         <a class="an-jaq" href="${fiche}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">${image}${lotBadge(a)}${a.trouver ? '<span class="an-trouver" title="À trouver">★</span>' : ''}</a>
-        <div class="an-verdict">${a.nouveau ? '<span class="an-new">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${a.pub == null ? '<span class="rc-vs">Pas de prix du site</span>' : pastilleVerdict(a.v, VERDICTS[a.v][0], cleRadar(a))}</div>
-        <div class="an-prixlien"><b class="rc-prix">${eur(a.prix)}</b><a class="an-lien" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">Voir l'annonce ↗<span class="sr-only"> (nouvel onglet) : ${esc(a.ed.titre)}</span></a></div>
-        <a class="an-titre" href="${fiche}">${esc(a.ed.titre)}</a>
-        <span class="an-serie">${esc(a.ed.serie)}${a.ed.numero ? ' n° ' + esc(a.ed.numero) : ''}${a.ed.version ? ' · ' + esc(a.ed.version) : ''}</span>
-        ${nbLot(a) ? lotHtml(a).replace('meta pp-lot', 'an-meta an-lot-txt') : ''}
-        ${a.pub != null ? `<span class="an-site">site ${eur(a.pub)} · ${ecartHtml(a)}</span>` : ''}
-        ${barrePrix(a)}
-        <span class="an-meta an-etat">${ABR_ETAT[a.cle]} · ${NOM[a.fam]}${a.partie ? ' · plus vue' : ''}${corr ? '<span class="an-boutons"><button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button></span>' : ''}</span>
-        ${datesHtml(a)}
-        ${extra}
+        <div class="an-verdict">${a.pub == null ? '<span class="rc-vs">Pas de prix du site</span>' : pastilleVerdict(a.v, VERDICTS[a.v][0], cleRadar(a))}</div>
+        <div class="an-corps">
+          <div class="an-prixlien"><b class="rc-prix">${eur(a.prix)}</b>${a.pub != null ? ecartHtml(a) : ''}</div>
+          ${a.pub != null ? `<span class="an-site">site ${eur(a.pub)}</span>` : ''}
+          ${barrePrix(a)}
+          <a class="an-titre" href="${fiche}">${esc(a.ed.titre)}</a>
+          <span class="an-serie">${a.ed.version ? `<b>${esc(a.ed.version)}</b>` : ''}${a.ed.numero ? `<span>n° ${esc(a.ed.numero)}</span>` : ''}<span>${ABR_ETAT[a.cle]}</span><span>${NOM[a.fam]}</span>${a.partie ? '<span>plus vue</span>' : ''}</span>
+          ${nbLot(a) ? lotHtml(a).replace('meta pp-lot', 'an-meta an-lot-txt') : ''}
+          ${a.nouveau ? '<span class="an-new">Nouveau</span>' : ''}
+          ${a.aberrant ? exclueHtml : ''}
+          ${datesHtml(a)}
+          ${extra}
+        </div>
+        <a class="an-lien" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">Voir l'annonce ↗<span class="sr-only"> (nouvel onglet) : ${esc(a.ed.titre)}</span></a>
+        ${corr || offrir ? `<div class="an-boutons">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}${offrir}</div>` : ''}
         ${corr}
       </article>`;
     };
@@ -1384,7 +1390,7 @@
       const t = (groupe || [a.prix]).slice().sort((x, y) => x - y); a.tous = t;
       if (t.length > 1) { const m = t.length >> 1; a.lot = { min: t[0], max: t[t.length - 1], med: t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2, n: t.length }; }
       const k = cleRadar(a); if (k) RADAR_BUTIN.set(k, a);
-      return carteGrilleBase(a, `${p.raisons.length ? `<span class="an-points">À vérifier : ${p.raisons.map(esc).join(' · ')}</span>` : ''}${estNiveau3() ? `<button type="button" class="bouton-lien pp-offrir" data-offrir="${esc(p.ed.id)}|${esc(p.cle)}|${esc(p.lien)}">Offrir</button>` : ''}`);
+      return carteGrilleBase(a, `${p.raisons.length ? `<span class="an-points">À vérifier : ${p.raisons.map(esc).join(' · ')}</span>` : ''}`, `${estNiveau3() ? `<button type="button" class="bouton-lien pp-offrir" data-offrir="${esc(p.ed.id)}|${esc(p.cle)}|${esc(p.lien)}">Offrir</button>` : ''}`);
     };
     const listeButin = $('#pp-liste');
     if (listeButin) listeButin.addEventListener('click', (e) => {
@@ -1458,7 +1464,7 @@
       etat.textContent = `Mis à jour le ${jour(ANN.date)}`;
       const carteListe = (a) => {
         const corr = panneauCorrection(a, true);
-        return `<article class="rc-ligne${a.butin ? ' rc-butin' : ''}">
+        return `<article class="rc-ligne${a.butin ? ' rc-butin' : ''}" style="--serie:${window.couleurSerie(a.ed.serie) || '#dededa'}">
         <a class="rc-titre" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">${esc(a.ed.titre)}<span class="sr-only"> : ouvrir l'annonce (nouvel onglet)</span></a>
         <b class="rc-prix">${eur(a.prix)}</b>
         <span class="rc-ligne2">${a.nouveau ? '<span class="an-new an-new-ligne">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${nbLot(a) ? `<span class="an-lot-ligne" title="Annonce de lot : le prix est la part de ce livre">Lot de ${nbLot(a)} livres${totalLot(a) ? ' · ' + eurLot(totalLot(a)) : ''}</span>` : ''}${datesHtml(a, true)}${a.trouver ?'<span class="pp-trouver rc-trouver">★ À trouver</span>' : ''}${comparaison(a.prix, a.pub, a.v, a.lot, cleRadar(a))}${thermometre(a)}<span class="rc-src">${NOM[a.fam]}</span><span class="rc-meta">${esc(a.ed.serie)} ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]}${a.partie ? ' · plus vue' : ''}</span><span class="rc-actions">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}<a class="rc-fiche" href="etagere.html#fiche=${encodeURIComponent(a.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">Fiche ↗</a></span></span>

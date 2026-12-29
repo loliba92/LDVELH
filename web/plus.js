@@ -1,3 +1,16 @@
+// Bandeau de la série (étagère, Butin, annonces) : une couleur pour chaque grande série, gris clair pour les autres
+(() => {
+  const COULEUR_SERIE = {
+    'Défis Fantastiques': '#bfe3cf', 'Loup Solitaire': '#bcd9f2', 'L\'Œil Noir': '#d6caec', 'Quête du Graal': '#f6c6cd',
+    'Sherlock Holmes': '#e0cfb4', 'Fabled Lands': '#a9dcdc', 'Destins': '#f5b9d6', 'Dragon d\'Or': '#f9bf94',
+    'Sorcellerie!': '#ffe58a', 'L\'Epée de Légende': '#b9c4ee', 'Littéraction': '#efb3a6', 'Astre d\'Or': '#f3d08a',
+    'Défis et Sortilèges': '#dfb6e6', 'Défis et Sortilèges (Scriptarium)': '#dfb6e6', 'Loup*Ardent': '#c2bfe0', 'La Voie du Tigre': '#d3e59a',
+  };
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  window.couleurSerie = (s) => COULEUR_SERIE[s] || '';
+  window.bandeSerie = (s) => `<span class="serie-bande"${COULEUR_SERIE[s] ? ` style="--serie:${COULEUR_SERIE[s]}"` : ''}>${esc(s)}</span>`;
+})();
+
 /* Feuille « Infos » de la barre du bas : Le projet, À propos, Confidentialité, Mentions légales. */
 (function () {
   var feuille = document.getElementById('feuille-plus');
