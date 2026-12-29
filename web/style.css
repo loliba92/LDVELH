@@ -3892,8 +3892,10 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 .rc-presets .etiquette { margin: 0; color: var(--muted); font: 600 var(--t-sm) var(--f-ui); }
 .rc-presets .rc-seg button { min-width: 7rem; }
 @media (max-width: 1000px) { .rc-presets .rc-seg { flex: 1; width: auto; } .rc-presets .rc-seg button { flex: 1; min-width: 0; } }
-/* Téléphone : jaquette entière, un peu réduite, dans les cartes du Butin et des Annonces */
+/* Téléphone : jaquette entière, un peu réduite, dans toutes les cartes */
 @media (max-width: 640px) {
-  :root .an-rayon .an-fiche .couv { background: var(--surface-2); }
-  :root .an-rayon .an-fiche .couv :is(img, .jaq-vide) { width: 74%; margin: 0 auto; padding: 10px 0; box-sizing: content-box; }
+  :root .rayon .livre-carte .couv { background: var(--surface-2); }
+  :root .rayon .livre-carte .couv :is(img, .jaq-vide) { width: 74%; margin: 0 auto; padding: 10px 0; box-sizing: content-box; }
 }
+@media (max-width: 640px) { :root .rayon .livre-carte .etats-carte { top: calc(121cqw + 46px - 44px); } }
+@media (max-width: 640px) and (hover: none), (max-width: 640px) and (pointer: coarse) { :root .rayon .livre-carte .etats-carte { top: calc(121cqw + 46px); } }
