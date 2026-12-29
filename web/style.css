@@ -3778,3 +3778,35 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
   .rf-moins { background: var(--rouge-t); }
   .rf-ligne:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 }
+/* Alignements et espacements */
+:root .contenu-collection > .bandeau-avis { margin: 0 0 18px; padding: 0; }
+.bandeau-avis button { margin-right: -14px; }
+:root .an-barre-piste { margin-inline: 8px; }
+.an-carte { gap: 6px; }
+.an-carte .an-prixlien { flex-direction: column; justify-content: flex-start; gap: 2px; }
+:root .rv-trois + :is(.rv-liens, .rv-fiab) { margin-top: 12px; }
+:root .page .stats + .sous { margin-top: 12px; }
+:root :is(.fleche-hausse, .fleche-baisse) { white-space: nowrap; }
+:root .faq-bilan { margin-top: 8px; }
+.infos dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+:root .page .eq-ajouter { margin: 0; }
+.eq-ajouter > summary { padding: 12px 20px; }
+:root .eq-ajouter > summary h2 { margin: 0; }
+:root .eq-ajouter .eq-form { margin: 0 20px 8px; }
+:root .page .eq-bloc:has(> .eq-ajouter) { padding-bottom: 0; }
+#aj-texte { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.5 var(--f-ui); resize: vertical; }
+#aj-texte:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.comm-texte [data-retrait] { display: inline; line-height: 1.7; }
+@media (max-width: 700px) {
+  table.cartes.mouv tr { grid-template-columns: .7fr 1fr 1fr 1fr; }
+  :root .page .stats { gap: 8px; }
+  :root .page .stats dd small { padding: 0 6px; }
+  :root .coll-cles.hc-cles b { padding-inline: 4px; }
+  :root .coll-cles.hc-cles b { font-size: 1.4rem; }
+  :root .tr-onglets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tr-ligne { grid-template-columns: 98px 1fr 54px; }
+  .tr-nom { white-space: nowrap; font-size: var(--t-base); }
+  .pp-barre { row-gap: 10px; }
+  .ind-ligne { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  #fiche .infos { grid-template-columns: minmax(8.6rem, 1.2fr) minmax(0, 1fr); gap: 10px 12px; }
+}
