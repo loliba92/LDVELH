@@ -3043,7 +3043,7 @@
   }
   // Roll-forward par segment (édition, série, décennie…) : début, hausses, baisses, aujourd'hui. Choix du segment : Mouvements.
   const SEG_RF = SEGMENTS;          // même liste que l'Analyse ; « Livre » : les cinq qui bougent le plus
-  let RFSEG = 'decennie', RF_BL = null;
+  let RFSEG = 'livre', RF_BL = null;
   // Cascade interactive : valeur de départ, puis la contribution de chaque segment, puis valeur d'aujourd'hui.
   // Toucher une barre (ou la sélectionner au clavier) affiche son détail ; le tableau reste dessous.
   let RF_PAS = [];
