@@ -85,6 +85,11 @@ def variante(html):
     return html
 
 
+def numeroter(html):
+    """Même numéro de version pour la feuille de style et tous les scripts : une page n'est jamais affichée avec un fichier d'une autre version."""
+    return re.sub(r'(href|src)="([\w.-]+\.(?:css|js))(?:\?v=\w+)?"', rf'\1="\2?v={V}"', html)
+
+
 def entete(courante):
     lien = lambda href, txt, page=None: f'<a href="{href}"{" aria-current=\"page\"" if page == courante else ""}>{txt}</a>'
     return f'''<header class="bandeau">
@@ -1004,14 +1009,15 @@ def corps_evolutions():
 
 
 def main():
-    index_html = (WEB / "index.html").read_text(encoding="utf-8")
-    (WEB / "collection.html").write_text(variante(page_collection(index_html)), encoding="utf-8")
+    index_html = numeroter((WEB / "index.html").read_text(encoding="utf-8"))
+    (WEB / "index.html").write_text(index_html, encoding="utf-8")
+    (WEB / "collection.html").write_text(numeroter(variante(page_collection(index_html))), encoding="utf-8")
     print("écrit : collection.html")
-    (WEB / "etagere.html").write_text(variante(page_etagere(index_html)), encoding="utf-8")
+    (WEB / "etagere.html").write_text(numeroter(variante(page_etagere(index_html))), encoding="utf-8")
     print("écrit : etagere.html")
     for nom, corps in (("le-projet.html", LE_PROJET), ("confidentialite.html", CONFIDENTIALITE), ("mentions-legales.html", MENTIONS),
                        ("evolutions.html", corps_evolutions()), ("revue-prix.html", _revue_prix()), ("ajouter.html", AJOUTER), ("butin.html", _butin()), ("equipe.html", EQUIPE), ("contact.html", CONTACT), ("aide.html", aide.corps())):
-        (WEB / nom).write_text(variante(page(nom, corps)), encoding="utf-8")
+        (WEB / nom).write_text(numeroter(variante(page(nom, corps))), encoding="utf-8")
         print("écrit :", nom)
     n = pages_livres.ecrire(WEB, {"bandeau": BANDEAU, "entete": entete("livre"), "pied": PIED_LIENS, "barre": barre("livre"),
                                   "feuille": feuille("livre"), "variante": variante})

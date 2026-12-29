@@ -39,6 +39,13 @@ class TestPagesGenerees(unittest.TestCase):
                 ecarts.append(f.name)
         self.assertEqual(ecarts, [], "pages différentes de ce que génère pipeline/construire_pages.py : corriger le générateur, puis relancer python pipeline/construire_pages.py")
 
+    def test_style_et_scripts_portent_la_meme_version(self):
+        for nom in ("index.html", "etagere.html", "collection.html", "butin.html", "revue-prix.html", "equipe.html"):
+            html = (cp.WEB / nom).read_text(encoding="utf-8")
+            versions = re.findall(r'(?:href|src)="[\w.-]+\.(?:css|js)(\?v=\w+)?"', html)
+            self.assertGreater(len(versions), 5, nom)
+            self.assertEqual(set(versions), {f"?v={cp._version()}"}, nom)
+
 
 if __name__ == "__main__":
     unittest.main()
