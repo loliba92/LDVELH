@@ -751,6 +751,15 @@
   }
   document.addEventListener('click', (ev) => { if (ev.target.closest('[data-sel-annonce]') && voitAnnonces() && SEL_LOT.size) ouvrirAnnonceLot(); });
 
+  // Bandeau de la série : une couleur pour chaque grande série, gris clair pour les autres
+  const COULEUR_SERIE = {
+    'Défis Fantastiques': '#bfe3cf', 'Loup Solitaire': '#bcd9f2', 'L\'Œil Noir': '#d6caec', 'Quête du Graal': '#f6c6cd',
+    'Sherlock Holmes': '#e0cfb4', 'Fabled Lands': '#a9dcdc', 'Destins': '#f5b9d6', 'Dragon d\'Or': '#f9bf94',
+    'Sorcellerie!': '#ffe58a', 'L\'Epée de Légende': '#b9c4ee', 'Littéraction': '#efb3a6', 'Astre d\'Or': '#f3d08a',
+    'Défis et Sortilèges': '#dfb6e6', 'Défis et Sortilèges (Scriptarium)': '#dfb6e6', 'Loup*Ardent': '#c2bfe0', 'La Voie du Tigre': '#d3e59a',
+  };
+  const bandeSerie = (s) => `<span class="serie-bande"${COULEUR_SERIE[s] ? ` style="--serie:${COULEUR_SERIE[s]}"` : ''}>${esc(s)}</span>`;
+
   function afficherEtagere(liste) {
     const e = etatDe(S.h);
     const tri = trier(liste);
@@ -760,10 +769,11 @@
       const masq = cotesMasquees(), poss = masq ? null : COLL[b.id], souh = masq ? null : SOUH[b.id], incoh = estNiveau3() ? incoherence(b) : null;
       return `<article class="livre-carte${SEL_LOT.has(b.id) && voitAnnonces() ? ' sel-oui' : ''}${poss ? ' possede-oui' : ''}${poss && poss.vendre ? ' vendre-oui' : ''}${!poss && souh ? ' trouver-oui' : ''}">
         <button type="button" class="ouvrir" data-id="${esc(b.id)}" aria-label="${esc(b.titre)}, édition ${esc(b.version)}${p != null ? ', ' + (cotesMasquees() ? 'niveau de prix ' + niveauCote(p, e.k) + ' sur 5' : fmt(p)) + ' en ' + e.long.toLowerCase() : ''}${poss ? ', dans ma collection en ' + etatDe(poss.etat).long.toLowerCase() : ''}">
+          ${bandeSerie(b.serie)}
           <span class="couv">${b.couverture
             ? `<img src="${esc(racine(b.couverture))}" alt="" width="88" height="124" loading="lazy" decoding="async" data-i="${esc((b.serie || '?').trim().charAt(0).toUpperCase())}">`
             : tuile(b)}</span>
-          <span class="infos"><span class="titre">${esc(b.titre)}</span><span class="meta" style="display:block">${esc(b.serie)}${esc(numero(b))}<span class="ed"><b class="bv">${esc(b.version)}</b>${b.annee ? esc(String(b.annee)) : ''}</span></span></span>
+          <span class="infos"><span class="titre">${esc(b.titre)}</span><span class="meta" style="display:block">${esc(numero(b).trim())}<span class="ed"><b class="bv">${esc(b.version)}</b>${b.annee ? esc(String(b.annee)) : ''}</span></span></span>
         </button>
         ${window.Notes ? window.Notes.pastille(b.livre_id) : ''}
         ${voitAnnonces() ? `<button type="button" class="sel-case" data-sel-lot="${esc(b.id)}" aria-pressed="${SEL_LOT.has(b.id)}" aria-label="Ajouter au lot : ${esc(b.titre)}, édition ${esc(b.version)}" title="Ajouter au lot pour estimer un achat groupé"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>` : ''}

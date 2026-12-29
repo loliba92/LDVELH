@@ -3357,3 +3357,72 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 }
 @media (max-width: 700px) { .barre-bas a, .barre-bas button { font-size: .64rem; white-space: nowrap; } }
 .livre-carte.vendre-oui.possede-oui .couv :is(img, .jaq-vide), .livre-carte.trouver-oui .couv :is(img, .jaq-vide) { outline: 0; }
+
+/* ---------- Style sobre : des traits à la place des cadres, une seule couleur d'accent ---------- */
+:root .bandeau { border-bottom: 3px solid var(--text); }
+:root .bande { border: 0; }
+.hero-chiffres { margin: -6px 0 0; color: var(--muted); font-size: var(--t-base); }
+.hero-chiffres:empty { display: none; }
+:root .menu .menu-theme, :root .menu a.menu-cafe { border-color: transparent; }
+@media (max-width: 700px) { :root .menu a.menu-aide { border-color: transparent; } }
+
+/* Titres plus forts */
+:root .hero h1, :root .page h1, :root .banniere h1 { font-weight: 700; letter-spacing: -.025em; }
+:root .page h2, :root .carte > header h2, :root .cote h2, :root .etagere h2, :root .collection h2, :root .carte .hc-titre { font-weight: 700; letter-spacing: -.02em; }
+:root .carte-coll > header h2 { font-size: 1.75rem; }
+
+/* Blocs : un trait en haut, plus de cadre */
+:root :is(.carte:not(.carte-ajouts), .cote, .etagere, .collection) { padding-inline: 0; border: 0; border-top: 1px solid var(--text); background: none; }
+:root .selecteur { border: 0; border-top: 1px solid var(--text); background: var(--bg); padding-inline: 0; }
+:root .coll-cles li { padding: 10px 0; border: 0; border-top: 1px solid var(--line); background: none; }
+:root .rayon .livre-carte .prix { border: 0; padding-top: 0; }
+
+/* Boutons secondaires : texte souligné de l'accent */
+:root .bouton-clair { border-color: transparent; background: none; color: var(--text); text-decoration: underline var(--accent) 3px; text-underline-offset: 7px; }
+:root .bouton-clair:hover { background: none; color: var(--accent); }
+:root .bouton-lien { color: var(--text); text-decoration: underline var(--accent) 2px; text-underline-offset: 5px; }
+
+/* Onglets et choix : trait sous l'élément actif */
+:root .segments { border: 0; background: none; overflow: visible; gap: 0 18px; }
+:root .segments span { padding-inline: 0; border: 0; border-bottom: 3px solid transparent; color: var(--muted); }
+:root .segments label:hover input:not(:checked) + span { background: none; color: var(--text); }
+:root .segments input:checked + span { background: none; color: var(--text); border-bottom-color: var(--accent); }
+:root .onglets-vue [role="tab"], :root .rv-onglets button, :root .tr-onglets button { border: 0; border-bottom: 3px solid var(--line); background: none; color: var(--muted); }
+:root .onglets-vue [role="tab"][aria-selected="true"], :root .rv-onglets button[aria-pressed="true"], :root .tr-onglets button[aria-selected="true"] { border-bottom-color: var(--accent); background: none; color: var(--text); }
+:root .coll-nav { padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; }
+:root .coll-nav button, :root .coll-nav button:not([aria-selected="true"]):hover { border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); }
+:root .coll-nav button[aria-selected="true"] { border-bottom-color: var(--accent); background: none; color: var(--text); }
+
+/* Étagère : bandeau de la série au-dessus de la jaquette, états en ligne discrète */
+.serie-bande { display: block; box-sizing: border-box; height: 26px; padding: 0 6px; overflow: hidden; background: var(--serie, #dededa); color: #1b1b1b; font: 600 .76rem/26px var(--f-ui); text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+[data-theme="nuit"] .serie-bande { background: color-mix(in srgb, var(--serie, #dededa) 38%, #000); color: #fff; }
+:root .rayon .livre-carte .ouvrir { display: flex; flex-direction: column; justify-content: flex-start; }
+:root .rayon .livre-carte .etats-carte { top: calc(163.5cqw + 26px - 44px); }
+:root .rayon .livre-carte :is(.sel-case, .note-pastille) { top: 32px; }
+@media not all and (hover: hover) and (pointer: fine) {
+  :root .rayon .livre-carte .etats-carte { top: calc(163.5cqw + 26px); }
+  :root .etats-carte button { border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--muted); }
+  :root .etats-carte button[aria-pressed="true"] { border-bottom: 3px solid var(--accent); color: var(--text); }
+}
+
+/* Barre du bas : d'un bord à l'autre, trait au-dessus de la page en cours */
+@media (max-width: 700px) {
+  :root .barre-bas { left: 0; right: 0; bottom: 0; height: calc(66px + env(safe-area-inset-bottom)); padding: 0 0 env(safe-area-inset-bottom); border: 0; border-top: 1px solid var(--text); }
+  :root .barre-bas :is(a, button) { color: var(--muted); font-size: .7rem; }
+  :root .barre-bas :is(a, button)[aria-current] { background: none; color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
+  :root .barre-bas .barre-centre svg { width: 22px; height: 22px; margin: 0; padding: 0; border: 0; background: none; color: inherit; }
+}
+:root .rayon .livre-carte .ouvrir { gap: 0; }
+:root .rayon .livre-carte .infos { margin-top: 10px; }
+:root .hero { border-bottom: 0; }
+:root .hero-chiffres { margin: 6px 0 0; }
+:root .tb-carte { padding-inline: 0; border: 0; border-top: 1px solid var(--text); background: none; }
+:root .tb-titre { font: 700 1.75rem/1.2 var(--f-display); letter-spacing: -.02em; }
+:root .rv-nav { padding: 0; border: 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+:root .rv-nav button, :root .an-onglets button { border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); }
+:root .rv-nav button:hover { background: none; color: var(--text); }
+:root .rv-nav button[aria-selected="true"], :root .an-onglets button[aria-selected="true"] { border-bottom-color: var(--accent); background: none; color: var(--text); }
+:root .bouton-clair:has(small) { border: 0; border-bottom: 1px solid var(--line-strong); text-decoration: none; }
+:root :is(.compte-liste, .compte-menu, .compte-feuille) :is(.bouton-lien, .bouton-clair, button, a) { text-decoration: none; }
+:root .selecteur-tete { background: none; }
+[data-theme="nuit"] .serie-bande { background: color-mix(in srgb, var(--serie, #dededa) 48%, #000); }
