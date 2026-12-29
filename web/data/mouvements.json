@@ -1,7 +1,7 @@
 {
  "date": "2026-12-29",
  "precedent": "2026-12-28",
- "nb_comparees": 1557,
+ "nb_comparees": 1560,
  "nb_modifiees": 1176,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
@@ -47,21 +47,6 @@
    "avant": 13.85,
    "apres": 16.51,
    "pct": 0.192,
-   "nature": "annonces",
-   "nb": 6,
-   "recalibre": false
-  },
-  {
-   "id": "9782070334162",
-   "isbn13": "9782070334162",
-   "titre": "La Dernière Invasion",
-   "serie": "Histoire",
-   "numero": "416",
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 10.39,
-   "apres": 12.3,
-   "pct": 0.184,
    "nature": "annonces",
    "nb": 6,
    "recalibre": false
@@ -185,6 +170,21 @@
    "nature": "annonces",
    "nb": 12,
    "recalibre": false
+  },
+  {
+   "id": "9782070333240",
+   "isbn13": "9782070333240",
+   "titre": "La Forêt sans Retour",
+   "serie": "L'Œil Noir",
+   "numero": "324",
+   "version": "V1",
+   "etat": "bon",
+   "avant": 7.54,
+   "apres": 8.36,
+   "pct": 0.109,
+   "nature": "annonces",
+   "nb": 43,
+   "recalibre": false
   }
  ],
  "baisses": [
@@ -204,12 +204,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 14,
+ "nb_grands_mouvements": 13,
  "modele": {
   "actif": false,
-  "n_paires": 344,
-  "gain": 0.011,
+  "n_paires": 342,
+  "gain": 0.008,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.0
+  "rapport_global": 1.001
  }
 }
