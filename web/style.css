@@ -2329,14 +2329,7 @@ button.maj-ligne:hover { background: var(--surface-2); }
 .rc-ecart.rc-moins { color: var(--vert-t); } .rc-ecart.rc-plus-cher { color: var(--rouge-t); }
 
 .rc-pastille { padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 0; font: 700 .76rem var(--f-ui); letter-spacing: .04em; color: var(--muted); }
-.rc-pastille.rc-v-pepite { color: var(--on-accent); background: var(--gold); border-color: var(--gold); }
-.rc-pastille.rc-v-super { color: var(--on-accent); background: var(--gold); border-color: var(--text); box-shadow: none; font-weight: 800; }
-.rc-pastille.rc-v-dessous { color: var(--vert-t); border-color: var(--vert-t); }
-.rc-pastille.rc-v-dans { color: var(--text); }
-.rc-pastille.rc-v-dessus { color: var(--ambre-t); border-color: var(--ambre-t); }
-.rc-pastille.rc-v-cher { color: var(--rouge-t); border-color: var(--rouge-t); }
 button.rc-pastille-radar { background: transparent; font-family: var(--f-ui); cursor: pointer; }
-button.rc-pastille-radar.rc-v-pepite, button.rc-pastille-radar.rc-v-super { background: var(--gold); }
 button.rc-pastille-radar:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .rd-corps { padding-bottom: 6px; }
 .rd-livre { margin: 0 0 4px; }
@@ -2900,7 +2893,7 @@ dialog { border-top: 1px solid var(--line-strong); border-radius: 0; }
 .rc-filtre span b { font-weight: 700; margin-left: 4px; }
 /* Annonces : barre des prix, écart coloré */
 .an-site { font-size: var(--t-base); color: var(--text); }
-.an-ecart { font-weight: 700; }
+.an-ecart { color: var(--text); font-weight: 700; }
 .an-ecart-plus { color: var(--rouge-t); } .an-ecart-moins { color: var(--vert-t); }
 .an-barre { margin: 6px 0 2px; }
 .an-barre-piste { position: relative; height: 8px; border-radius: 0; background: linear-gradient(90deg, #40a364, #b2892a 50%, #e6687a); opacity: .9; }
@@ -3816,7 +3809,6 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 .an-fiche .an-lot { top: auto; bottom: 6px; }
 .an-fiche .an-verdict { min-height: 0; padding: 0 10px; }
 .an-fiche .an-verdict :is(.rc-pastille, .rc-vs) { display: block; width: 100%; min-height: 36px; padding: 0; border: 0; background: none; font: 600 var(--t-sm)/36px var(--f-ui); letter-spacing: 0; text-align: left; }
-:root .an-fiche .an-verdict :is(.rc-v-pepite, .rc-v-super) { color: var(--vert-t); }
 :root .rayon .an-fiche .prix { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; cursor: default; }
 .an-fiche .prix small { margin: 0; }
 .an-fiche .an-lien { display: block; margin-top: 10px; border-top: 1px solid var(--line-strong); color: var(--accent); font: 600 var(--t-sm)/44px var(--f-ui); text-align: center; text-decoration: none; }
@@ -3899,3 +3891,12 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 }
 @media (max-width: 640px) { :root .rayon .livre-carte .etats-carte { top: calc(121cqw + 46px - 44px); } }
 @media (max-width: 640px) and (hover: none), (max-width: 640px) and (pointer: coarse) { :root .rayon .livre-carte .etats-carte { top: calc(121cqw + 46px); } }
+
+/* Verdict d'une annonce : du vert (bonne affaire) au rouge (bien trop cher), fonds identiques de jour et de nuit */
+:root .rc-pastille:is(.rc-v-super, .rc-v-pepite) { background: #1f7f45; border-color: #1f7f45; color: #fff; }
+:root .rc-pastille.rc-v-dessous { background: #a9d08a; border-color: #a9d08a; color: #1b1b1b; }
+:root .rc-pastille.rc-v-dans { background: #f3dc8b; border-color: #f3dc8b; color: #1b1b1b; }
+:root .rc-pastille.rc-v-dessus { background: #f0a07c; border-color: #f0a07c; color: #1b1b1b; }
+:root .rc-pastille.rc-v-cher { background: #c8202f; border-color: #c8202f; color: #fff; }
+:root .an-fiche .an-verdict { margin: 6px 0 8px; padding: 0; }
+.an-fiche .an-verdict :is(.rc-pastille, .rc-vs) { padding: 0 10px; box-sizing: border-box; }

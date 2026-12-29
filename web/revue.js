@@ -1148,10 +1148,10 @@
       return `<span class="rc-therm" role="img" aria-label="${esc(txt)}" title="${esc(txt)}"><span class="rc-therm-piste">${site ? `<span class="rc-therm-rep" style="left:${(place(a.pub) * 100).toFixed(1)}%"></span>` : ''}<span class="rc-therm-pt" style="left:${(place(a.prix) * 100).toFixed(1)}%"></span></span>${extreme || !cat ? '' : `<span class="rc-therm-txt">${cat}</span>`}</span>`;
     };
     const exclueHtml = '<span class="an-exclu" title="Prix à 2 fois le très bon état ou plus : annonce affichée, mais écartée du calcul de la cote.">Exclue du pricing</span>';
-    // Écart au prix du site : rouge au-dessus, vert en dessous
+    // Écart au prix du site : rouge au-dessus, vert en dessous, neutre « Dans les prix »
     const ecartHtml = (a) => {
       const e = Math.round((a.prix / a.pub - 1) * 100);
-      return `<b class="an-ecart ${e > 0 ? 'an-ecart-plus' : e < 0 ? 'an-ecart-moins' : ''}">${e > 0 ? '+' : e < 0 ? '−' : ''}${Math.abs(e)}\u00a0%</b>`;
+      return `<b class="an-ecart ${a.v === 'dans' ? '' : e > 0 ? 'an-ecart-plus' : e < 0 ? 'an-ecart-moins' : ''}">${e > 0 ? '+' : e < 0 ? '−' : ''}${Math.abs(e)}\u00a0%</b>`;
     };
     // Barre des prix : un trait par annonce du même livre et du même état, le point doré est celle-ci, le trait clair est le prix du site
     const barrePrix = (a) => {
