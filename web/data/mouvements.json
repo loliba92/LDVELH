@@ -2,7 +2,7 @@
  "date": "2026-12-29",
  "precedent": "2026-12-28",
  "nb_comparees": 1557,
- "nb_modifiees": 1174,
+ "nb_modifiees": 1170,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -45,8 +45,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 10.99,
-   "apres": 13.04,
-   "pct": 0.187,
+   "apres": 13.14,
+   "pct": 0.196,
    "nature": "annonces",
    "nb": 19,
    "recalibre": false
@@ -75,8 +75,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 25.19,
-   "apres": 29.76,
-   "pct": 0.181,
+   "apres": 29.81,
+   "pct": 0.183,
    "nature": "annonces",
    "nb": 15,
    "recalibre": false
@@ -109,21 +109,6 @@
    "pct": 0.155,
    "nature": "ventes",
    "nb": 3,
-   "recalibre": false
-  },
-  {
-   "id": "9782070566891",
-   "isbn13": "9782070566891",
-   "titre": "Un Duel dans le Yorkshire",
-   "serie": "Sherlock Holmes",
-   "numero": "671",
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 29.78,
-   "apres": 33.71,
-   "pct": 0.132,
-   "nature": "annonces",
-   "nb": 2,
    "recalibre": false
   },
   {
@@ -185,9 +170,39 @@
    "nature": "annonces",
    "nb": 7,
    "recalibre": false
+  },
+  {
+   "id": "9782070662289",
+   "isbn13": "9782070662289",
+   "titre": "La Porte d'Ombre",
+   "serie": "Loup Solitaire",
+   "numero": "707",
+   "version": "V4",
+   "etat": "bon",
+   "avant": 5.0,
+   "apres": 5.6,
+   "pct": 0.12,
+   "nature": "ventes",
+   "nb": 1,
+   "recalibre": false
   }
  ],
  "baisses": [
+  {
+   "id": "9782070583812",
+   "isbn13": "9782070583812",
+   "titre": "Le Collier Maléfique",
+   "serie": "Destins",
+   "numero": "762",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 76.6,
+   "apres": 67.77,
+   "pct": -0.115,
+   "nature": "annonces",
+   "nb": 2,
+   "recalibre": false
+  },
   {
    "id": "9782070334728",
    "isbn13": "9782070334728",
@@ -204,12 +219,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 16,
+ "nb_grands_mouvements": 17,
  "modele": {
   "actif": false,
   "n_paires": 343,
   "gain": 0.011,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.001
+  "rapport_global": 1.0
  }
 }
