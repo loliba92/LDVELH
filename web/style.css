@@ -2897,12 +2897,6 @@ dialog { border-top: 1px solid var(--line-strong); border-radius: 0; }
   .tb-liens { grid-column: 2; grid-row: 2; flex-direction: column; margin-top: 0; min-width: 12rem; }
   .tb-liens .bouton { width: 100%; }
 }
-/* Annonces : préréglages */
-.rc-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 6px; }
-.rc-presets-lib { color: var(--muted); font: 600 var(--t-sm) var(--f-ui); letter-spacing: 0; text-transform: none; }
-.rc-presets button { min-height: 40px; padding: 4px 14px; border: 1px solid var(--gold); border-radius: 0; background: transparent; color: var(--gold); font: 700 var(--t-base) var(--f-ui); cursor: pointer; }
-.rc-presets button:hover { background: color-mix(in srgb, var(--paille) 40%, transparent); }
-.rc-preset-txt { margin: 0 0 6px; }
 .rc-filtre span b { font-weight: 700; margin-left: 4px; }
 /* Annonces : barre des prix, écart coloré */
 .an-site { font-size: var(--t-base); color: var(--text); }
@@ -3862,9 +3856,6 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 .rc-sel-titre::before { content: ""; display: inline-block; width: 1.1em; height: 1.1em; margin-right: .5em; background: currentColor; vertical-align: -.18em; -webkit-mask: var(--i-filtre) center / contain no-repeat; mask: var(--i-filtre) center / contain no-repeat; }
 .rc-sel .champ select, .rc-sel .champ input { width: 100%; box-sizing: border-box; }
 .rc-sel .champ.rc-recherche { max-width: none; margin: 0; }
-.rc-sel .rc-presets { display: flex; align-items: stretch; flex-wrap: nowrap; margin: 0; }
-.rc-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.rc-sel .rc-presets button { min-height: 44px; border-color: var(--line-strong); color: var(--text); }
 .rc-cases { display: grid; gap: 0; }
 .rc-sel .rc-effacer { justify-self: start; padding: 0; }
 .rc-dispo .outils { margin-bottom: 14px; }
@@ -3895,3 +3886,14 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 .etoiles { background-image: linear-gradient(90deg, var(--gold) var(--p, 0%), color-mix(in srgb, var(--muted) 40%, var(--bg)) var(--p, 0%)); }
 #fiche:focus { outline: 0; }
 #fiche .fiche-qte { display: inline-flex; align-items: center; gap: 12px; }
+
+/* Annonces : préréglages, au-dessus des résultats */
+.rc-presets { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
+.rc-presets .etiquette { margin: 0; color: var(--muted); font: 600 var(--t-sm) var(--f-ui); }
+.rc-presets .rc-seg button { min-width: 7rem; }
+@media (max-width: 1000px) { .rc-presets .rc-seg { flex: 1; width: auto; } .rc-presets .rc-seg button { flex: 1; min-width: 0; } }
+/* Téléphone : jaquette entière, un peu réduite, dans les cartes du Butin et des Annonces */
+@media (max-width: 640px) {
+  :root .an-rayon .an-fiche .couv { background: var(--surface-2); }
+  :root .an-rayon .an-fiche .couv :is(img, .jaq-vide) { width: 74%; margin: 0 auto; padding: 10px 0; box-sizing: content-box; }
+}
