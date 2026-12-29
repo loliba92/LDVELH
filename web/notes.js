@@ -36,11 +36,11 @@ window.Notes = (function () {
   });
 
   /* ---------- Affichage ---------- */
-  function etoiles(moyenne) { return '<span class="etoiles" style="--p:' + Math.round(moyenne / 5 * 100) + '%" aria-hidden="true">★★★★★</span>'; }
+  // Ligne discrète de la fiche : la moyenne, ou une invitation à noter
   function resume(livre) {
-    var m = MOY[livre];
-    if (!m || !m[1]) return '<span class="note-vide">Aucune note pour l\'instant</span>';
-    return etoiles(m[0]) + ' <strong>' + moy(m[0]) + '</strong><span class="note-sur"> sur 5</span> <span class="note-nb">· ' + m[1] + ' avis</span>';
+    var m = MOY[livre], mienne = MIENNES[livre];
+    if (!m || !m[1]) return connecte() ? '<span aria-hidden="true">☆</span> Noter ce livre' : '';
+    return '<span aria-hidden="true">★</span> <strong>' + moy(m[0]) + '</strong><span class="sr-only"> sur 5</span> · ' + m[1] + ' avis' + (mienne ? ' · ma note : ' + mienne : '');
   }
   // Pastille sur la jaquette d'un livre de l'étagère : la moyenne (☆ tant que personne n'a noté) ; un clic ouvre les cinq étoiles
   function pastille(livre) {
@@ -93,7 +93,7 @@ window.Notes = (function () {
     if (!actifRelais()) return '';
     if (connecte()) {
       var mienne = MIENNES[livre] || 0;
-      return '<div class="note-saisie"><span class="note-etiquette" id="note-et">Votre note</span><span class="note-boutons" role="radiogroup" aria-labelledby="note-et">' +
+      return '<div class="note-saisie"><span class="note-boutons" role="radiogroup" aria-label="Votre note">' +
         [1, 2, 3, 4, 5].map(function (n) {
           return '<button type="button" role="radio" aria-checked="' + (mienne === n) + '" data-note="' + n + '" class="' + (n <= mienne ? 'allumee' : '') + '" aria-label="' + n + ' sur 5">★</button>';
         }).join('') + '</span>' + (mienne ? '<button type="button" class="bouton-lien" data-note-retirer>Retirer ma note</button>' : '') + '</div>';
@@ -103,9 +103,12 @@ window.Notes = (function () {
   }
   function dessiner() {
     if (!zone || !zone.isConnected) return;
-    var msg = zone.querySelector('.note-msg'), texte = msg ? msg.textContent : '';
-    zone.hidden = !actifRelais() || !chargees;
-    zone.innerHTML = '<div class="note-resume">' + resume(livreOuvert) + '</div>' + saisie(livreOuvert) + '<p class="sous note-msg" role="status"' + (texte ? '' : ' hidden') + '>' + esc(texte) + '</p>';
+    var msg = zone.querySelector('.note-msg'), texte = msg ? msg.textContent : '', repli = zone.querySelector('details'), ouvert = !!repli && repli.open;
+    var ligne = resume(livreOuvert), choix = saisie(livreOuvert);
+    zone.hidden = !actifRelais() || !chargees || !(ligne || choix);
+    zone.innerHTML = choix
+      ? '<details' + (ouvert ? ' open' : '') + '><summary>' + (ligne || '<span aria-hidden="true">☆</span> Noter ce livre') + '</summary>' + choix + '<p class="sous note-msg" role="status"' + (texte ? '' : ' hidden') + '>' + esc(texte) + '</p></details>'
+      : '<p class="note-resume">' + ligne + '</p>';
   }
   document.addEventListener('cdh-notes', dessiner);
 
