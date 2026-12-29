@@ -3759,3 +3759,4 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 :root .fp-piste { background: linear-gradient(90deg, #40a364, #e0b13c 50%, #d9434f); }
 :root .fp-piste.fp-inverse { background: linear-gradient(90deg, #d9434f, #e0b13c 50%, #40a364); }
 :root .fp-piste :is(.fp-tick, .rd-tick) { background: var(--text); opacity: .75; }
+:root .rd-z1 { background: #1f7f45; } :root .rd-z2 { background: #7fb256; } :root .rd-z3 { background: #e0b13c; } :root .rd-z4 { background: #dd7a45; } :root .rd-z5 { background: #d9434f; }
