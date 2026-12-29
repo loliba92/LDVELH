@@ -1365,7 +1365,7 @@
   // Offre d'occasion d'une édition (niveaux 2 et 3) : nombre d'annonces en ligne au dernier relevé (eBay, Leboncoin, librairies), servi avec le Butin
   let OFFRE = null, offreChargee = null;
   // Le Butin gardé sur l'appareil s'affiche tout de suite (badges, bandeau, pépites), puis la réponse fraîche le remplace ; sans réponse fraîche (connexion pas prête), on réessaiera
-  const apresOffre = () => { majBadgePepites(); majAlerteButin(); if ($('#coll-corps')) afficherCollection(); };
+  const apresOffre = () => { majBadgePepites(); majAlerteButin(); if ($('#coll-corps') || $('#hero-coll')) afficherCollection(); };
   const chargerOffre = () => offreChargee || (offreChargee = window.Relais.lireButin((cache) => { if (!OFFRE && cache && cache.offre) { OFFRE = cache; apresOffre(); } }).catch(() => null)
     .then((a) => { if (a && a.offre) OFFRE = a; else offreChargee = null; return OFFRE; }));
   const blocOffre = () => '<section class="fiche-offre fiche-carte" id="fo-zone" aria-labelledby="fo-titre"><h3 id="fo-titre">Offre d\'occasion</h3><div id="fo-corps"><p class="sous">Chargement…</p></div></section>';
@@ -1406,15 +1406,44 @@
     'aucune/cher': 'Aucun vendeur ne le propose, et sa cote est élevée.', 'aucune/bas': 'Aucun vendeur ne le propose, et sa cote est basse.', 'aucune/moyen': 'Aucun vendeur ne le propose en ce moment.' };
   // Zone 1 à 4 du guide PDF : annonces et cote comparées aux médianes de tous les livres (au-dessus de la médiane : « beaucoup », « cher »)
   const ZONES_FICHE = { 2: ['Zone 1', 'La rareté', 'Peu d\'annonces, cher'], 3: ['Zone 2', 'Cher et liquide', 'Beaucoup d\'annonces, cher'], 0: ['Zone 3', 'Un marché calme', 'Peu d\'annonces, bon marché'], 1: ['Zone 4', 'Le courant', 'Beaucoup d\'annonces, bon marché'] };
+  // Rend la fonction « livre → zone » (0 à 3, null si non classé), ou null sans relevé d'annonces
+  function classeurZones() {
+    if (!OFFRE || !OFFRE.offre) return null;
+    const cote = (x) => (x.prix && (x.prix.tres_bon || x.prix.bon)) || 0, nb = (x) => { const o = OFFRE.offre[x.isbn13]; return o ? (o.ebay || 0) + (o.lbc || 0) + (o.vin || 0) + (o.lib || 0) + (o.rev || 0) : 0; };
+    const suivis = DATA.filter((x) => x.isbn13 && cote(x) > 0);
+    if (!suivis.length) return null;
+    const mediane = (l) => { const t = [...l].sort((u, v) => u - v), m = t.length >> 1; return t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2; };
+    const medN = mediane(suivis.map(nb)), medC = mediane(suivis.map(cote));
+    return (b) => (b.isbn13 && cote(b) ? (nb(b) > medN ? 1 : 0) + (cote(b) > medC ? 2 : 0) : null);
+  }
+  // Damier de la collection : exemplaires et valeur par zone, dans l'ordre de lecture (zones 1 à 4)
+  const ORDRE_ZONES = [2, 3, 0, 1];
+  function compterZones(lignes) {
+    const zoneDe = classeurZones();
+    if (!zoneDe) return null;
+    const cases = [0, 1, 2, 3].map(() => ({ n: 0, v: 0 }));
+    let hors = 0;
+    lignes.forEach(({ b, c }) => { const q = zoneDe(b); if (q == null) { hors += c.qte; return; } cases[q].n += c.qte; cases[q].v += valeurLigne(b, c) || 0; });
+    return { cases, hors };
+  }
+  function damierDiscret(bl) {
+    const z = compterZones(bl.lignes);
+    return `<a class="damier-mini" href="collection.html#analyse" title="Voir la carte de ma collection"><span class="dm-grille">${ORDRE_ZONES.map((q, i) => `<b class="dz${i + 1}"><span class="sr-only">${ZONES_FICHE[q][1]} : </span>${z ? z.cases[q].n : '…'}</b>`).join('')}</span><small>En haut, les plus chers.<br>À gauche, les plus rares.</small></a>`;
+  }
+  function damierComplet(bl) {
+    const z = compterZones(bl.lignes);
+    return `<section class="damier" aria-labelledby="titre-damier"><h3 id="titre-damier">La carte de ma collection</h3>
+      <div class="damier-cadre"><div class="damier-y" aria-hidden="true"><span>Cher</span><span>Bon marché</span></div>
+        ${ORDRE_ZONES.map((q, i) => `<div class="dz${i + 1}"><b>${z ? z.cases[q].n : '…'}</b><strong>${ZONES_FICHE[q][1]}</strong><span class="sr-only">${ZONES_FICHE[q][2]}</span><span>${z ? fmtE(z.cases[q].v) : '…'}</span></div>`).join('')}
+        <div class="damier-x" aria-hidden="true"><span>Peu d'annonces</span><span>Beaucoup d'annonces</span></div></div>
+      ${z && z.hors ? `<p class="sous">${z.hors} livre${z.hors > 1 ? 's' : ''} non classé${z.hors > 1 ? 's' : ''}, faute d'ISBN ou de cote.</p>` : ''}</section>`;
+  }
   function remplirZone(b) {
     chargerOffre().then(() => {
       const e = $('#fiche-zone');
       if (ficheOuverte !== b.id || !e) return;
-      const cote = (x) => (x.prix && (x.prix.tres_bon || x.prix.bon)) || 0, nb = (o) => (o ? (o.ebay || 0) + (o.lbc || 0) + (o.vin || 0) + (o.lib || 0) + (o.rev || 0) : 0);
-      if (!OFFRE || !OFFRE.offre || !b.isbn13 || !cote(b)) { e.hidden = true; return; }
-      const pts = DATA.filter((x) => x.isbn13 && cote(x) > 0).map((x) => [nb(OFFRE.offre[x.isbn13]), cote(x)]);
-      const mediane = (l) => { const t = [...l].sort((u, v) => u - v), m = t.length >> 1; return t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2; };
-      const q = (nb(OFFRE.offre[b.isbn13]) > mediane(pts.map((x) => x[0])) ? 1 : 0) + (cote(b) > mediane(pts.map((x) => x[1])) ? 2 : 0);
+      const zoneDe = classeurZones(), q = zoneDe ? zoneDe(b) : null;
+      if (q == null) { e.hidden = true; return; }
       const [num, nom, sens] = ZONES_FICHE[q];
       e.textContent = `${num} · ${nom}`; e.title = `${num} du guide : ${sens.toLowerCase()}`;
     }).catch(() => { const e = $('#fiche-zone'); if (e) e.hidden = true; });
@@ -2705,7 +2734,7 @@
     chargerPepiteJour();
     majBadgePepites();
     if (!niveau2Connu()) return;
-    chargerOffre().then(() => { majBadgePepites(); majAlerteButin(); if ($('#coll-corps')) afficherCollection(); });
+    chargerOffre().then(() => { majBadgePepites(); majAlerteButin(); if ($('#coll-corps') || $('#hero-coll')) afficherCollection(); });
   }
 
   function htmlPepiteJour() {
@@ -3187,7 +3216,7 @@
       .sort((x, y) => rang[x.b.rarete.niveau] - rang[y.b.rarete.niveau] || y.b.prix[y.c.etat] - x.b.prix[x.c.etat]).slice(0, nPieces);
     const sansInfo = bl.lignes.filter((x) => !x.b.rarete).length;
     const recent = bl.lignes.reduce((t, x) => t + (estActuel(infoPrix(x.b, x.c.etat)) ? (valeurLigne(x.b, x.c) || 0) : 0), 0);
-    return `<h3>Répartition de la valeur</h3>
+    return `${complete ? damierComplet(bl) : ''}<h3>Répartition de la valeur</h3>
       <div class="seg-choix"><label for="coll-segment">Répartir par</label><select id="coll-segment">${segments.map(([k, nom]) => `<option value="${k}"${k === CSEG ? ' selected' : ''}>${nom}</option>`).join('')}</select></div>
       <ul class="seg-liste" id="coll-seg">${barresSegment(bl)}</ul>
       ${complete ? `<h3 id="titre-coll-histo">Où se situe la valeur de vos exemplaires</h3>
@@ -3326,7 +3355,7 @@
         const couvs = Object.keys(COLL).map((id) => livreDe(id)).filter((b) => b && b.couverture).sort((x, y) => (valeurLigne(y, COLL[y.id]) || 0) - (valeurLigne(x, COLL[x.id]) || 0)).slice(0, 4);
         const rangee = couvs.length ? `<div class="couvs-av" aria-hidden="true">${couvs.map((b) => `<img src="${esc(b.couverture)}" alt="" width="120" height="180" loading="lazy">`).join('')}</div>` : '';
         const pct = Math.max(2, Math.round(100 * bl.lignes.length / (META.nb_versions || 1)));
-        corps = `<dl class="feuille-av"><div><dt>Valeur estimée</dt><dd>${bl.total > 0 ? fmtE(bl.total) + flecheValeur(bl) : 'à venir'}</dd></div><div><dt>Livre${n > 1 ? 's' : ''}</dt><dd>${n}</dd></div><div><dt>Titre${bl.titres > 1 ? 's' : ''}</dt><dd>${bl.titres}</dd></div></dl>${rangee}
+        corps = `<dl class="feuille-av"><div><dt>Valeur estimée</dt><dd>${bl.total > 0 ? fmtE(bl.total) + flecheValeur(bl) : 'à venir'}</dd></div><div><dt>Livre${n > 1 ? 's' : ''}</dt><dd>${n}</dd></div><div><dt>Titre${bl.titres > 1 ? 's' : ''}</dt><dd>${bl.titres}</dd></div></dl>${rangee}${niveau2Connu() ? damierDiscret(bl) : ''}
           <div class="coll-prog"><div class="prog-barre" role="img" aria-label="${bl.lignes.length} éditions sur ${META.nb_versions}"><i style="width:${pct}%"></i></div><span>${bl.lignes.length} édition${bl.lignes.length > 1 ? 's' : ''} sur ${META.nb_versions}</span></div>
           <p class="actions"><a class="bouton" href="collection.html" id="hc-voir">Voir ma collection</a><a class="bouton bouton-clair voir-livres" href="etagere.html">Voir tous les livres</a></p>`;
       }
