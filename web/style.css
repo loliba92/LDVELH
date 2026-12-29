@@ -3250,7 +3250,7 @@ body:not([data-page="accueil"]):not(.page-collection) .haut::after { content: ""
   --i-fichier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l5 5v13H6zM14 3v5h5'/%3E%3C/svg%3E");
   --i-retour: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5'/%3E%3C/svg%3E");
 }
-.menu > a[href$="#recherche"]::before,
+.menu > a[href$="etagere.html"]::before,
 #onglet-etagere::before,
 .menu > a[href$="collection.html"]::before,
 #hc-voir::before,
@@ -3303,7 +3303,7 @@ form .bouton[type="submit"]:not(.hero-recherche .bouton)::before,
 #hors-reset::before,
 #lot-repartir::before,
 .bouton[data-restaurer]::before { content: ""; display: inline-block; flex: none; width: 1.1em; height: 1.1em; margin-right: .5em; background: currentColor; vertical-align: -.18em; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
-.menu > a[href$="#recherche"], #onglet-etagere { --i: var(--i-livres); }
+.menu > a[href$="etagere.html"], #onglet-etagere { --i: var(--i-livres); }
 .menu > a[href$="collection.html"], #hc-voir { --i: var(--i-signet); }
 .hero-recherche button[type="submit"] { --i: var(--i-loupe); }
 #onglet-cote, a.bouton[href*="#fiche="] { --i: var(--i-jauge); }
@@ -3495,4 +3495,23 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
   :root #f-coll#f-coll:has(#seg-cherche:not([hidden])):has(#seg-vendre:not([hidden])) label:nth-child(n+3) span { border: 0; }
   :root #f-coll#f-coll label { min-width: 0; }
   :root :is(.contenu > .etagere, .contenu > .cote) { border-top: 0; margin-top: 0; }
+}
+
+/* Page « L'étagère » */
+.tete-etagere { padding-top: 26px; }
+.tete-etagere h1 { font-size: clamp(2.2rem, 6vw, 3rem); }
+.page-etagere .disposition { padding-top: 20px; }
+:root .carte-etagere .bouton::before { content: ""; width: 1.25em; height: 1.25em; flex: none; margin-right: .5em; background: currentColor; -webkit-mask: var(--i-livres) center / contain no-repeat; mask: var(--i-livres) center / contain no-repeat; }
+:root .rang .carte-etagere { padding: 0; border: 0; }
+:root .rang .carte-etagere .actions { margin: 0; border-top-color: var(--text); }
+.page-etagere #titre-etagere { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.page-etagere .contenu > .etagere { border-top: 0; padding-top: 0; }
+@media (max-width: 700px) {
+  .tete-etagere { padding-top: 16px; }
+  .page-etagere .disposition { padding-top: 14px; }
+  :root .page-etagere .hero-recherche { display: grid; grid-template-columns: minmax(0, 1fr) 52px auto; gap: 0; margin-top: 12px; }
+  :root .page-etagere .hero-recherche input { grid-area: 1 / 1; min-width: 0; width: 100%; height: 50px; min-height: 0; margin: 0; }
+  :root .page-etagere .hero-recherche [type="submit"] { grid-area: 1 / 2; width: 52px; height: 50px; min-height: 0; min-width: 0; margin: 0; padding: 0; font-size: 0; }
+  :root .page-etagere .hero-recherche [type="submit"]::before { width: 20px; height: 20px; margin: 0; }
+  :root .page-etagere .hero-recherche .scan-bouton { grid-area: 1 / 3; width: auto; height: 50px; min-height: 0; margin: 0; padding: 0 0 0 14px; }
 }

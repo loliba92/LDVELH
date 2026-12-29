@@ -95,7 +95,7 @@ def entete(courante):
     </a>
     <nav class="menu" aria-label="Navigation">
       <a class="menu-maison" href="./"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a>
-      <a href="./#recherche">L'étagère</a>
+      <a href="etagere.html">L'étagère</a>
       <a href="collection.html">Ma collection</a>
       <a class="menu-butin" href="butin.html" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/></svg> Butins et Annonces <span class="nb-coll nb-butin" aria-label=""></span></a>
       <a href="communaute.html"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.7-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.4c1.7.8 2.7 2.5 3 4.6"/></svg> Communauté</a>
@@ -111,7 +111,7 @@ def barre(courante):
     plus_actif = '' if courante == 'collection.html' else ' aria-current="page"'      # « Compte » est la page en cours sur les pages d'information, pas sur « Ma collection »
     return f'''<nav class="barre-bas" id="barre-bas" aria-label="Menu du bas">
   <a href="./">{ico('<path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>')}<span>Accueil</span></a>
-  <a href="./#recherche">{ico('<path d="M4 20h16M6 20V9l3-1v12M11 20V5h3.5v15M16.5 20V10l2.5 1v9"/>')}<span>L'étagère</span></a>
+  <a href="etagere.html">{ico('<path d="M4 20h16M6 20V9l3-1v12M11 20V5h3.5v15M16.5 20V10l2.5 1v9"/>')}<span>L'étagère</span></a>
   <a class="barre-centre" href="collection.html">{ico('<path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM8 4.5V17"/>')}<span>Ma collection</span></a>
   <a class="barre-trouver" href="butin.html">{ico('<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>')}<span>Annonces</span><b class="nb-pep" id="nb-pep-bas"></b></a>
   <button type="button" data-plus aria-haspopup="dialog" aria-expanded="false"{plus_actif}>{ico('<circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.7-5.5 7-5.5s6.2 1.9 7 5.5"/>')}<span>Compte</span></button>
@@ -905,6 +905,33 @@ def page_collection(index_html):
 '''
 
 
+def page_etagere(index_html):
+    """Page « L'étagère » : filtres, présentations et cote de la sélection ; les fenêtres viennent de l'accueil."""
+    import re
+    dlg = lambda ident: re.search(r'<dialog[^>]*id="%s".*?</dialog>' % ident, index_html, re.S).group(0)
+    bloc = (Path(__file__).parent / "modeles" / "etagere.html").read_text(encoding="utf-8")
+    p = page_collection(index_html)
+    debut, reste = p.split('<div class="banniere"', 1)
+    fin = reste[reste.index('<footer class="pied">'):]
+    debut = debut.replace("<title>Ma collection · ", "<title>L'étagère · ")
+    debut = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Toutes les éditions des livres dont vous êtes le héros : filtrez par série, éditeur, année ou édition, et lisez la cote de la sélection.">', debut)
+    debut = debut.replace('class="annexe page-collection" data-page="collection"', 'class="annexe page-etagere" data-page="etagere"')
+    debut = debut.replace('<a href="collection.html" aria-current="page">', '<a href="collection.html">').replace('<a href="etagere.html">', '<a href="etagere.html" aria-current="page">')
+    fin = fin.replace('<a class="barre-centre" href="collection.html" aria-current="page">', '<a class="barre-centre" href="collection.html">').replace('<a href="etagere.html">', '<a href="etagere.html" aria-current="page">', 1)
+    return debut + f'''<div class="cadre tete-etagere">
+  <h1>L'étagère</h1>
+  <p class="hero-chiffres" id="chiffres-hero"></p>
+  <form class="hero-recherche" id="hero-recherche" role="search">
+    <label class="sr-only" for="h-q">Titre, auteur ou ISBN</label>
+    <input type="search" id="h-q" placeholder="Titre, auteur ou ISBN" autocomplete="off" enterkeyhint="search">
+    <button type="submit" class="bouton">Chercher</button>
+  </form>
+</div>
+
+{bloc}
+''' + fin
+
+
 def corps_evolutions():
     """Corps de la page « Évolutions des prix », construit à partir de web/data/mouvements.json."""
     import json
@@ -923,7 +950,7 @@ def corps_evolutions():
         if not liste:
             return f"<p>{vide}</p>"
         lignes = "".join(
-            f'<tr><td class="principal"><a href="./#q={h(str(m["isbn13"] or m["id"]))}">{h(m["titre"])}</a>'
+            f'<tr><td class="principal"><a href="etagere.html#q={h(str(m["isbn13"] or m["id"]))}">{h(m["titre"])}</a>'
             f'<span class="sous" style="display:block">{h(m["serie"])} · <span class="badge">{h(m["version"])}</span></span></td>'
             f'<td data-label="État">{etat.get(m["etat"], m["etat"])}</td>'
             f'<td class="num" data-label="Avant">{euros(m["avant"])}</td><td class="num" data-label="Après">{euros(m["apres"])}</td>'
@@ -968,6 +995,8 @@ def main():
     index_html = (WEB / "index.html").read_text(encoding="utf-8")
     (WEB / "collection.html").write_text(variante(page_collection(index_html)), encoding="utf-8")
     print("écrit : collection.html")
+    (WEB / "etagere.html").write_text(variante(page_etagere(index_html)), encoding="utf-8")
+    print("écrit : etagere.html")
     for nom, corps in (("le-projet.html", LE_PROJET), ("confidentialite.html", CONFIDENTIALITE), ("mentions-legales.html", MENTIONS),
                        ("evolutions.html", corps_evolutions()), ("revue-prix.html", _revue_prix()), ("ajouter.html", AJOUTER), ("butin.html", _butin()), ("equipe.html", EQUIPE), ("contact.html", CONTACT), ("aide.html", aide.corps())):
         (WEB / nom).write_text(variante(page(nom, corps)), encoding="utf-8")

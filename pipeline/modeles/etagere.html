@@ -1,0 +1,132 @@
+<div class="cadre disposition" id="recherche">
+
+  <aside class="selecteur" id="selecteur" aria-labelledby="titre-selecteur">
+    <div class="selecteur-tete">
+      <h2 id="titre-selecteur">Filtrer l'étagère <span class="actifs" id="nb-filtres"></span></h2>
+      <div class="selecteur-actions">
+        <button type="button" class="bouton-lien" id="reinit" hidden>Tout effacer</button>
+        <button type="button" class="bouton-lien bascule" id="bascule" aria-expanded="true" aria-controls="formulaire">Masquer</button>
+      </div>
+    </div>
+    <p class="resume" id="resume" hidden></p>
+    <div class="formulaire" id="formulaire">
+      <div class="champ">
+        <label for="f-q">Titre, auteur ou ISBN</label>
+        <input type="search" id="f-q" placeholder="Par exemple : sorcier, Dever, 978…" autocomplete="off">
+      </div>
+      <div class="champ">
+        <label for="f-ed">Éditeur</label>
+        <select id="f-ed"></select>
+      </div>
+      <div class="champ">
+        <label for="f-serie">Série</label>
+        <select id="f-serie"></select>
+      </div>
+      <div class="champ">
+        <label for="f-amin">Années d'édition</label>
+        <div class="deux">
+          <select id="f-amin" aria-label="Première année"></select>
+          <span aria-hidden="true">à</span>
+          <select id="f-amax" aria-label="Dernière année"></select>
+        </div>
+      </div>
+      <div class="champ" role="group" aria-labelledby="lib-prix">
+        <span class="etiquette" id="lib-prix">Prix <small id="prix-etat"></small></span>
+        <div class="deux">
+          <input type="number" id="f-pmin" min="0" step="1" inputmode="numeric" placeholder="Min. €" aria-label="Prix minimum, en euros">
+          <span aria-hidden="true">à</span>
+          <input type="number" id="f-pmax" min="0" step="1" inputmode="numeric" placeholder="Max. €" aria-label="Prix maximum, en euros">
+        </div>
+      </div>
+      <div class="champ">
+        <label for="f-versions">Édition</label>
+        <select id="f-versions"></select>
+      </div>
+      <label class="case"><input type="checkbox" id="f-vente"><span>Encore en vente neuve</span></label>
+      <label class="case"><input type="checkbox" id="f-mine"><span>Seulement ma collection</span></label>
+      <label class="case"><input type="checkbox" id="f-incoh"><span>Prix incohérents seulement</span></label>
+      <label class="case"><input type="checkbox" id="f-hors"><span>Cote (validée ou d'archive) au-dessus des annonces</span></label>
+      <label class="case"><input type="checkbox" id="f-archive"><span>Prix d'archive seulement (aucun prix révisé)</span></label>
+    </div>
+  </aside>
+
+  <main id="main" class="contenu">
+
+    <div class="onglets-vue" role="tablist" aria-label="Affichage de la sélection">
+      <button type="button" role="tab" id="onglet-etagere" aria-controls="etagere" aria-selected="true">Sur l'étagère <span class="nb-onglet" id="nb-onglet"></span></button>
+      <button type="button" role="tab" id="onglet-cote" aria-controls="cote" aria-selected="false" tabindex="-1">Cote de la sélection</button>
+    </div>
+    <section class="cote" id="cote" role="tabpanel" aria-labelledby="onglet-cote" hidden>
+      <div class="cote-tete">
+        <h2 id="titre-cote">Cote de la sélection</h2>
+        <p class="compte" id="compte"></p>
+      </div>
+      <div class="cote-corps">
+        <div class="sceau" id="sceau" role="img" aria-label="Prix moyen"></div>
+        <div class="cote-infos">
+          <div class="segments" id="h-etats" role="radiogroup" aria-label="État du livre"></div>
+          <p class="etat-def" id="etat-def"></p>
+          <dl class="stats" id="stats"></dl>
+          <p class="trois" id="trois"></p>
+        </div>
+      </div>
+      <div class="repartition">
+        <h3 id="titre-histo">Où se situent les prix</h3>
+        <p class="sous" id="histo-note"></p>
+        <div id="histo" class="histo"></div>
+        <div class="legende" id="histo-legende"></div>
+        <details class="chiffres" id="histo-chiffres">
+          <summary>Voir les chiffres</summary>
+          <div id="histo-table"></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="etagere" id="etagere" role="tabpanel" aria-labelledby="onglet-etagere">
+      <div class="etagere-tete">
+        <h2 id="titre-etagere">Sur l'étagère</h2>
+        <div class="outils">
+          <div class="segments segments-petits" id="f-coll" role="radiogroup" aria-label="Quels livres afficher ?">
+            <label><input type="radio" name="coll" value="tous"><span>Tous</span></label>
+            <label><input type="radio" name="coll" value="mine"><span>Ma collection <b class="nb-coll-seg" id="nb-coll-seg"></b></span></label>
+            <label id="seg-cherche" hidden><input type="radio" name="coll" value="cherche"><span>À trouver <b class="nb-coll-seg" id="nb-cherche-seg"></b></span></label>
+            <label id="seg-vendre" hidden><input type="radio" name="coll" value="vendre"><span>À vendre <b class="nb-coll-seg" id="nb-vendre-seg"></b></span></label>
+          </div>
+          <div class="segments segments-petits" id="f-vue" role="radiogroup" aria-label="Présentation">
+            <label><input type="radio" name="vue" value="etagere"><span>Étagère</span></label>
+            <label><input type="radio" name="vue" value="liste"><span>Liste</span></label>
+            <label><input type="radio" name="vue" value="groupe"><span>Par groupe</span></label>
+          </div>
+          <div class="champ champ-ligne" id="bloc-tri">
+            <label for="f-tri">Trier</label>
+            <select id="f-tri">
+              <option value="serie">Série et numéro</option>
+              <option value="recent">Derniers ajouts</option>
+              <option value="titre">Titre</option>
+              <option value="annee">Année</option>
+              <option value="cher">Du plus cher au moins cher</option>
+              <option value="pascher">Du moins cher au plus cher</option>
+            </select>
+          </div>
+          <div class="champ champ-ligne" id="bloc-groupe" hidden>
+            <label for="f-groupe">Regrouper par</label>
+            <select id="f-groupe">
+              <option value="serie">Série</option>
+              <option value="version">Édition</option>
+              <option value="annee">Année</option>
+              <option value="decennie">Décennie</option>
+              <option value="editeur">Éditeur</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <p class="aide-cartes" id="aide-cartes" hidden><span class="aide-tactile">Sur chaque jaquette, touchez</span><span class="aide-souris">Survolez une jaquette, puis choisissez</span> <strong>C</strong>, <strong>BE</strong> ou <strong>TBE</strong> pour l'ajouter à votre collection.</p>
+      <p class="aide-cartes" id="legende-niveaux" hidden><strong>€ à €€€€€</strong> : niveau de prix, du moins cher au plus cher. Les prix estimés sont réservés aux comptes connectés.</p>
+      <div class="hors-lot" id="hors-lot" hidden></div>
+      <div class="hors-lot" id="incoh-lot" hidden></div>
+      <div id="resultats"></div>
+      <p class="note-bas" id="avis-prix"><strong>Cotes d'archives.</strong> Les prix viennent d'un ancien relevé, qui n'est plus tenu à jour : lisez-les comme un repère de grandeur, pas comme la cote du jour.</p>
+    </section>
+
+  </main>
+</div>

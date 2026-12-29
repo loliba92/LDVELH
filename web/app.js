@@ -45,7 +45,7 @@
   });
 
   /* ---------- Chargement ---------- */
-  const PAGE = document.body.dataset.page || 'accueil';   // « accueil » ou « collection »
+  const PAGE = document.body.dataset.page || 'accueil';   // « accueil », « etagere » ou « collection »
 
   // Mur de jaquettes : des couvertures du catalogue tirées au hasard à chaque visite (un seul exemplaire par livre), derrière le voile du haut de page
   function murJaquettes(selecteur, n) {
@@ -70,7 +70,8 @@
       ]);
       DATA = v; META = m; HIST = h;
     } catch (e) {
-      $('#resultats').innerHTML = '<p class="vide-global">Les données n\'ont pas pu être chargées. ' +
+      const z = $('#resultats') || $('#hc-corps') || $('#coll-corps');
+      if (z) z.innerHTML = '<p class="vide-global">Les données n\'ont pas pu être chargées. ' +
         'Ouvrez le guide depuis un serveur (par exemple <code>python -m http.server</code> dans le dossier <code>web</code>).</p>';
       return;
     }
@@ -82,18 +83,15 @@
     chargerColl(); chargerSouh(); COLL_PRET = true; document.dispatchEvent(new Event('cdh-collection-prete'));
     appPrete = true;
     if (PAGE === 'collection') { initPageCollection(); return; }
-    construireHero();
+    if (PAGE === 'accueil') { initAccueil(); return; }
+    construireRecherche();
     construireControles();
     lireAdresse();
-    if (window.Compte && window.Compte.pret()) window.Compte.accueillir();
     synchroniser();
     ouvrirDepuisAdresse();
     basculerSelecteur(!window.matchMedia('(max-width: 1000px)').matches);
     afficher();
-    if (new URLSearchParams(location.search).has('inventaire')) {   // lien « Inventaire » des pages annexes
-      history.replaceState(null, '', location.pathname + location.hash);
-      ouvrirParcours();
-    }
+    ouvrirInventaire();
   }
 
   // Du plus récent au plus ancien ; à date égale, le livre ajouté en dernier à la base passe devant (une correction de fiche le même jour ne le déclasse pas).
@@ -106,8 +104,7 @@
 
   /* ---------- En-tête : chiffres et éventail de jaquettes ---------- */
   function construireHero() {
-    $('#chiffres-hero').textContent = `${META.nb_versions} éditions · ${META.nb_livres} livres · ${META.nb_series} séries`;
-    const aller = () => $('#recherche').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    chiffresHero();
     // Livres annoncés (parution à venir) : de quoi donner envie de les précommander chez un libraire
     const aVenir = DATA.filter((b) => b.parution).sort((x, y) => x.parution.localeCompare(y.parution) || x.titre.localeCompare(y.titre, 'fr')).slice(0, 6);
     if (aVenir.length && $('#ap-liste')) {
@@ -125,10 +122,34 @@
       if (recents.length) {
         $('#hero-ajouts-liste').innerHTML = recents.map((b) => `<button type="button" class="ajout-mini" data-id="${esc(b.id)}" title="${esc(b.titre)} · ${esc(b.serie)}" aria-label="${esc(b.titre)}, ${esc(b.serie)}">${b.couverture ? `<img src="${esc(b.couverture)}" alt="" loading="lazy" width="80" height="120">` : `<span class="ajout-vide" aria-hidden="true">${esc((b.serie && b.serie !== 'Non classée' ? b.serie : b.titre || '?').trim().charAt(0).toUpperCase())}</span>`}</button>`).join('');
         $('#hero-ajouts-liste').addEventListener('click', (e) => { const x = e.target.closest('[data-id]'); if (x) ouvrirFiche(x.dataset.id); });
-        $('#hero-ajouts-tous').addEventListener('click', () => { S.tri = 'recent'; S.onglet = 'etagere'; synchroniser(); changer(); aller(); });
+        $('#hero-ajouts-tous').addEventListener('click', () => { location.href = 'etagere.html#tri=recent'; });
         $('#hero-ajouts').hidden = false;
       }
     }
+    // La recherche de l'accueil ouvre l'étagère, déjà filtrée
+    $('#hero-recherche').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = $('#h-q').value.trim();
+      location.href = 'etagere.html' + (q ? '#' + new URLSearchParams({ q }) : '');
+    });
+  }
+  const chiffresHero = () => { $('#chiffres-hero').textContent = `${META.nb_versions} éditions · ${META.nb_livres} livres · ${META.nb_series} séries`; };
+  function initAccueil() {
+    construireHero();
+    brancherParcours();
+    brancherFiche();
+    if (window.Compte && window.Compte.pret()) window.Compte.accueillir();
+    afficher();
+    ouvrirInventaire();
+  }
+  function ouvrirInventaire() {                                       // lien « Inventaire » des pages annexes
+    if (!new URLSearchParams(location.search).has('inventaire')) return;
+    history.replaceState(null, '', location.pathname + location.hash);
+    ouvrirParcours();
+  }
+  // Recherche en tête de l'étagère
+  function construireRecherche() {
+    chiffresHero();
     // La croix du champ (ou l'effacement du texte) retire aussitôt le filtre : l'étagère n'attend pas un nouveau clic sur « Chercher »
     $('#h-q').addEventListener('input', (e) => { if (!e.target.value && S.q) { S.q = ''; synchroniser(); changer(); } });
     $('#hero-recherche').addEventListener('submit', (e) => {
@@ -210,8 +231,7 @@
     brancherOnglets();
     $('#reinit').addEventListener('click', () => { const { h, vue, tri, g, onglet } = S; S = { ...defaut(), h, vue, tri, g, onglet }; synchroniser(); changer(); });
     $('#bascule').addEventListener('click', () => basculerSelecteur());
-    $('#fiche').addEventListener('click', (e) => { if (e.target === $('#fiche')) $('#fiche').close(); });
-    $('#fiche').addEventListener('close', () => { inviterApresFiches(); if (RETOUR_PAGE) { const v = RETOUR_PAGE; RETOUR_PAGE = ''; location.replace(v); return; } const id = RETOUR_FICHE; RETOUR_FICHE = ''; if (!id) return; setTimeout(() => { const el = document.querySelector(`[data-id="${id.replace(/"/g, '')}"]`); if (el) el.focus({ preventScroll: true }); }, 0); });
+    brancherFiche();
     window.addEventListener('hashchange', () => {
       const h = location.hash.slice(1);
       if (h && !h.includes('=')) return;      // simple ancre de section (#cote, #apropos…) : les filtres restent
@@ -221,6 +241,11 @@
     // Seule une variation de largeur redessine : l'ouverture du clavier virtuel ne change que la hauteur et ferait perdre le champ en cours de saisie
     let largeurVue = innerWidth;
     window.addEventListener('resize', () => { if (innerWidth === largeurVue) return; largeurVue = innerWidth; clearTimeout(attente); attente = setTimeout(afficher, 150); });
+  }
+
+  function brancherFiche() {
+    $('#fiche').addEventListener('click', (e) => { if (e.target === $('#fiche')) $('#fiche').close(); });
+    $('#fiche').addEventListener('close', () => { inviterApresFiches(); if (RETOUR_PAGE) { const v = RETOUR_PAGE; RETOUR_PAGE = ''; location.replace(v); return; } const id = RETOUR_FICHE; RETOUR_FICHE = ''; if (!id) return; setTimeout(() => { const el = document.querySelector(`[data-id="${id.replace(/"/g, '')}"]`); if (el) el.focus({ preventScroll: true }); }, 0); });
   }
 
   function synchroniser() {
@@ -238,7 +263,7 @@
   function changer() { limite = PAR_PAGE; ecrireAdresse(); afficher(); }
   // Les notes des livres arrivent après le premier affichage (et changent quand quelqu'un note) : l'étagère se redessine
   let minuteNotes = null;
-  document.addEventListener('cdh-notes', () => { clearTimeout(minuteNotes); minuteNotes = setTimeout(() => { if (PAGE !== 'collection') afficher(); }, 200); });
+  document.addEventListener('cdh-notes', () => { clearTimeout(minuteNotes); minuteNotes = setTimeout(() => { if (PAGE === 'etagere') afficher(); }, 200); });
 
   function nbFiltres() {
     return [S.q.trim(), S.serie, S.ed, S.amin || S.amax, S.pmin !== '' || S.pmax !== '', S.vente, S.mine, S.cherche, S.avendre, S.incoh, S.hors, S.archive, S.versions.size !== VERSIONS.length].filter(Boolean).length;
@@ -439,6 +464,7 @@
   function afficher() {
     if (PAGE === 'collection') { afficherCollection(); return; }
     appliquerMasqueCotes();
+    if (PAGE === 'accueil') { afficherCollection(); afficherPied(); return; }
     if ($('#legende-niveaux')) { $('#legende-niveaux').hidden = !cotesMasquees() || S.vue === 'groupe'; $('#legende-niveaux').innerHTML = `<span class="niveaux">${LEGENDE_NIVEAUX}</span>Les prix estimés sont réservés aux comptes connectés.`; }
     appliquerOnglet();
     const liste = filtrer();
@@ -3322,7 +3348,7 @@
         </ul>
         <p><button type="button" class="bouton" data-compte="connecter">Continuer avec Google</button></p>
         <p class="sous">Nous ne voyons ni votre courriel ni vos autres fichiers. Votre collection est stockée chez vous, dans votre Google Drive, et vous pouvez la supprimer à tout moment.</p>
-        <p class="sous"><a href="./#recherche">Continuer sans compte : consulter l'étagère</a></p></div>`;
+        <p class="sous"><a href="etagere.html">Continuer sans compte : consulter l'étagère</a></p></div>`;
       return;
     }
     if (!n) {
@@ -4235,16 +4261,16 @@
   /* ---------- Pied de page ---------- */
   function afficherPied() {
     const minus = (t) => t.charAt(0).toLowerCase() + t.slice(1);
-    $('#etats-def').innerHTML = ETATS.map((e) =>
+    if ($('#etats-def')) $('#etats-def').innerHTML = ETATS.map((e) =>
       `<strong>${e.k === 'tres_bon' ? '<abbr title="Très bon état">TBE</abbr>' : e.court}</strong> : ${esc(minus(e.def.replace(' TBE signifie « très bon état ».', '')))}`).join('<br>');
-    $('#pied-sources').innerHTML = prixAnciens()
+    if ($('#pied-sources')) $('#pied-sources').innerHTML = prixAnciens()
       ? `Prix : ancien relevé, qui n'est plus mis à jour. Ils indiquent un ordre de grandeur, pas la cote du jour.`
       : `Prix : cotes d'archives (ancien relevé), complétées pour ${nbActuels()} cote${nbActuels() > 1 ? 's' : ''} par des prix actuels (annonces et ventes constatées). Une annonce est un prix demandé, pas un prix payé.`;
     const avis = $('#avis-prix');
     if (avis) avis.innerHTML = prixAnciens()
       ? "<strong>Cotes d'archives.</strong> Les prix viennent d'un ancien relevé, qui n'est plus tenu à jour : lisez-les comme un repère de grandeur, pas comme la cote du jour. Pour ajouter un livre à votre collection, cliquez sur son état&nbsp;: <strong>C</strong>, <strong>BE</strong> ou <strong>TBE</strong>."
       : `<strong>Prix actuels en cours d'ajout.</strong> ${nbActuels() > 1 ? `${nbActuels()} cotes reposent` : '1 cote repose'} sur des prix récents ; les autres restent des cotes d'archives, à lire comme un repère de grandeur. Pour ajouter un livre à votre collection, cliquez sur son état&nbsp;: <strong>C</strong>, <strong>BE</strong> ou <strong>TBE</strong>.`;
-    $('#pied-meta').textContent = `${META.nb_versions} éditions · ${META.nb_livres} livres · ${META.nb_series} séries · données du ` +
+    if ($('#pied-meta')) $('#pied-meta').textContent = `${META.nb_versions} éditions · ${META.nb_livres} livres · ${META.nb_series} séries · données du ` +
       new Date(META.genere_le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
   }
 
@@ -4283,7 +4309,7 @@
 
   // Arrivée sur « #recherche » depuis une autre page : la page se met en place après le premier défilement (jaquettes, polices),
   // qui s'arrêtait alors trop haut. On recale la section, sans animation, jusqu'à ce que la page soit stable.
-  if (PAGE !== 'collection' && location.hash === '#recherche') {
+  if (PAGE === 'etagere' && location.hash === '#recherche') {
     const caler = () => {
       const el = $('#recherche'), html = document.documentElement;
       if (!el) return;
