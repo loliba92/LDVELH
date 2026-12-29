@@ -1,14 +1,5 @@
 [
   {
-    "nom": "Fatum : des livres-jeux à jouer dans le navigateur",
-    "adresse": "https://lacoteduheros.fr/fatum-jdr-ninja.html",
-    "description": "Fatum, de JDR Ninja : des livres-jeux à lire en ligne, et à écrire soi-même.",
-    "texte_flux": "Un nouveau site rejoint la Communauté : Fatum, de JDR Ninja. Des aventures dont on est le héros à jouer dans le navigateur, et des outils pour écrire les siennes. https://jdr.ninja/jdr-solo",
-    "image": "data/communaute/fatum-jdr-ninja.jpg",
-    "image_flux": "data/communaute/fatum-jdr-ninja-partage.jpg",
-    "date": "2026-12-07"
-  },
-  {
     "nom": "Fatum, par JDR Ninja",
     "adresse": "https://jdr.ninja/jdr-solo",
     "description": "Des aventures dont vous êtes le héros à lire gratuitement dans le navigateur, avec fiche de personnage, combats et sauvegarde de la partie. Les auteurs peuvent aussi y écrire et publier leurs propres livres-jeux.",
