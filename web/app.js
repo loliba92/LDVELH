@@ -4263,17 +4263,11 @@
 
   /* ---------- Pied de page ---------- */
   function afficherPied() {
-    const minus = (t) => t.charAt(0).toLowerCase() + t.slice(1);
-    if ($('#etats-def')) $('#etats-def').innerHTML = ETATS.map((e) =>
-      `<strong>${e.k === 'tres_bon' ? '<abbr title="Très bon état">TBE</abbr>' : e.court}</strong> : ${esc(minus(e.def.replace(' TBE signifie « très bon état ».', '')))}`).join('<br>');
-    if ($('#pied-sources')) $('#pied-sources').innerHTML = prixAnciens()
-      ? `Prix : ancien relevé, qui n'est plus mis à jour. Ils indiquent un ordre de grandeur, pas la cote du jour.`
-      : `Prix : cotes d'archives (ancien relevé), complétées pour ${nbActuels()} cote${nbActuels() > 1 ? 's' : ''} par des prix actuels (annonces et ventes constatées). Une annonce est un prix demandé, pas un prix payé.`;
     const avis = $('#avis-prix');
     if (avis) avis.innerHTML = prixAnciens()
       ? "<strong>Cotes d'archives.</strong> Les prix viennent d'un ancien relevé, qui n'est plus tenu à jour : lisez-les comme un repère de grandeur, pas comme la cote du jour. Pour ajouter un livre à votre collection, cliquez sur son état&nbsp;: <strong>C</strong>, <strong>BE</strong> ou <strong>TBE</strong>."
       : `<strong>Prix actuels en cours d'ajout.</strong> ${nbActuels() > 1 ? `${nbActuels()} cotes reposent` : '1 cote repose'} sur des prix récents ; les autres restent des cotes d'archives, à lire comme un repère de grandeur. Pour ajouter un livre à votre collection, cliquez sur son état&nbsp;: <strong>C</strong>, <strong>BE</strong> ou <strong>TBE</strong>.`;
-    if ($('#pied-meta')) $('#pied-meta').textContent = `${META.nb_versions} éditions · ${META.nb_livres} livres · ${META.nb_series} séries · données du ` +
+    if ($('#pied-meta')) $('#pied-meta').textContent = ' · données du ' +
       new Date(META.genere_le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
   }
 

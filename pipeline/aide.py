@@ -32,7 +32,7 @@ THEMES = [
          "</tbody></table></div>"
          "<p><strong>Visiteur</strong> : pas de compte. <strong>Héros</strong> : connecté avec Google, gratuit. <strong>Sorcier</strong> : un Héros avec des outils en plus, <strong>offert 3 mois</strong> à chaque nouveau compte.</p>"),
         ("installer", "Puis-je installer le site comme une application ?", "",
-         "<p>Oui. Sur Android, touchez <strong>Installer La Cote du Héros</strong> quand le site vous le propose. Sur iPhone, touchez l'icône <strong>Partager</strong> de Safari, puis <strong>Sur l'écran d'accueil</strong>. Le site s'ouvre ensuite d'un geste, comme une application.</p>"),
+         "<p>Oui. Sur Android, touchez <strong>Installer La Cote du Héros</strong> quand le site vous le propose. Sur iPhone, touchez l'icône <strong>Partager</strong> de Safari, puis <strong>Sur l'écran d'accueil</strong>. Sur ordinateur, passez par le menu du navigateur. Le site s'ouvre ensuite d'un geste, comme une application, et marche sans réseau.</p>"),
         ("se-reperer", "Comment me repérer dans le site ?", "",
          "<p>Sur téléphone, la barre du bas vous mène partout : <strong>Accueil</strong>, <strong>L'étagère</strong>, <strong>Ma collection</strong>, <strong>Annonces</strong> et <strong>Compte</strong>. Sur ordinateur, le même menu est en haut de la page.</p>"),
     ]),
@@ -71,7 +71,7 @@ THEMES = [
         ("quelle-edition", "Comment savoir quelle édition j'ai ?", "",
          "<p>Ouvrez la fiche du livre et comparez votre couverture à celles des autres éditions. Le <strong>numéro ISBN</strong>, imprimé sous le code-barres, permet de trancher : il est propre à chaque édition. Le plus simple : scannez le livre.</p>"),
         ("v1-v5", "Que veulent dire V1, V2… V5 ?", "",
-         "<p>Un même livre a pu paraître plusieurs fois, avec des couvertures différentes. Chaque parution est une <strong>édition</strong>, numérotée de V1 (la première) à V5 (la plus récente).</p>"),
+         "<p>Un même livre a pu paraître plusieurs fois, avec des couvertures différentes. Chaque parution est une <strong>édition</strong>, numérotée de V1 (la première) à V5 (la plus récente).</p><p>La V1 regroupe les éditions d'origine, en poche, des années 80 et 90. Les suivantes sont des rééditions, et la V5 se trouve encore neuve. Une édition peut valoir très cher quand une autre ne vaut presque rien.</p><p>Cette numérotation vient de la communauté des collectionneurs.</p>"),
         ("rarete", "Comment savoir si un livre est rare ?", "",
          "<p>La fiche indique sa <strong>rareté</strong>, d'après le nombre d'exemplaires imprimés et la part des collectionneurs qui le possèdent. C'est une information : elle n'entre pas dans le prix.</p>"),
         ("nouveautes", "Où voir les nouveautés et les livres à paraître ?", "",
@@ -81,12 +81,12 @@ THEMES = [
     ]),
     ("prix", "Les prix", '<path d="M17.5 7.5A6.5 6.5 0 1 0 17.5 16.5"/><path d="M5 10.5h8M5 13.5h8"/>', [
         ("cote", "Qu'est-ce que la cote ?", "",
-         "<p>C'est le <strong>prix estimé</strong> d'un livre d'occasion, selon son état. Elle donne un ordre de grandeur : ce n'est ni un prix d'achat ni un prix de vente imposé. La négociation reste entre vous et le vendeur.</p>"),
+         "<p>C'est le <strong>prix estimé</strong> d'un livre d'occasion, selon son état. Elle donne un ordre de grandeur : ce n'est ni un prix d'achat ni un prix de vente imposé. La négociation reste entre vous et le vendeur.</p><p>Sur l'étagère, la moyenne et la médiane suivent vos filtres. Un livre sans prix pour un état n'entre pas dans la moyenne de cet état.</p>"),
         ("euros", "Pourquoi je vois des € au lieu d'un prix ?", "",
          "<p>Sans compte, le site affiche un <strong>niveau de prix</strong> :</p><p class=\"faq-niveaux\"><span><b>€</b> moins de 10 €</span><span><b>€€</b> 10 à 20 €</span><span><b>€€€</b> 20 à 40 €</span><span><b>€€€€</b> 40 à 70 €</span><span><b>€€€€€</b> plus de 70 €</span></p>"
          '<p>Connectez-vous (c\'est gratuit) pour voir le prix exact, état par état. <a href="#q-creer-compte">Comment créer mon compte ?</a></p>'),
         ("etats", "Que veulent dire TBE, BE et C ?", "",
-         "<ul><li><strong>TBE</strong>, très bon état : presque comme neuf.</li><li><strong>BE</strong>, bon état : traces d'usage légères.</li><li><strong>C</strong>, convenable : usé, mais complet et lisible.</li></ul><p>Le prix change selon l'état : un livre en TBE vaut plus que le même en C.</p>"),
+         "<ul><li><strong>TBE</strong>, très bon état : presque comme à la parution, peu ou pas de traces de lecture.</li><li><strong>BE</strong>, bon état : complet, coins légèrement frottés, pages un peu jaunies.</li><li><strong>C</strong>, convenable : complet et lisible, mais marqué par l'usage (plis, coins usés, dos passé).</li></ul><p>Le prix change selon l'état : un livre en TBE vaut plus que le même en C.</p>"),
         ("difference", "Pourquoi la cote est-elle différente d'une annonce que j'ai vue ?", "",
          "<p>La cote résume de nombreux prix. Une annonce isolée peut être bien plus chère ou bien moins chère : c'est justement ce qui permet de repérer les bonnes affaires.</p>"),
         ("origine-prix", "D'où viennent les prix ?", "",
