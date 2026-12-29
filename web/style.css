@@ -3754,3 +3754,4 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
   :root .livre-carte.possede-oui .etats-carte button { color: var(--text); }
   :root .livre-carte .etats-carte button[aria-pressed="true"] { border-bottom-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 }
+:root .surtitre-hero { text-transform: uppercase; letter-spacing: .02em; }
