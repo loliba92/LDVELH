@@ -3925,3 +3925,10 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 .dm-grille { flex: none; display: grid; grid-template-columns: 44px 44px; }
 .dm-grille b { display: grid; place-items: center; height: 30px; margin: 0 -1px -1px 0; border: 1px solid var(--line-strong); font: 700 .95rem/1 var(--f-ui); }
 .damier-mini small { color: var(--muted); font: 400 .85rem/1.45 var(--f-ui); }
+
+/* Ma collection : jaquettes ou liste, mêmes cartes que l'étagère */
+.coll-tete-liste { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 14px 0; }
+.coll-tete-liste .coll-filtre-compte { margin: 0; }
+.rayon-coll { margin-top: 14px; }
+@media (min-width: 1000px) { .rayon-coll { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } }
+.livre-carte .couv .jaq-vide { display: grid; place-items: center; }
