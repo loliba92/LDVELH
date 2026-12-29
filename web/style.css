@@ -4,11 +4,8 @@
 }
 /* La Cote du Héros — « Couverture Folio » : fond blanc, filets noirs, bandeaux pastel et titres serrés des Folio Junior. */
 
-@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 700; font-display: swap;
-  src: url("fonts/eb-garamond.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400 700; font-display: swap;
-  src: url("fonts/eb-garamond-italic.woff2") format("woff2");
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url("fonts/archivo.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Libre Franklin"; font-style: normal; font-weight: 300 900; font-display: swap;
   src: url("fonts/libre-franklin.woff2") format("woff2"); size-adjust: 94%;
@@ -45,7 +42,7 @@
   --bleu-t: #1f5f9e;
   --shadow: none;
   --shadow-cover: none;
-  --f-display: "EB Garamond", Garamond, Georgia, serif;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
   --f-ui: "Libre Franklin", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --r: 0;
   --r-carte: 0;
@@ -125,7 +122,7 @@ input[type="search"], .deux input, select {
 .cote, .etagere, .collection { background: var(--surface); border: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 22px; min-width: 0; }
 .cote-tete, .etagere-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .cote h2, .etagere h2, .collection h1, .collection h2 { font-size:var(--t-3xl); }
-.compte { margin: 0; color: var(--muted); font-style: italic; font-family: var(--f-display); font-size:var(--t-xl); font-weight: 500; }
+.compte { margin: 0; color: var(--muted); font-family: var(--f-display); font-size:var(--t-xl); font-weight: 500; }
 .cote-corps { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 26px; align-items: center; }
 .sceau { position: relative; width: 224px; height: 224px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 50%;
   background: radial-gradient(circle at 50% 35%, var(--surface) 0 55%, var(--surface-2) 100%);
@@ -134,7 +131,7 @@ input[type="search"], .deux input, select {
 .sceau::before { top: 18px; } .sceau::after { bottom: 18px; }
 .sceau-lib { font: 700 .88rem var(--f-ui); letter-spacing: 0; text-transform: none; color: var(--brass-text); }
 .sceau-prix { font: 700 3.1rem/1 var(--f-display); color: var(--accent); font-variant-numeric: lining-nums; margin: 6px 0 2px; }
-.sceau-etat { font: italic 500 1.15rem var(--f-display); color: var(--muted); }
+.sceau-etat { font: 500 1.15rem var(--f-display); color: var(--muted); }
 .segments { display: inline-flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--line-strong); border-radius: 0; overflow: hidden; background: var(--bg); }
 .segments label { position: relative; display: block; text-transform: none; letter-spacing: 0; font: 600 .98rem var(--f-ui); color: var(--text); cursor: pointer; }
 .segments input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
@@ -3454,3 +3451,6 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 :root .rang :is(.actions, .tb-liens) .bouton[data-compte]::after { content: none; }
 @media (max-width: 700px) { :root .rang :is(.actions, .tb-liens) .bouton:last-child { border-bottom: 0; } }
 @media (max-width: 600px) { :root .tb-ajouts { grid-row: auto; } }
+
+/* Titres étroits : lettres légèrement resserrées */
+:root :is(h1, .marque-nom) { letter-spacing: -.02em; }

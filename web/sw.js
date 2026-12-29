@@ -3,7 +3,7 @@
    - jaquettes, polices, icônes : copie locale d'abord (elles ne changent pas). */
 const VERSION = 'cdh-v515';
 const COEUR = ['./', 'index.html', 'app.js', 'theme.js', 'notes.js', 'plus.js', 'installer.js', 'pages.js', 'collection.html', 'le-projet.html', 'confidentialite.html', 'mentions-legales.html', 'evolutions.html', 'style.css', 'manifest.webmanifest', 'data/versions.json', 'data/meta.json', 'data/mouvements.json',
-  'fonts/eb-garamond.woff2', 'fonts/eb-garamond-italic.woff2', 'fonts/libre-franklin.woff2',
+  'fonts/archivo.woff2', 'fonts/libre-franklin.woff2',
   'icons/icon-192.png', 'icons/apple-touch-icon.png', 'favicon-32.png'];
 
 self.addEventListener('install', (e) => {

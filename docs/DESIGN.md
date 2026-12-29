@@ -18,7 +18,7 @@ Inspiré des couvertures Folio Junior, en version sobre : fond blanc, des traits
 | Bandeaux | `--menthe`, `--rose`, `--ciel`, `--paille` | pastels | teintes profondes |
 | Hausse, baisse, réserve | `--vert-t`, `--rouge-t`, `--ambre-t` | foncés | clairs |
 
-- **Typographie** : titres en *EB Garamond*, interface en *Libre Franklin* (`web/fonts/`, licence OFL). Pas de petites capitales espacées.
+- **Typographie** : titres en *Archivo* étroit, interface en *Libre Franklin* (`web/fonts/`, licence OFL). Pas de petites capitales espacées.
 - **Formes** : angles droits, aucune ombre portée ; les ronds restent ronds (pastilles d'état, fermeture, sceau).
 - **Jour et nuit** : `web/theme.js` pose `data-theme` sur la page : le choix du visiteur, sinon le réglage de l'appareil.
 - **Règle** : une couleur nouvelle passe par une variable, définie pour le jour et pour la nuit.
