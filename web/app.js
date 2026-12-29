@@ -2369,13 +2369,20 @@
   };
   // Pépites des livres « à trouver » (niveaux 2 et 3) : annonces à 50 % du prix du site ou moins, lues dans le Butin servi par le service technique.
   // Pépites des livres « à trouver » : annonces du Butin servi par le service technique.
+  // Vendue : signalée par le relevé, ou marquée « vendue » par une correction (annonce entière, ou « lien|ISBN » pour un livre d'un lot) ; même règle que le Butin
+  const estVendue = (src, lien, isbn) => {
+    if (!src) return false;
+    if (src.vendues && src.vendues[lien]) return true;
+    const c = src.corrigees || {}, k = c[lien + '|' + isbn] || c[lien];
+    return !!k && k.statut === 'vendue';
+  };
   const pepitesDe = (b) => {
     if (!niveau2Connu() || !OFFRE || !OFFRE.annonces || !b.isbn13) return [];
     const par = OFFRE.annonces[b.isbn13];
     if (!par) return [];
     const lignes = [];
     ETATS.forEach((e) => (par[e.k] || []).forEach(([prix, titre, lien, origine, vue]) => {
-      if (OFFRE.vendues && OFFRE.vendues[lien]) return;      // signalée vendue : plus en ligne
+      if (estVendue(OFFRE, lien, b.isbn13)) return;      // vendue : plus en ligne
       if (!enLigne(origine) && vue && OFFRE.date_ebay && vue < OFFRE.date_ebay) return;      // eBay non revue au dernier relevé : plus retenue
       const pub = b.prix[e.k];
       lignes.push({ prix, lien, origine, etat: ABREGE[e.k], pub, pct: pub ? Math.round((1 - prix / pub) * 100) : null });
@@ -2387,7 +2394,7 @@
   // Pépite du jour : choisie par le Zagor, offerte aux Héros (fichier public data/pepite-du-jour.json, écrit par le service technique)
   let PJ = null, pjChargee = false, pjAtterri = false;
   const jourParis = (retard = 0) => new Date(Date.now() - retard * 86400000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
-  const pepiteJour = () => (PJ && PJ.isbn13 && PJ.lien && !PJ.vendue && !(OFFRE && OFFRE.vendues && OFFRE.vendues[PJ.lien]) && PJ.date === jourParis() ? PJ : null);          // valable le jour où elle est offerte (jour de Paris) : elle disparaît dès le lendemain
+  const pepiteJour = () => (PJ && PJ.isbn13 && PJ.lien && !PJ.vendue && !estVendue(OFFRE, PJ.lien, PJ.isbn13) && PJ.date === jourParis() ? PJ : null);          // valable le jour où elle est offerte (jour de Paris) : elle disparaît dès le lendemain
   const voitPepiteJour = () => !sansCompte() && !!window.Compte && window.Compte.actif();       // tout compte connecté (Héros, sorcier, Zagor) ; jamais un visiteur
   function chargerPepiteJour() {
     if (pjChargee) return;
@@ -2543,7 +2550,7 @@
   const nbNouveauxButin = () => {
     if (!niveau2Connu() || !OFFRE || !OFFRE.premieres) return 0;
     const depuis = butinVuLe();
-    return Object.entries(OFFRE.premieres).filter(([lien, t]) => !(OFFRE.vendues && OFFRE.vendues[lien]) && typeof t === 'string' && t.length > 10 && Date.parse(t) > depuis).length;          // une annonce signalée vendue n'est plus une nouveauté
+    return Object.entries(OFFRE.premieres).filter(([lien, t]) => !estVendue(OFFRE, lien) && typeof t === 'string' && t.length > 10 && Date.parse(t) > depuis).length;          // une annonce signalée vendue n'est plus une nouveauté
   };
   // Totaux de l'accueil (sorciers et Zagor) : annonces du Butin (niveaux 2 et 3), annonces reçues (niveau 3), chacun avec le lien vers son détail.
   // Le Butin se compte comme sur sa page : annonces à 50 % du prix du site ou moins (3 € d'économie au moins), eBay « plus vue » gardée sept jours.
@@ -2557,7 +2564,7 @@
         const pub = b.prix[cle];
         if (!pub) return;
         (liste || []).forEach(([prix, titre, lien, origine, vue]) => {
-          if (OFFRE.vendues && OFFRE.vendues[lien]) return;          // signalée vendue : barrée au Butin, mais plus comptée
+          if (estVendue(OFFRE, lien, isbn)) return;          // vendue : pas de carte au Butin, donc pas comptée
           if (/^Lot de \d+ livres/.test(titre || '') || (OFFRE.lots && OFFRE.lots[lien])) return;          // annonce de lot : pas de carte au Butin, donc pas comptée
           if (origine === 'librairie' && cle === 'convenable') return;
           if (!enLigne(origine) && vue && OFFRE.date_ebay && vue < OFFRE.date_ebay && Math.round((Date.parse(OFFRE.date_ebay) - Date.parse(vue)) / 86400000) > 7) return;          // eBay « plus vue » : gardée sept jours, comme au Butin
@@ -2587,7 +2594,7 @@
     return [recents, avant];
   }
   // Annonce de lot ou signalée vendue : pas comptée dans les compteurs de l'accueil (comme le Butin et « annonces en ligne »)
-  const horsCompteur = (titre, lien) => /^Lot de \d+ livres/.test(titre || '') || !!(ANN.lots && ANN.lots[lien]) || !!(ANN.vendues && ANN.vendues[lien]);
+  const horsCompteur = (titre, lien, isbn) => /^Lot de \d+ livres/.test(titre || '') || !!(ANN.lots && ANN.lots[lien]) || estVendue(ANN, lien, isbn);
   // Zagor : parmi les annonces en ligne, combien sont plus basses que notre estimation (prix du site pour le même état)
   function nbSousEstimation() {
     if (!ANN || !ANN.annonces) return null;
@@ -2598,7 +2605,7 @@
       Object.entries(parEtat).forEach(([cle, liste]) => (liste || []).forEach(([prix, titre, lien, origine, vue]) => {
         const pub = b.prix[cle];
         const partie = !!(vue && !enLigne(origine) && ANN.date_ebay && vue < ANN.date_ebay);
-        if (pub && !partie && !horsCompteur(titre, lien) && prix < pub) n += 1;
+        if (pub && !partie && !horsCompteur(titre, lien, isbn) && prix < pub) n += 1;
       }));
     });
     return n;
@@ -2614,7 +2621,7 @@
       Object.entries(parEtat).forEach(([cle, liste]) => (liste || []).forEach(([prix, titre, lien, origine, vue]) => {
         const partie = !!(vue && !enLigne(origine) && ANN.date_ebay && vue < ANN.date_ebay);
         const k = verdictImport(prix, b.prix[cle]);
-        if (!k || partie || horsCompteur(titre, lien)) return;
+        if (!k || partie || horsCompteur(titre, lien, isbn)) return;
         v[k === 'super' ? 'pepite' : k] += 1; v.total += 1;
       }));
     });
