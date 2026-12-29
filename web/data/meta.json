@@ -22,7 +22,7 @@
     "gain": 0.012,
     "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
     "calcule_le": "2026-12-29",
-    "rapport_global": 0.999,
+    "rapport_global": 1.0,
     "nb_recalibres": 0
   }
 }
