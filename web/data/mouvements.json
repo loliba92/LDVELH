@@ -1,7 +1,7 @@
 {
  "date": "2026-12-29",
  "precedent": "2026-12-28",
- "nb_comparees": 1557,
+ "nb_comparees": 1560,
  "nb_modifiees": 1167,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
@@ -52,21 +52,6 @@
    "recalibre": false
   },
   {
-   "id": "9782070334162",
-   "isbn13": "9782070334162",
-   "titre": "La Dernière Invasion",
-   "serie": "Histoire",
-   "numero": "416",
-   "version": "V1",
-   "etat": "tres_bon",
-   "avant": 10.39,
-   "apres": 12.3,
-   "pct": 0.184,
-   "nature": "annonces",
-   "nb": 6,
-   "recalibre": false
-  },
-  {
    "id": "9782070333837",
    "isbn13": "9782070333837",
    "titre": "Les Spectres de l'Angoisse",
@@ -90,8 +75,8 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 15.53,
-   "apres": 17.95,
-   "pct": 0.156,
+   "apres": 18.26,
+   "pct": 0.176,
    "nature": "ventes",
    "nb": 3,
    "recalibre": false
@@ -204,11 +189,11 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 14,
+ "nb_grands_mouvements": 12,
  "modele": {
   "actif": false,
-  "n_paires": 344,
-  "gain": 0.01,
+  "n_paires": 342,
+  "gain": 0.008,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
   "rapport_global": 1.0
  }
