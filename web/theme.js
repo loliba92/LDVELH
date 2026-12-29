@@ -12,7 +12,7 @@
     racine.dataset.theme = choix() || (sombre.matches ? 'nuit' : 'jour');
     const meta = (nom, v) => { const m = document.querySelector(`meta[name="${nom}"]`); if (m) m.content = v; };
     meta('color-scheme', nuit() ? 'dark' : 'light');
-    meta('theme-color', nuit() ? '#000000' : '#ffffff');
+    meta('theme-color', nuit() ? '#131722' : '#ffffff');
     if (!bouton) return;
     const vers = nuit() ? 'jour' : 'nuit';          // le bouton montre la vue à venir
     bouton.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DESSIN[vers]}</svg>`;
