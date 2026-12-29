@@ -3906,3 +3906,22 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 .note-livre details[open] > summary::after { content: "▴"; content: "▴" / ""; }
 .note-livre .note-boutons { width: 100%; max-width: 220px; }
 .note-livre .note-boutons button { flex: 1; min-width: 0; min-height: 44px; }
+
+/* Damier de la collection : quatre zones, annonces en largeur, prix en hauteur */
+.dz1 { background: var(--rose); }
+.dz2 { background: var(--paille); }
+.dz3 { background: var(--ciel); }
+.dz4 { background: var(--menthe); }
+.damier { margin: 0 0 28px; }
+.damier-cadre { display: grid; grid-template-columns: 22px 1fr 1fr; max-width: 620px; margin-top: 10px; }
+.damier-cadre > [class^="dz"] { min-width: 0; margin: 0 -1px -1px 0; padding: 14px 12px; border: 1px solid var(--line-strong); color: var(--text); }
+.damier-cadre [class^="dz"] b { display: block; font: 700 2.1rem/1.1 var(--f-display); }
+.damier-cadre [class^="dz"] :is(strong, span:not(.sr-only)) { display: block; font-size: .95rem; }
+.damier-y { grid-row: 1 / 3; display: grid; grid-template-rows: 1fr 1fr; place-items: center start; }
+.damier-y span { writing-mode: vertical-rl; transform: rotate(180deg); }
+.damier-x { grid-column: 2 / 4; display: grid; grid-template-columns: 1fr 1fr; padding-top: 9px; text-align: center; }
+:is(.damier-y, .damier-x) span { color: var(--muted); font: 600 .8rem/1.2 var(--f-ui); }
+.damier-mini { display: flex; align-items: center; gap: 14px; margin: 16px 0 4px; color: var(--text); text-decoration: none; }
+.dm-grille { flex: none; display: grid; grid-template-columns: 44px 44px; }
+.dm-grille b { display: grid; place-items: center; height: 30px; margin: 0 -1px -1px 0; border: 1px solid var(--line-strong); font: 700 .95rem/1 var(--f-ui); }
+.damier-mini small { color: var(--muted); font: 400 .85rem/1.45 var(--f-ui); }
