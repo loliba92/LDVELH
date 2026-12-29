@@ -2,7 +2,7 @@
  "date": "2026-12-29",
  "precedent": "2026-12-28",
  "nb_comparees": 1557,
- "nb_modifiees": 1166,
+ "nb_modifiees": 1169,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -15,7 +15,7 @@
    "version": "V1",
    "etat": "bon",
    "avant": 17.07,
-   "apres": 21.02,
+   "apres": 21.01,
    "pct": 0.231,
    "nature": "annonces",
    "nb": 22,
@@ -97,6 +97,21 @@
    "recalibre": false
   },
   {
+   "id": "9782070574919",
+   "isbn13": "9782070574919",
+   "titre": "Les Maîtres des Ténèbres",
+   "serie": "Loup Solitaire",
+   "numero": "290",
+   "version": "V3",
+   "etat": "bon",
+   "avant": 4.88,
+   "apres": 5.67,
+   "pct": 0.162,
+   "nature": "annonces",
+   "nb": 38,
+   "recalibre": false
+  },
+  {
    "id": "9782070332861",
    "isbn13": "9782070332861",
    "titre": "Le Manoir de l'Enfer",
@@ -170,21 +185,6 @@
    "nature": "annonces",
    "nb": 7,
    "recalibre": false
-  },
-  {
-   "id": "9782070544042",
-   "isbn13": "9782070544042",
-   "titre": "La Malédiction du Pharaon",
-   "serie": "Dragon d'Or",
-   "numero": "333",
-   "version": "V2",
-   "etat": "bon",
-   "avant": 5.53,
-   "apres": 6.21,
-   "pct": 0.123,
-   "nature": "annonces",
-   "nb": 22,
-   "recalibre": false
   }
  ],
  "baisses": [
@@ -219,12 +219,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 18,
+ "nb_grands_mouvements": 19,
  "modele": {
   "actif": false,
   "n_paires": 343,
-  "gain": 0.012,
+  "gain": 0.014,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.0
+  "rapport_global": 1.001
  }
 }
