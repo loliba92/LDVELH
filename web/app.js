@@ -3086,7 +3086,7 @@
       const cls = p.total ? 'rf-total' : p.delta >= 0 ? 'rf-hausse' : 'rf-baisse';
       const valeur = p.total ? fmtE(p.valeur) : `${p.delta >= 0 ? '+' : '−'} ${fmtE(Math.abs(p.delta))}`;
       // Nom sur deux lignes au plus (mots entiers) ; la seconde est abrégée si elle reste trop longue. Avec 8 colonnes, lignes plus courtes, sans article ni numéro d'édition
-      const lim = pas.length > 6 ? 9 : 11, court = pas.length > 6 ? String(p.nom).replace(/ \(V\d\)$/, '').replace(/^(Le |La |Les |L')/, '') : String(p.nom);
+      const lim = 11, court = pas.length > 6 ? String(p.nom).replace(/ \(V\d\)$/, '').replace(/^(Le |La |Les |L')/, '') : String(p.nom);
       const lignes = []; court.split(' ').forEach((m) => { const d = lignes[lignes.length - 1]; if (d !== undefined && (d + ' ' + m).length <= lim && lignes.length <= 2) lignes[lignes.length - 1] = d + ' ' + m; else lignes.push(m); });
       const deux = lignes.length > 2 ? [lignes[0], lignes.slice(1).join(' ')] : lignes, cut = (t) => (t.length > lim ? t.slice(0, lim - 1) + '…' : t);
       return `<g class="rf-barre" tabindex="0" role="button" data-i="${i}" aria-label="${esc(p.nom)} : ${esc(valeur)}">
