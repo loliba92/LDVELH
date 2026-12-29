@@ -220,6 +220,23 @@ class TestCoherenceEtMarche(unittest.TestCase):
         self.assertLess(p["bon"]["prix"], 31 * 1.3)
         self.assertLessEqual(30, 0.85 * p["bon"]["prix"] + 0.05)          # à l’arrondi près
 
+    def test_coherence_corrige_aussi_les_petits_ecarts(self):
+        p = {"bon": est(10.1, "actuel"), "tres_bon": est(10.0, "actuel")}
+        self.assertEqual(etats.lisser_coherence(p), 2)
+        self.assertLessEqual(p["bon"]["prix"], p["tres_bon"]["prix"])
+
+    def test_tenir_ecart(self):
+        h = {**est(38, "actuel"), "cible": 24.0}
+        p = {"bon": est(35, "actuel"), "tres_bon": h}
+        self.assertEqual(etats.tenir_ecart(p, 1.2), 1)
+        self.assertEqual(p["tres_bon"]["prix"], 42.0)
+        self.assertEqual(etats.tenir_ecart(p, 1.2), 0)                                                              # stable ensuite
+        p = {"bon": est(35, "actuel"), "tres_bon": {**h, "cible": 36.0}}
+        self.assertEqual(etats.tenir_ecart(p, 1.2), 0)                                                              # cible au-dessus du bon état : rien à tenir
+        p = {"bon": est(35, "archives"), "tres_bon": h}
+        self.assertEqual(etats.tenir_ecart(p, 1.2), 0)                                                              # une archive ne relève pas un prix actuel
+        self.assertEqual(etats.tenir_ecart({"bon": est(35, "actuel"), "tres_bon": est(30, "actuel")}, 1.2), 0)      # sans lissage
+
     def test_plafond_au_marche_demande_deux_annonces(self):
         base = lambda: {"tres_bon": {"prix": 40.0, "source": "archives", "nb": 1}}
         p = base()

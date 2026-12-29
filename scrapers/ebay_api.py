@@ -817,7 +817,7 @@ def main():
     par_isbn = reconciliation_image.verifier_photos(par_isbn, RACINE / "web" / "covers")      # toute annonce retenue : la photo doit montrer l'édition à laquelle elle est rattachée
     par_isbn = ecarter_ambigues(par_isbn, {c[0]: c[3] for c in cat})
     annonces_gardees = []
-    tbe = prix_aberrant.charger_tbe()          # prix du très bon état de la veille : une annonce à 2 fois ce prix ou plus reste affichée mais n'entre pas dans la cote
+    tbe = prix_aberrant.charger_tbe()          # prix médian du très bon état des 7 derniers jours : une annonce à 2 fois ce prix ou plus reste affichée mais n'entre pas dans la cote
     for isbn, titre, nb_ed, livre, annees in cat:
         lignes += agreger(par_isbn[isbn], isbn, jour, titre, annees, fiches.get(isbn), prix_tbe=tbe.get(isbn))
         annonces_gardees += lignes_annonces(par_isbn[isbn], isbn, jour, titre, annees, fiches.get(isbn))

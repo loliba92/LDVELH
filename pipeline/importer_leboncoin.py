@@ -255,7 +255,7 @@ def _ecrire(chemin, colonnes, lignes):
 
 def _lots_du_bot(dossier, tbe):
     """Lots envoyés par le bot (colonne « lot » des fichiers d'annonces) : {lien: {"isbns", "quantites", "poids", "confirmation"}}.
-    Le poids d'un livre est son prix de référence (très bon état de la veille) ; sans prix, la moyenne des autres."""
+    Le poids d'un livre est son prix de référence (très bon état, médiane des 7 derniers jours) ; sans prix, la moyenne des autres."""
     lots = {}
     for fichier in sorted(Path(dossier).glob("annonces-*-20*.csv")) + sorted(Path(dossier).glob("vendus-*-20*.csv")):
         for r in _lire(fichier).values():

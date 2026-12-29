@@ -181,7 +181,7 @@ def _poids_coherence(v):
 
 def lisser_coherence(par_etat):
     """Ajustement minimal des trois états : déplacés le moins possible (en pourcentage), les mieux appuyés le moins, avec un biais à la baisse.
-    Contraintes : convenable ≤ 85 % du bon état ; bon état ≤ très bon état ≤ 1,9 fois le bon état. Renvoie le nombre d'états déplacés (au moins 2 %)."""
+    Contraintes : convenable ≤ 85 % du bon état ; bon état ≤ très bon état ≤ 1,9 fois le bon état. Renvoie le nombre d'états déplacés."""
     ks = [e for e in ETATS if par_etat.get(e) and par_etat[e].get("prix")]
     if len(ks) < 2:
         return 0
@@ -209,8 +209,23 @@ def lisser_coherence(par_etat):
     for k in ks:
         nouveau = round(math.exp(u[k]), 2)
         avant = par_etat[k]["prix"]
-        if abs(nouveau / avant - 1) >= 0.02:
+        if abs(nouveau - avant) > 0.005 and par_etat[k].get("source") != "validé":
             par_etat[k] = {**par_etat[k], "prix": nouveau, "coherence": True}
+            n += 1
+    return n
+
+
+def tenir_ecart(par_etat, ecart=ECART_DEFAUT):
+    """Après le lissage : un état dont la cible est sous le prix de l'état inférieur reste à `ecart` fois celui-ci au moins, au lieu de redescendre
+    puis d'être relevé d'un coup. Une archive ne relève jamais un prix actuel (voir export_site.aligner). Renvoie le nombre d'états tenus."""
+    n = 0
+    for bas, haut in zip(ETATS, ETATS[1:]):
+        b, h = par_etat.get(bas), par_etat.get(haut)
+        if not b or not h or not b.get("prix") or not h.get("cible") or (b.get("source") == "archives" and h.get("source") != "archives"):
+            continue
+        plancher = round(b["prix"] * ecart, 2)
+        if h["cible"] < b["prix"] and h["prix"] < plancher:
+            par_etat[haut] = {**h, "prix": plancher, "ajuste": True}
             n += 1
     return n
 

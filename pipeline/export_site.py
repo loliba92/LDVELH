@@ -648,6 +648,8 @@ def main():
     nb_coherents = sum(etats.lisser_coherence(par_etat) for par_etat in prix.values())          # cohérence des trois états, biais à la baisse
     for par_etat in sans_valide.values():
         etats.lisser_coherence(par_etat)
+    for par_etat in prix.values():
+        etats.tenir_ecart(par_etat, ecart)                     # avant `aligner` : évite l'aller-retour entre lissage et relèvement
     nb_ajustes = sum(aligner(par_etat, ecart) for par_etat in prix.values())
     for par_etat in sans_valide.values():
         aligner(par_etat, ecart)
