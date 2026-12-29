@@ -3454,3 +3454,11 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 
 /* Titres étroits : lettres légèrement resserrées */
 :root :is(h1, .marque-nom) { letter-spacing: -.02em; }
+
+/* Étagère : chaque livre dans son cadre */
+:root .rayon .livre-carte { gap: 0; padding: 0 0 6px; margin: 0; border: 1px solid var(--line-strong); }
+:root .rayon .livre-carte :is(.infos, .prix, .souhait-carte) { box-sizing: border-box; padding-left: 10px; padding-right: 10px; }
+:root .rayon .livre-carte.vendre-oui { background: var(--rose); }
+:root .rayon .livre-carte.trouver-oui { background: var(--menthe); }
+:root .rayon .livre-carte:is(.vendre-oui, .trouver-oui) :is(.infos, .souhait-carte) { margin-bottom: 0; padding: 0 10px; background: none; }
+:root .rayon .livre-carte:is(.vendre-oui, .trouver-oui) .souhait-carte { margin-top: 2px; }
