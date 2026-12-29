@@ -3693,3 +3693,33 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 
 :root .banniere { display: block; padding: 0; border-bottom: 0; background: none; overflow: visible; }
 :root .banniere .tete-page { --teinte: var(--ciel); }
+
+/* Fiche : prix et informations visibles dès l'ouverture */
+.fiche-faits { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0 0 14px; font-size: var(--t-base); line-height: 1.45; }
+.fiche-faits:empty { display: none; }
+:root .fiche .fiche-cotes-titre { margin-top: 0; }
+@media (max-width: 700px) {
+  :root .fiche-haut { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; gap: 0 10px; }
+  :root .fiche-haut > div, :root .fiche-couv .couv-cadre { display: contents; }
+  :root .fiche-haut > div:last-child > * { grid-column: 1 / -1; order: 4; }
+  :root .fiche-haut > div:last-child > .fiche-tete { order: 0; align-items: center; margin-bottom: 12px; }
+  :root .fiche h2 { font-size: 1.55rem; line-height: 1.1; }
+  :root .fiche-couv .couv-cadre > :is(img, .jaq-vide) { grid-column: 1 / 3; grid-row: 2 / 4; align-self: start; order: 1; width: 100%; height: auto; max-height: 172px; background: none; object-position: top; }
+  :root .fiche-couv .couv-cadre > .jaq-vide { display: grid; place-items: center; background: var(--surface-2); }
+  :root .fiche-haut > div:last-child > :is(.fiche-sous, .fiche-faits) { grid-column: 3 / -1; order: 2; margin: 0 0 8px; }
+  :root .fiche-haut > div:last-child > .fiche-faits { display: block; font-size: var(--t-sm); }
+  .fiche-faits span { display: block; }
+  :root .fiche .fiche-cotes-titre { margin: 14px 0 8px; font-size: 1.25rem; }
+  :root .cotes div { padding: 8px 10px; }
+  :root .legende-prix { margin: 8px 0 0; }
+  :root #coll-sur { position: static; grid-column: 1 / 5; order: 5; margin-top: 12px; }
+  :root #coll-sous { grid-column: 5 / -1; order: 5; margin-top: 12px; }
+  :root #coll-sur:not(:empty)::before { content: "Mon exemplaire"; display: block; margin-bottom: 6px; font: 600 .9rem/1.2 var(--f-ui); }
+  :root #coll-sur .ex-etats { margin: 0; }
+  :root #coll-sur .ex-etats button, :root #coll-sous .fiche-marque { min-height: 44px; }
+  :root #coll-sous { align-self: end; margin-top: 0; }
+  :root #coll-sous:has([data-compte]) { grid-column: 1 / -1; margin-top: 12px; }
+  :root #coll-sous:has(.coll-ligne) { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; align-items: center; margin-top: 10px; }
+  :root .fiche-haut > div:last-child > .note-livre { order: 6; gap: 0; margin: 10px 0 0; }
+}
+.fiche-precommande { display: flex; flex-wrap: wrap; gap: 4px 12px; }
