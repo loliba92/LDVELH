@@ -3747,3 +3747,10 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
   :root .hero-recherche.avec-scan input { padding-left: 11px; padding-right: 4px; text-overflow: ellipsis; }
 }
 @media (max-width: 380px) { :root .hero-recherche.avec-scan input::placeholder { font-size: 15px; } }
+/* Livre possédé : carte surlignée, état choisi en plein */
+:root .rayon .livre-carte.possede-oui:not(.vendre-oui) { background: var(--paille); }
+:root .rayon .livre-carte.possede-oui .meta, :root .rayon .livre-carte.possede-oui .souhait-carte, :root .rayon .livre-carte.possede-oui .prix small { color: var(--text); }
+@media (max-width: 700px), (hover: none) {
+  :root .livre-carte.possede-oui .etats-carte button { color: var(--text); }
+  :root .livre-carte .etats-carte button[aria-pressed="true"] { border-bottom-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+}
