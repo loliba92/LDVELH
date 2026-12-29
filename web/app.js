@@ -3094,7 +3094,13 @@
         <text x="${(x + bw / 2).toFixed(1)}" y="${(y1 - 6).toFixed(1)}" text-anchor="middle" class="rf-valeur">${esc(valeur)}</text>
         <text x="${(x + bw / 2).toFixed(1)}" y="${H - (deux.length > 1 ? 33 : 22)}" text-anchor="middle" class="rf-nom"${pas.length > 6 ? ' style="font-size:14px"' : ''}><title>${esc(p.nom)}</title>${deux.map((t, k) => `<tspan x="${(x + bw / 2).toFixed(1)}" dy="${k ? (pas.length > 6 ? 15 : 20) : 0}">${esc(cut(t))}</tspan>`).join('')}</text></g>`;
     }).join('');
-    return `<figure class="rf-graph"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cascade de la valeur de la collection, du ${jour(HIST.dates[i0])} à aujourd'hui, par ${nomSeg.toLowerCase()}">${barres}</svg></figure>
+    // Téléphone : une ligne par élément, baisses à gauche de l'axe, hausses à droite
+    const deltas = pas.filter((p) => !p.total).map((p) => p.delta), gmin = Math.min(0, ...deltas), gmax = Math.max(0, ...deltas), large = (gmax - gmin) || 1, axe = (-gmin / large) * 100;
+    const lignesTel = pas.map((p, i) => {
+      const valeur = p.total ? fmtE(p.valeur) : `${p.delta >= 0 ? '+' : '−'} ${fmtE(Math.abs(p.delta))}`, w = p.total ? 0 : (Math.abs(p.delta) / large) * 100;
+      return `<li><button type="button" class="rf-barre rf-ligne${p.total ? ' rf-repere' : ''}" data-i="${i}"><span class="rf-ln">${esc(p.nom)}</span><b class="rf-lv">${esc(valeur)}</b>${p.total ? '' : `<span class="rf-piste" aria-hidden="true"><i class="${p.delta >= 0 ? 'rf-plus' : 'rf-moins'}" style="left:${(p.delta >= 0 ? axe : axe - w).toFixed(1)}%;width:${w.toFixed(1)}%"></i><u style="left:${axe.toFixed(1)}%"></u></span>`}</button></li>`;
+    }).join('');
+    return `<figure class="rf-graph"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cascade de la valeur de la collection, du ${jour(HIST.dates[i0])} à aujourd'hui, par ${nomSeg.toLowerCase()}">${barres}</svg></figure><ol class="rf-tel">${lignesTel}</ol>
       <p class="sous rf-detail" id="rf-detail" aria-live="polite">Touchez une barre pour voir son détail. Les ${nbMax === 5 ? 'cinq livres' : 'trois segments'} qui bougent le plus ; départ et arrivée en valeur, hors échelle.</p>
       <details class="rf-chiffres"><summary>Voir les chiffres</summary>${rollforwardTable(bl)}</details>`;
   }
