@@ -1,8 +1,8 @@
 {
  "date": "2026-12-29",
  "precedent": "2026-12-28",
- "nb_comparees": 1560,
- "nb_modifiees": 1168,
+ "nb_comparees": 1563,
+ "nb_modifiees": 1172,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -15,10 +15,10 @@
    "version": "V1",
    "etat": "bon",
    "avant": 17.07,
-   "apres": 21.01,
-   "pct": 0.231,
+   "apres": 21.32,
+   "pct": 0.249,
    "nature": "annonces",
-   "nb": 22,
+   "nb": 24,
    "recalibre": false
   },
   {
@@ -37,16 +37,16 @@
    "recalibre": false
   },
   {
-   "id": "9782070334162",
-   "isbn13": "9782070334162",
-   "titre": "La Dernière Invasion",
+   "id": "9782070334094",
+   "isbn13": "9782070334094",
+   "titre": "A Feu et a Sang",
    "serie": "Histoire",
-   "numero": "416",
+   "numero": "409",
    "version": "V1",
    "etat": "tres_bon",
-   "avant": 10.39,
-   "apres": 12.3,
-   "pct": 0.184,
+   "avant": 13.85,
+   "apres": 16.55,
+   "pct": 0.195,
    "nature": "annonces",
    "nb": 6,
    "recalibre": false
@@ -75,25 +75,25 @@
    "version": "V1",
    "etat": "tres_bon",
    "avant": 15.53,
-   "apres": 18.2,
-   "pct": 0.172,
+   "apres": 17.95,
+   "pct": 0.156,
    "nature": "ventes",
    "nb": 3,
    "recalibre": false
   },
   {
-   "id": "9782070334094",
-   "isbn13": "9782070334094",
-   "titre": "A Feu et a Sang",
-   "serie": "Histoire",
-   "numero": "409",
-   "version": "V1",
+   "id": "9782070662272",
+   "isbn13": "9782070662272",
+   "titre": "La Tour de Cristal",
+   "serie": "Loup Solitaire",
+   "numero": "696",
+   "version": "V4",
    "etat": "tres_bon",
-   "avant": 13.85,
-   "apres": 16.09,
-   "pct": 0.162,
-   "nature": "annonces",
-   "nb": 6,
+   "avant": 7.74,
+   "apres": 8.82,
+   "pct": 0.14,
+   "nature": "prix éditeur",
+   "nb": 0,
    "recalibre": false
   },
   {
@@ -109,21 +109,6 @@
    "pct": 0.138,
    "nature": "annonces",
    "nb": 94,
-   "recalibre": false
-  },
-  {
-   "id": "9782070662272",
-   "isbn13": "9782070662272",
-   "titre": "La Tour de Cristal",
-   "serie": "Loup Solitaire",
-   "numero": "696",
-   "version": "V4",
-   "etat": "tres_bon",
-   "avant": 7.74,
-   "apres": 8.81,
-   "pct": 0.138,
-   "nature": "prix éditeur",
-   "nb": 0,
    "recalibre": false
   },
   {
@@ -180,10 +165,25 @@
    "version": "V4",
    "etat": "bon",
    "avant": 6.91,
-   "apres": 7.72,
-   "pct": 0.117,
+   "apres": 7.69,
+   "pct": 0.113,
    "nature": "annonces",
-   "nb": 10,
+   "nb": 12,
+   "recalibre": false
+  },
+  {
+   "id": "9782070333240",
+   "isbn13": "9782070333240",
+   "titre": "La Forêt sans Retour",
+   "serie": "L'Œil Noir",
+   "numero": "324",
+   "version": "V1",
+   "etat": "bon",
+   "avant": 7.54,
+   "apres": 8.35,
+   "pct": 0.107,
+   "nature": "annonces",
+   "nb": 43,
    "recalibre": false
   }
  ],
@@ -207,9 +207,9 @@
  "nb_grands_mouvements": 14,
  "modele": {
   "actif": false,
-  "n_paires": 343,
+  "n_paires": 342,
   "gain": 0.008,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 0.984
+  "rapport_global": 1.0
  }
 }
