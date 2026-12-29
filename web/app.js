@@ -2398,15 +2398,15 @@
     const L = 1080, H = 1350, c = document.createElement('canvas');
     c.width = L; c.height = H;
     const g = c.getContext('2d'), rouge = '#c8202f';
-    const serif = '"EB Garamond", Georgia, serif', ui = '"Libre Franklin", system-ui, sans-serif', encre = '#1b1b1b', sourd = '#555555';
-    try { await Promise.all([document.fonts.load(`700 64px ${serif}`), document.fonts.load(`700 30px ${ui}`), document.fonts.load(`400 30px ${ui}`)]); } catch (e) { /* polices de secours */ }
+    const titres = '"Archivo", "Arial Narrow", sans-serif', ui = '"Libre Franklin", system-ui, sans-serif', encre = '#1b1b1b', sourd = '#555555';
+    try { await Promise.all([document.fonts.load(`700 64px ${titres}`), document.fonts.load(`700 30px ${ui}`), document.fonts.load(`400 30px ${ui}`)]); } catch (e) { /* polices de secours */ }
     g.fillStyle = '#fff'; g.fillRect(0, 0, L, H);
     g.fillStyle = '#bfe3cf'; g.fillRect(29, 125, L - 58, 58);
     g.strokeStyle = encre; g.lineWidth = 2; g.strokeRect(28, 28, L - 56, H - 56); g.strokeRect(28, 124, L - 56, 60);
     g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     // en-tête : logo et nom du site, puis « PÉPITE DU JOUR »
     const logo = await chargerImage('icons/icon-192.png');
-    g.font = `700 50px ${serif}`;
+    g.font = `700 50px ${titres}`;
     const nom = 'La Cote du Héros', lw = g.measureText(nom).width, tot = (logo ? 60 + 16 : 0) + lw, x0n = (L - tot) / 2;
     if (logo) g.drawImage(logo, x0n, 46, 60, 60);
     g.textAlign = 'left'; g.fillStyle = encre; g.fillText(nom, x0n + (logo ? 76 : 0), 92);
@@ -2420,10 +2420,10 @@
       g.strokeStyle = encre; g.lineWidth = 2; g.strokeRect(x0, y0, w, h);
     } else {
       g.fillStyle = '#f3f3f1'; g.fillRect((L - 400) / 2, by, 400, bh); g.strokeStyle = encre; g.lineWidth = 2; g.strokeRect((L - 400) / 2, by, 400, bh);
-      g.fillStyle = rouge; g.font = `700 200px ${serif}`; g.fillText((b.serie || b.titre || '?').trim().charAt(0).toUpperCase(), L / 2, by + 350);
+      g.fillStyle = rouge; g.font = `700 200px ${titres}`; g.fillText((b.serie || b.titre || '?').trim().charAt(0).toUpperCase(), L / 2, by + 350);
     }
     // titre sur une ou deux lignes, puis la série et l'état
-    g.fillStyle = encre; g.font = `700 62px ${serif}`;
+    g.fillStyle = encre; g.font = `700 62px ${titres}`;
     const lignes = []; let cur = '';
     (b.titre || '').split(/\s+/).forEach((m) => { const t = cur ? cur + ' ' + m : m; if (g.measureText(t).width > 900 && cur) { lignes.push(cur); cur = m; } else cur = t; });
     lignes.push(cur);
@@ -2433,7 +2433,7 @@
     g.fillStyle = sourd; g.font = `400 30px ${ui}`;
     g.fillText(`${b.serie || ''}${numero(b)} · ${b.version}${x.etat ? ' · ' + x.etat : ''}`, L / 2, yS);
     // prix de l'annonce, puis l'économie en pourcentage (jamais la cote : elle reste réservée aux comptes connectés)
-    g.fillStyle = rouge; g.font = `700 128px ${serif}`; g.fillText(fmt(x.prix), L / 2, yS + 125);
+    g.fillStyle = rouge; g.font = `700 128px ${titres}`; g.fillText(fmt(x.prix), L / 2, yS + 125);
     const mot = x.pct != null ? `−${x.pct} % sous la cote` : 'sous la cote';
     g.font = `700 42px ${ui}`;
     const mw = g.measureText(mot).width + 72, my = yS + 190;

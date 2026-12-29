@@ -534,7 +534,7 @@ window.Compte = (function () {
     b.id = 'bandeau-avis'; b.className = 'bandeau-avis cadre';
     b.innerHTML = '<p>Le guide vous est utile ? <a href="#avis" data-compte="avis">Donnez votre avis</a></p><button type="button" data-avis-ferme aria-label="Fermer ce message">×</button>';
     var rang = document.getElementById('rang-accueil'), main = document.getElementById('main');
-    if (rang) rang.parentNode.insertBefore(b, rang); else if (main) main.insertBefore(b, main.firstChild);
+    if (rang) rang.parentNode.insertBefore(b, rang.nextSibling); else if (main) main.insertBefore(b, main.firstChild);
     b.addEventListener('click', function (e) {
       if (e.target.closest('[data-avis-ferme]')) { ecrireStock('cdh-avis-ferme', plusTard(60)); b.remove(); }
       else if (e.target.closest('[data-compte="avis"]')) ecrireStock('cdh-avis-ferme', plusTard(14));   // s'il annule, on ne le relance pas avant deux semaines
