@@ -3888,3 +3888,10 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 .rc-dispo .rc-legende { margin: 0 0 8px; }
 .rc-dispo .rc-ligne .rc-titre { white-space: normal; overflow: visible; }
 @media (min-width: 1001px) { :root .rc-sel { top: 172px; max-height: calc(100vh - 186px); } .rc-dispo .rc-ligne { grid-template-columns: minmax(0, 1fr) 23rem auto; } }
+
+/* Notes : étoile vide en contour, étoile pleine en couleur */
+.note-boutons button:not(.allumee), .avis-etoiles button:not(.allumee) { color: transparent; -webkit-text-stroke: 1.4px var(--muted); }
+.note-boutons button:not(.allumee):is(:hover, :focus-visible) { color: transparent; -webkit-text-stroke-color: var(--gold); }
+.etoiles { background-image: linear-gradient(90deg, var(--gold) var(--p, 0%), color-mix(in srgb, var(--muted) 40%, var(--bg)) var(--p, 0%)); }
+#fiche:focus { outline: 0; }
+#fiche .fiche-qte { display: inline-flex; align-items: center; gap: 12px; }

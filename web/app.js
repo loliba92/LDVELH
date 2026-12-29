@@ -1597,7 +1597,7 @@
     $('#fermer').addEventListener('click', () => dlg.close());
     $('#fiche-contenu').querySelectorAll('[data-autre]').forEach((el) =>
       el.addEventListener('click', () => { if (el.dataset.autre !== b.id) ouvrirFiche(el.dataset.autre); }));
-    if (!dlg.open) { RETOUR_FICHE = (document.activeElement && document.activeElement.dataset && document.activeElement.dataset.id) || ''; dlg.showModal(); }
+    if (!dlg.open) { RETOUR_FICHE = (document.activeElement && document.activeElement.dataset && document.activeElement.dataset.id) || ''; dlg.tabIndex = -1; dlg.showModal(); dlg.focus({ preventScroll: true }); }          // la fiche reçoit le focus, pas son premier bouton
     dlg.scrollTop = 0;
   }
 
