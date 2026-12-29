@@ -1,8 +1,8 @@
 {
  "date": "2026-12-29",
  "precedent": "2026-12-28",
- "nb_comparees": 1563,
- "nb_modifiees": 1166,
+ "nb_comparees": 1560,
+ "nb_modifiees": 1168,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -47,6 +47,21 @@
    "avant": 13.85,
    "apres": 16.55,
    "pct": 0.195,
+   "nature": "annonces",
+   "nb": 6,
+   "recalibre": false
+  },
+  {
+   "id": "9782070334162",
+   "isbn13": "9782070334162",
+   "titre": "La Dernière Invasion",
+   "serie": "Histoire",
+   "numero": "416",
+   "version": "V1",
+   "etat": "tres_bon",
+   "avant": 10.39,
+   "apres": 12.3,
+   "pct": 0.184,
    "nature": "annonces",
    "nb": 6,
    "recalibre": false
@@ -170,21 +185,6 @@
    "nature": "annonces",
    "nb": 43,
    "recalibre": false
-  },
-  {
-   "id": "9782070506774",
-   "isbn13": "9782070506774",
-   "titre": "L'Antre des Dragons",
-   "serie": "Quête du Graal",
-   "numero": "314",
-   "version": "V2",
-   "etat": "bon",
-   "avant": 5.08,
-   "apres": 5.61,
-   "pct": 0.104,
-   "nature": "annonces",
-   "nb": 23,
-   "recalibre": false
   }
  ],
  "baisses": [
@@ -204,12 +204,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 13,
+ "nb_grands_mouvements": 14,
  "modele": {
   "actif": false,
-  "n_paires": 342,
-  "gain": 0.008,
+  "n_paires": 344,
+  "gain": 0.011,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.0
+  "rapport_global": 0.999
  }
 }
