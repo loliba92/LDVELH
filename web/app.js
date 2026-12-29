@@ -134,8 +134,19 @@
     });
   }
   const chiffresHero = () => { $('#chiffres-hero').textContent = `${META.nb_versions} éditions · ${META.nb_livres} livres · ${META.nb_series} séries`; };
+  // Les dés de l'accueil : ils roulent, puis la fiche d'un livre pris au hasard s'ouvre
+  function brancherDes() {
+    const des = $('#des');
+    des.addEventListener('click', () => {
+      if (des.classList.contains('roule')) return;
+      const choix = DATA.filter((b) => b.couverture), b = choix[Math.floor(Math.random() * choix.length)];
+      des.classList.add('roule');
+      setTimeout(() => { des.classList.remove('roule'); ouvrirFiche(b.id); }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600);
+    });
+  }
   function initAccueil() {
     construireHero();
+    brancherDes();
     brancherParcours();
     brancherFiche();
     if (window.Compte && window.Compte.pret()) window.Compte.accueillir();
@@ -2672,7 +2683,7 @@
     // Tableau de bord « Butins et Annonces » : trois chiffres (pépites du Butin, annonces en ligne, ajouts sur 24 h), puis les accès ; l'analyse est pour le Zagor
     const f = (v) => (v == null ? '…' : Number(v).toLocaleString('fr-FR'));
     const evol = d.aj && d.aj[1] ? Math.round(100 * (d.aj[0] - d.aj[1]) / d.aj[1]) : null;
-    const evolTxt = evol == null ? (d.aj ? '' : 'en cours de calcul') : `<span class="tb-evol ${evol >= 0 ? 'tb-hausse' : 'tb-baisse'}">${evol >= 0 ? '▲' : '▼'} ${Math.abs(evol)}\u00a0%</span> · 24 h avant : ${d.aj[1]}`;
+    const evolTxt = evol == null ? (d.aj ? '' : 'en cours de calcul') : `<span class="tb-evol ${evol >= 0 ? 'tb-hausse' : 'tb-baisse'}">${evol >= 0 ? '▲' : '▼'} ${Math.abs(evol)}\u00a0%</span> <span class="nowrap">· 24 h avant : ${d.aj[1]}</span>`;
     // Zagor : la part des annonces sous notre estimation, le nombre entre parenthèses
     const partSous = niv3 && d.sous != null && d.v && d.v.total ? Math.round((100 * d.sous) / d.v.total) : null;
     const sousTxt = niv3 && d.sous != null
@@ -3315,21 +3326,21 @@
         corps = `<p class="gros">Gardez la trace de vos livres</p>
           <p class="texte">Avec un compte Google, gratuit :</p>
           <ul class="avantages"><li>Prix estimés</li><li>Scan des <span class="nowrap">codes-barres</span></li><li>Valeur de la collection</li><li>Doubles à vendre</li><li>Livres à trouver</li><li>Sur tous vos appareils</li></ul>
-          <p class="actions"><button type="button" class="bouton" data-compte="connecter">Se connecter avec Google</button></p>`;
+          <p class="actions"><button type="button" class="bouton" data-compte="connecter">Se connecter avec Google</button><a class="bouton bouton-clair voir-livres" href="etagere.html">Voir tous les livres</a></p>`;
       } else if (!n) {
         corps = `<p class="gros">Elle est encore vide</p>
           <p class="texte">Ajoutez vos livres, le guide calcule la valeur pour vous.</p>
-          <p class="actions"><a class="bouton" href="collection.html#scanner">Scanner</a><button type="button" class="bouton bouton-clair" data-parcours id="hero-parcours">Pas à pas</button></p>`;
+          <p class="actions"><a class="bouton" href="collection.html#scanner">Scanner</a><a class="bouton bouton-clair voir-livres" href="etagere.html">Voir tous les livres</a><button type="button" class="bouton bouton-clair" data-parcours id="hero-parcours">Pas à pas</button></p>`;
       } else {
         const couvs = Object.keys(COLL).map((id) => livreDe(id)).filter((b) => b && b.couverture).sort((x, y) => (valeurLigne(y, COLL[y.id]) || 0) - (valeurLigne(x, COLL[x.id]) || 0)).slice(0, 4);
-        const eventail = couvs.length ? `<div class="eventail" aria-hidden="true">${couvs.map((b, i) => `<img src="${esc(b.couverture_mini || b.couverture)}" alt="" style="--i:${i}" width="50" height="75">`).join('')}</div>` : '';
+        const rangee = couvs.length ? `<div class="couvs-av" aria-hidden="true">${couvs.map((b) => `<img src="${esc(b.couverture)}" alt="" width="120" height="180" loading="lazy">`).join('')}</div>` : '';
         const pct = Math.max(2, Math.round(100 * bl.lignes.length / (META.nb_versions || 1)));
-        corps = `<div class="coll-resume">${eventail}<div><p class="valeur"><span>Valeur estimée</span><b>${bl.total > 0 ? fmtE(bl.total) + flecheValeur(bl) : 'prix à venir'}</b></p>
-          <p class="texte petit">${n} livre${n > 1 ? 's' : ''} · ${bl.titres} titre${bl.titres > 1 ? 's' : ''}</p></div></div>
+        corps = `<dl class="feuille-av"><div><dt>Valeur estimée</dt><dd>${bl.total > 0 ? fmtE(bl.total) + flecheValeur(bl) : 'à venir'}</dd></div><div><dt>Livre${n > 1 ? 's' : ''}</dt><dd>${n}</dd></div><div><dt>Titre${bl.titres > 1 ? 's' : ''}</dt><dd>${bl.titres}</dd></div></dl>${rangee}
           <div class="coll-prog"><div class="prog-barre" role="img" aria-label="${bl.lignes.length} éditions sur ${META.nb_versions}"><i style="width:${pct}%"></i></div><span>${bl.lignes.length} édition${bl.lignes.length > 1 ? 's' : ''} sur ${META.nb_versions}</span></div>
-          <p class="actions"><a class="bouton" href="collection.html" id="hc-voir">Voir ma collection</a><button type="button" class="bouton bouton-clair" data-parcours id="hero-parcours">Pas à pas</button></p>`;
+          <p class="actions"><a class="bouton" href="collection.html" id="hc-voir">Voir ma collection</a><a class="bouton bouton-clair voir-livres" href="etagere.html">Voir tous les livres</a><button type="button" class="bouton bouton-clair" data-parcours id="hero-parcours">Pas à pas</button></p>`;
       }
       $('#hc-corps').innerHTML = corps;
+      $('#hc-sous').hidden = visiteurAccueil || !n;
     }
     if (!$('#collection')) return;      // l'accueil n'affiche que les pastilles ; la section est sur la page collection
     const visiteur = sansCompte();       // compte demandé et pas connecté : écran d'invitation à la place de l'outil
