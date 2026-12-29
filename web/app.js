@@ -801,7 +801,7 @@
           <span class="couv">${b.couverture
             ? `<img src="${esc(racine(b.couverture))}" alt="" width="88" height="124" loading="lazy" decoding="async" data-i="${esc((b.serie || '?').trim().charAt(0).toUpperCase())}">`
             : tuile(b)}</span>
-          <span class="infos"><span class="titre">${esc(b.titre)}</span><span class="meta" style="display:block">${esc(numero(b).trim())}<span class="ed"><b class="bv">${esc(b.version)}</b>${b.annee ? esc(String(b.annee)) : ''}</span></span></span>
+          <span class="infos"><span class="titre">${esc(b.titre)}</span><span class="meta" style="display:block"><span class="ed"><b class="bv">${esc(b.version)}</b>${[numero(b).trim(), b.annee].filter(Boolean).map((x) => `<span>${esc(String(x))}</span>`).join('')}</span></span></span>
         </button>
         ${window.Notes ? window.Notes.pastille(b.livre_id) : ''}
         ${voitAnnonces() ? `<button type="button" class="sel-case" data-sel-lot="${esc(b.id)}" aria-pressed="${SEL_LOT.has(b.id)}" aria-label="Ajouter au lot : ${esc(b.titre)}, édition ${esc(b.version)}" title="Ajouter au lot pour estimer un achat groupé"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>` : ''}

@@ -3724,3 +3724,5 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 }
 .fiche-precommande { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 :root .page .note-bas { margin-top: 26px; padding-top: 12px; font-size: var(--t-sm); line-height: 1.5; }
+:root .livre-carte .meta .ed { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+:root .livre-carte .meta .bv { margin-right: 0; }
