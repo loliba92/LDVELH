@@ -3339,3 +3339,21 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 @media (min-width: 701px) and (max-width: 1279px) { .menu > a:not(.menu-cafe) { padding-inline: 7px; } }
 @media (max-width: 700px) { #f-vue label { flex: 1 1 auto; } #f-vue span { padding-inline: 6px; white-space: nowrap; } #f-vue span::before { margin-right: .35em; } }
 @media (max-width: 700px) { .coll-nav button { display: flex; flex-flow: column nowrap; align-items: center; justify-content: center; gap: 2px; } .coll-nav button::before { margin: 0; } .coll-nav .coll-nb { flex-basis: auto; line-height: 1.1; } }
+
+/* Étagère : jaquettes de même taille, alignées en haut et en bas (l'image entière reste dans la fiche) */
+.rayon .livre-carte .couv img { object-fit: cover; }
+.rayon .livre-carte { border-bottom: 0; }
+.livre-carte.possede-oui .couv img, .livre-carte.possede-oui .couv .jaq-vide { outline: 0; }
+.livre-carte:has(.sel-case) .couv::after { content: none; }
+.etats-carte { gap: 0; left: 0; right: 0; }
+.etats-carte button + button { border-left: 0; }
+.sel-case { width: 26px; height: 26px; border: 1.5px solid #fff; background: rgba(0, 0, 0, .4); }
+.sel-case::after { content: ""; position: absolute; inset: -9px; }
+.note-pastille, .livre-carte:hover .note-pastille, .livre-carte:focus-within .note-pastille, .note-pastille[aria-expanded="true"] { top: 6px; right: 6px; min-height: 26px; background: rgba(0, 0, 0, .62); color: #fff; opacity: 1; }
+/* Au doigt : C, BE et TBE sous la jaquette, qui reste dégagée */
+@media not all and (hover: hover) and (pointer: fine) {
+  .rayon .livre-carte .couv { margin-bottom: 44px; }
+  .etats-carte { top: 163.5cqw; }
+}
+@media (max-width: 700px) { .barre-bas a, .barre-bas button { font-size: .64rem; white-space: nowrap; } }
+.livre-carte.vendre-oui.possede-oui .couv :is(img, .jaq-vide), .livre-carte.trouver-oui .couv :is(img, .jaq-vide) { outline: 0; }
