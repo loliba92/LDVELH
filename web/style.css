@@ -3200,3 +3200,116 @@ body:not([data-page="accueil"]):not(.page-collection) .haut::after { content: ""
 .banniere.avec-mur { background: var(--ciel); }
 .banniere.avec-mur::before { background: linear-gradient(90deg, var(--ciel) 0, var(--ciel) 46%, color-mix(in srgb, var(--ciel) 20%, transparent) 100%); }
 @media (max-width: 700px) { .banniere.avec-mur::before { background: color-mix(in srgb, var(--ciel) 92%, transparent); } }
+
+/* Icônes au trait : une seule couleur, celle du texte du bouton ou du lien */
+:root {
+  --i-loupe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E");
+  --i-livres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V6h4v14M8 20V3h4v17M12.5 8l3.8-1 3.6 12.5-3.8 1zM3 20.5h10'/%3E%3C/svg%3E");
+  --i-signet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-6-4.5L6 21z'/%3E%3C/svg%3E");
+  --i-jauge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17a8 8 0 1 1 16 0M12 17l4-5'/%3E%3C/svg%3E");
+  --i-filtre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16l-6 7.5V19l-4 2v-8.5z'/%3E%3C/svg%3E");
+  --i-grille: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h6.5v7H4zM13.5 4H20v7h-6.5zM4 14h6.5v6H4zM13.5 14H20v6h-6.5z'/%3E%3C/svg%3E");
+  --i-liste: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1'/%3E%3C/svg%3E");
+  --i-pile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3 9 5-9 5-9-5zM3 13l9 5 9-5'/%3E%3C/svg%3E");
+  --i-scan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9v6M12 9v6M16 9v6'/%3E%3C/svg%3E");
+  --i-pas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l1.5 1.5L8 5M4 12.5 5.5 14 8 11.5M4 19l1.5 1.5L8 18M11.5 6.5H20M11.5 13H20M11.5 19.5H20'/%3E%3C/svg%3E");
+  --i-gemme: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12l4 6-10 12L2 9zM2 9h20'/%3E%3C/svg%3E");
+  --i-etiquette: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3h8l10 10-8 8L3 11zM7.5 7.5h.01'/%3E%3C/svg%3E");
+  --i-barres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20v-7M12 20V5M19 20v-10M3 20.5h18'/%3E%3C/svg%3E");
+  --i-cle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='15' r='4.5'/%3E%3Cpath d='M11.5 11.5 20 3M16.5 6.5l3 3'/%3E%3C/svg%3E");
+  --i-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  --i-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --i-croix: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E");
+  --i-bas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10.5l5 5 5-5M4 20h16'/%3E%3C/svg%3E");
+  --i-copie: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8h12v13H8zM16 8V3H4v13h4'/%3E%3C/svg%3E");
+  --i-partage: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='12' r='2.5'/%3E%3Ccircle cx='17.5' cy='5.5' r='2.5'/%3E%3Ccircle cx='17.5' cy='18.5' r='2.5'/%3E%3Cpath d='m8.2 10.8 7-4M8.2 13.2l7 4'/%3E%3C/svg%3E");
+  --i-envoi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 3 3 10.5l7 3 3 7zM10 13.5 21 3'/%3E%3C/svg%3E");
+  --i-corbeille: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6'/%3E%3C/svg%3E");
+  --i-fichier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l5 5v13H6zM14 3v5h5'/%3E%3C/svg%3E");
+  --i-retour: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5'/%3E%3C/svg%3E");
+}
+.menu > a[href$="#recherche"]::before,
+#onglet-etagere::before,
+.menu > a[href$="collection.html"]::before,
+#hc-voir::before,
+.hero-recherche button[type="submit"]::before,
+#onglet-cote::before,
+a.bouton[href*="#fiche="]::before,
+#titre-selecteur::before,
+#cf-resume::before,
+input[name="vue"][value="etagere"] + span::before,
+input[name="vue"][value="liste"] + span::before,
+input[name="vue"][value="groupe"] + span::before,
+a.bouton[href$="#scanner"]::before,
+.bouton[data-parcours]::before,
+a.bouton[href$="#pepites"]::before,
+a.bouton[href$="#recues"]::before,
+a.bouton[href$="#analyse"]::before,
+.bouton[data-compte="connecter"]::before,
+#imp-go::before,
+#aj-envoyer::before,
+#aj-lancer::before,
+#lot-valider::before,
+.bouton[data-lien="ajouter"]::before,
+#aj-verifier::before,
+#rv-envoyer::before,
+#rv-tout-confirmer::before,
+.corr-go::before,
+.bouton[data-choix="fusionner"]::before,
+#exp-json::before,
+#exp-csv::before,
+.bouton[for="imp-fichier"]::before,
+#pa-json::before,
+#pa-csv::before,
+#rv-csv::before,
+#aj-telecharger::before,
+.bouton[data-carte-enregistrer]::before,
+#aj-copier::before,
+.bouton[data-carte-copier]::before,
+.bouton[data-annonce-copier]::before,
+.bouton[data-carte-partager]::before,
+a.bouton[href*="facebook.com/sharer"]:not(:has(svg))::before,
+.pep-partager::before,
+.contact-mail a.bouton::before,
+form .bouton[type="submit"]:not(.hero-recherche .bouton)::before,
+#coll-vider::before,
+#corriger-suppr::before,
+:is(#an-fermer, #rd-fermer, #imp-fermer, #lot-fermer, #scan-fermer, [data-carte-fermer], [data-annonce-fermer], [data-fermer].bouton-clair)::before,
+#reinit::before,
+#cf-raz::before,
+.bouton[data-compte="sync"]::before,
+#hors-reset::before,
+#lot-repartir::before,
+.bouton[data-restaurer]::before { content: ""; display: inline-block; flex: none; width: 1.1em; height: 1.1em; margin-right: .5em; background: currentColor; vertical-align: -.18em; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.menu > a[href$="#recherche"], #onglet-etagere { --i: var(--i-livres); }
+.menu > a[href$="collection.html"], #hc-voir { --i: var(--i-signet); }
+.hero-recherche button[type="submit"] { --i: var(--i-loupe); }
+#onglet-cote, a.bouton[href*="#fiche="] { --i: var(--i-jauge); }
+#titre-selecteur, #cf-resume { --i: var(--i-filtre); }
+input[name="vue"][value="etagere"] + span { --i: var(--i-grille); }
+input[name="vue"][value="liste"] + span { --i: var(--i-liste); }
+input[name="vue"][value="groupe"] + span { --i: var(--i-pile); }
+a.bouton[href$="#scanner"] { --i: var(--i-scan); }
+.bouton[data-parcours] { --i: var(--i-pas); }
+a.bouton[href$="#pepites"] { --i: var(--i-gemme); }
+a.bouton[href$="#recues"] { --i: var(--i-etiquette); }
+a.bouton[href$="#analyse"] { --i: var(--i-barres); }
+.bouton[data-compte="connecter"] { --i: var(--i-cle); }
+#imp-go, #aj-envoyer, #aj-lancer, #lot-valider, .bouton[data-lien="ajouter"] { --i: var(--i-plus); }
+#aj-verifier, #rv-envoyer, #rv-tout-confirmer, .corr-go, .bouton[data-choix="fusionner"] { --i: var(--i-coche); }
+#exp-json, #exp-csv, .bouton[for="imp-fichier"] { --i: var(--i-fichier); }
+#pa-json, #pa-csv, #rv-csv, #aj-telecharger, .bouton[data-carte-enregistrer] { --i: var(--i-bas); }
+#aj-copier, .bouton[data-carte-copier], .bouton[data-annonce-copier] { --i: var(--i-copie); }
+.bouton[data-carte-partager], a.bouton[href*="facebook.com/sharer"]:not(:has(svg)), .pep-partager { --i: var(--i-partage); }
+.contact-mail a.bouton, form .bouton[type="submit"]:not(.hero-recherche .bouton) { --i: var(--i-envoi); }
+#coll-vider, #corriger-suppr { --i: var(--i-corbeille); }
+:is(#an-fermer, #rd-fermer, #imp-fermer, #lot-fermer, #scan-fermer, [data-carte-fermer], [data-annonce-fermer], [data-fermer].bouton-clair), #reinit, #cf-raz { --i: var(--i-croix); }
+.bouton[data-compte="sync"], #hors-reset, #lot-repartir, .bouton[data-restaurer] { --i: var(--i-retour); }
+@media (min-width: 701px) {
+  .menu > a:not([hidden]) { display: inline-flex; align-items: center; gap: 6px; }
+  .menu > a[href]::before { margin-right: 0; }
+  .menu > a svg { flex: none; }
+  .menu .menu-theme, .menu a.menu-cafe { height: 38px; }
+}
+@media (min-width: 701px) and (max-width: 1279px) { .menu > a:not(.menu-cafe) { padding-inline: 7px; } }
+@media (max-width: 700px) { #f-vue label { flex: 1 1 auto; } #f-vue span { padding-inline: 6px; white-space: nowrap; } #f-vue span::before { margin-right: .35em; } }
