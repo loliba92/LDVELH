@@ -1429,13 +1429,14 @@
     lignes.forEach(({ b, c }) => { const q = zoneDe(b); if (q == null) { hors += c.qte; return; } cases[q].n += c.qte; cases[q].v += valeurLigne(b, c) || 0; });
     return { cases, hors };
   }
+  const LIEN_DAMIER = '<a class="damier-aide" href="aide.html#q-damier">Comment la lire ?</a>';
   function damierDiscret(bl) {
     const z = compterZones(bl.lignes);
-    return `<a class="damier-mini" href="collection.html#analyse" title="Voir la carte de ma collection"><span class="dm-grille">${ORDRE_ZONES.map((q, i) => `<b class="dz${i + 1}"><span class="sr-only">${ZONES_FICHE[q][1]} : </span>${z ? z.cases[q].n : '…'}</b>`).join('')}</span><small>En haut, les plus chers.<br>À gauche, les plus rares.</small></a>`;
+    return `<div class="damier-mini"><a class="dm-grille" href="collection.html#analyse" title="Voir la carte de ma collection">${ORDRE_ZONES.map((q, i) => `<b class="dz${i + 1}"><span class="sr-only">${ZONES_FICHE[q][1]} : </span>${z ? z.cases[q].n : '…'}</b>`).join('')}</a><div><small>En haut, les plus chers.<br>À gauche, les plus rares.</small>${LIEN_DAMIER}</div></div>`;
   }
   function damierComplet(bl) {
     const z = compterZones(bl.lignes);
-    return `<section class="damier" aria-labelledby="titre-damier"><h3 id="titre-damier">La carte de ma collection</h3>
+    return `<section class="damier" aria-labelledby="titre-damier"><div class="damier-tete"><h3 id="titre-damier">La carte de ma collection</h3>${LIEN_DAMIER}</div>
       <div class="damier-cadre"><div class="damier-y" aria-hidden="true"><span>Cher</span><span>Bon marché</span></div>
         ${ORDRE_ZONES.map((q, i) => `<div class="dz${i + 1}"><b>${z ? z.cases[q].n : '…'}</b><strong>${ZONES_FICHE[q][1]}</strong><span class="sr-only">${ZONES_FICHE[q][2]}</span><span>${z ? fmtE(z.cases[q].v) : '…'}</span></div>`).join('')}
         <div class="damier-x" aria-hidden="true"><span>Peu d'annonces</span><span>Beaucoup d'annonces</span></div></div>
