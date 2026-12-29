@@ -659,7 +659,7 @@ LE_PROJET = f'''<p class="surtitre">À propos du guide</p>
   <li><strong>Prix :</strong> voir « Comment les prix sont estimés » ci-dessus.</li>
   <li><strong>Rareté :</strong> le nombre de tirages de chaque édition Gallimard, compilé par Thomtom d'après le site exlibris.to, et la part des collections qui possèdent le livre (collection-ldvelh.fr). C'est une information : elle n'entre pas dans la cote.</li>
   <li><strong>Jaquettes :</strong> © leurs éditeurs, reproduites à titre d'illustration.</li>
-  <li><strong>Polices :</strong> Cormorant Garamond et Source Sans 3, sous licence SIL Open Font 1.1, hébergées avec le site.</li>
+  <li><strong>Polices :</strong> EB Garamond et Libre Franklin (Cormorant Garamond et Source Sans 3 pour les images et les PDF), sous licence SIL Open Font 1.1, hébergées avec le site.</li>
 </ul>
 
 <h2>Ce que le guide ne fait pas</h2>
@@ -794,7 +794,7 @@ MENTIONS = f'''<p class="surtitre">Informations légales</p>
   <li><strong>Jaquettes</strong> : © leurs éditeurs, reproduites à titre d'illustration d'un guide non commercial. Un ayant droit qui souhaiterait le retrait d'une image peut le demander par le contact ci-dessus.</li>
   <li><strong>Données bibliographiques</strong> : catalogue général de la Bibliothèque nationale de France.</li>
   <li><strong>Illustrations de l'accueil</strong> : images générées par intelligence artificielle pour le guide, choisies par l'éditeur.</li>
-  <li><strong>Polices</strong> : Cormorant Garamond (© The Cormorant Project Authors) et Source Sans 3 (© Adobe), licence SIL Open Font 1.1.</li>
+  <li><strong>Polices</strong> : EB Garamond (© The EB Garamond Project Authors), Libre Franklin (© The Libre Franklin Project Authors), Cormorant Garamond (© The Cormorant Project Authors) et Source Sans 3 (© Adobe), licence SIL Open Font 1.1.</li>
 </ul>
 
 <h2>Responsabilité</h2>
