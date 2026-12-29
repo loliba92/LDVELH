@@ -854,11 +854,11 @@ def page_collection(index_html):
 </div>
 
 <div class="banniere" role="region" aria-labelledby="titre-page">
-  <div class="cadre banniere-in">
+  <div class="cadre tete-page"><div>
     <p class="surtitre">Vos livres</p>
     <h1 id="titre-page">Ma collection</h1>
     <p class="chapeau">Vos livres, leur état et leur évolution. Tout reste dans votre navigateur.</p>
-  </div>
+  </div>{pages_livres.eventail("collection")}</div>
 </div>
 
 <main id="main" class="cadre contenu-collection">

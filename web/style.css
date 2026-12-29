@@ -3690,3 +3690,6 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 @media (min-width: 1001px) { :root .hero h1.titre-marque { font-size: 3.9rem; } }
 @media (min-width: 701px) and (max-width: 1000px) { :root .hero h1.titre-marque { font-size: 6vw; } }
 @media (max-width: 380px) { :root .marque-nom { font-size: 1rem; } :root .bandeau .marque { gap: 6px; } }
+
+:root .banniere { display: block; padding: 0; border-bottom: 0; background: none; overflow: visible; }
+:root .banniere .tete-page { --teinte: var(--ciel); }
