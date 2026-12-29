@@ -1,4 +1,6 @@
 Polices auto-hébergées (sous-ensemble latin), obtenues depuis Google Fonts.
+- EB Garamond — © The EB Garamond Project Authors — SIL Open Font License 1.1
+- Libre Franklin — © The Libre Franklin Project Authors — SIL Open Font License 1.1
 - Cormorant Garamond — © The Cormorant Project Authors — SIL Open Font License 1.1
 - Source Sans 3 — © Adobe — SIL Open Font License 1.1
 Texte de la licence : https://openfontlicense.org

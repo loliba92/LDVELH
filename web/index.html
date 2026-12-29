@@ -15,23 +15,20 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La Cote du Héros : le guide de cote des livres dont vous êtes le héros, sur téléphone">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cote du Héros">
-<link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-<link rel="stylesheet" href="style.css?v=419">
-<script>
-  // Haut de page : une des six illustrations, la même toute la journée
-  document.documentElement.dataset.accueil = 1 + Math.floor(Date.now() / 86400000) % 6;
-</script>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css?v=420">
 </head>
 <body data-page="accueil">
 <a class="evitement" href="#main">Aller au contenu</a>
@@ -60,10 +57,12 @@
 
 <div class="cadre"><section id="rv-maj" aria-label="Mises à jour automatiques du site" hidden></section></div>
 
+<p class="bande bande-titre">GUIDE DE COTE DES LIVRES DONT <b>VOUS</b> ÊTES LE HÉROS</p>
+<p class="bande bande-compte"><span id="chiffres-hero"></span></p>
+
 <section class="hero" id="haut" aria-label="Présentation du guide">
   <div class="cadre hero-in">
     <div class="hero-texte">
-      <p class="surtitre">Guide de cote · livres dont vous êtes le héros</p>
       <h1><span>La Cote du Héros</span></h1>
       <p class="chapeau" id="hero-chapeau">Retrouvez la cote de chaque édition des livres-jeux.</p>
       <form class="hero-recherche" id="hero-recherche" role="search">
@@ -71,9 +70,8 @@
         <input type="search" id="h-q" placeholder="Titre, auteur ou ISBN" autocomplete="off" enterkeyhint="search">
         <button type="submit" class="bouton">Chercher</button>
       </form>
-      <p class="hero-compte"><span id="chiffres-hero"></span></p>
     </div>
-    <div class="hero-visuel" aria-hidden="true"></div>
+    <div class="hero-visuel" aria-hidden="true"><img src="covers/medium/9782070332526.webp" alt="" width="600" height="981"><img src="covers/medium/9782070332687.webp" alt="" width="600" height="981"><img src="covers/medium/9782070332939.webp" alt="" width="600" height="981"></div>
   </div>
 </section>
 
@@ -307,6 +305,6 @@
 <script src="cloud.js"></script>
 <script src="scan.js"></script>
 <script src="compte.js"></script>
-<script src="app.js?v=470"></script>
+<script src="app.js?v=471"></script>
 </body>
 </html>

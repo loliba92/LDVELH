@@ -6,6 +6,23 @@ Spécification établie avec les compétences `aesthetic-literacy` et `aesthetic
 - *Pourquoi* : un guide de cote est un objet de bibliophile (catalogue, fichier de bibliothèque) ; le public est nostalgique des lectures des années 80 et 90. L'ambiance habille, elle ne gêne pas la lecture des prix.
 - *Conflit résolu* (palette) : Dark Academia l'emporte (sépia, bordeaux, laiton). Storybook Gothic ne fournit que la forme du sceau, pas ses tons bijou ni sa typographie gothique.
 
+## Habillage en vigueur : « Couverture Folio »
+
+Inspiré des couvertures Folio Junior : fond blanc, filets noirs, bandeaux pastel, titres serrés, vraies jaquettes entières. Cette section prévaut sur les sections 1 à 4, gardées pour mémoire.
+
+| Rôle | Variable | Jour | Nuit |
+|---|---|---|---|
+| Fond | `--bg` | `#ffffff` | `#000000` |
+| Texte | `--text` | `#1b1b1b` | `#f4f4f2` |
+| Action, prix | `--accent` | `#c8202f` | `#ff6b6e` |
+| Bandeaux | `--menthe`, `--rose`, `--ciel`, `--paille` | pastels | teintes profondes |
+| Hausse, baisse, réserve | `--vert-t`, `--rouge-t`, `--ambre-t` | foncés | clairs |
+
+- **Typographie** : titres en *EB Garamond*, interface en *Libre Franklin* (`web/fonts/`, licence OFL). Pas de petites capitales espacées.
+- **Formes** : angles droits, aucune ombre portée ; les ronds restent ronds (pastilles d'état, fermeture, sceau).
+- **Jour et nuit** : `web/theme.js` pose `data-theme` sur la page : le choix du visiteur, sinon le réglage de l'appareil.
+- **Règle** : une couleur nouvelle passe par une variable, définie pour le jour et pour la nuit.
+
 ## 1. Jetons
 
 | Rôle | Clair | Sombre |
