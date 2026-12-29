@@ -3723,3 +3723,4 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
   :root .fiche-haut > div:last-child > .note-livre { order: 6; gap: 0; margin: 10px 0 0; }
 }
 .fiche-precommande { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+:root .page .note-bas { margin-top: 26px; padding-top: 12px; font-size: var(--t-sm); line-height: 1.5; }
