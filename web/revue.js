@@ -1497,7 +1497,18 @@
     if (sansRc) sansRc.addEventListener('change', () => { limite = 60; dessinerRecues(); });
     [pepRc, bonRc, serieRc, editionRc, editeurRc, etatfRc, aberrRc].forEach((el) => { if (el) el.addEventListener('change', () => { limite = 60; dessinerRecues(); }); });
     [pminRc, pmaxRc].forEach((el) => { if (el) el.addEventListener('input', planifierRc); });
+    // Préréglage en cours : bouton rempli, phrase d'explication ; tout autre filtre touché le relâche
+    let presetActif = '';
+    const txtPreset = $('#rc-preset-txt');
+    const marquerPreset = (nom, texte) => {
+      presetActif = nom;
+      document.querySelectorAll('#rc-presets [data-preset]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.preset === nom)));
+      if (txtPreset) { txtPreset.textContent = texte || ''; txtPreset.hidden = !texte; }
+    };
+    document.querySelectorAll('#rc-acc input, #rc-acc select').forEach((el) => ['input', 'change'].forEach((t) => el.addEventListener(t, () => marquerPreset(''))));
+    boutonsQuand.forEach((x) => x.addEventListener('click', () => marquerPreset('')));
     const razFiltres = () => {
+      marquerPreset('');
       [trouverRc, pepRc, bonRc, sansRc, verifRc].forEach((el) => { if (el) el.checked = false; });
       if (aberrRc) aberrRc.checked = false;
       source.value = 'tout'; verdict.value = 'tout';
@@ -1513,11 +1524,11 @@
       chasse: ['pépites et annonces moins chères que le site, les plus récentes d\'abord.', () => { bonRc.checked = true; triRc.value = 'recent'; }],
       veille: ['annonces arrivées aujourd\'hui, les plus récentes d\'abord.', () => { periode = 'auj'; boutonsQuand.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.quand === 'auj'))); triRc.value = 'recent'; }],
     };
-    const txtPreset = $('#rc-preset-txt');
     document.querySelectorAll('#rc-presets [data-preset]').forEach((b) => b.addEventListener('click', () => {
       const p = PRESETS[b.dataset.preset]; if (!p) return;
-      razFiltres(); p[1]();
-      if (txtPreset) { txtPreset.textContent = `${b.textContent} : ${p[0]}`; txtPreset.hidden = false; }
+      const relache = presetActif === b.dataset.preset;          // un second appui revient à toutes les annonces
+      razFiltres();
+      if (!relache) { p[1](); marquerPreset(b.dataset.preset, `${b.textContent} : ${p[0]}`); }
       dessinerRecues();
     }));
     // « Sans réserve » et « À vérifier » s'excluent

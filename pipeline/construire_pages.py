@@ -181,18 +181,12 @@ INDICE_PANNEAU = '''<div class="rv-pane" id="pane-indice" role="tabpanel" hidden
   <div id="ind-liste"></div>
 </div>'''
 RECUES_PANNEAU = '''<div class="rv-pane" id="pane-recues" role="tabpanel" hidden>
-  <p class="chapeau">Voici les annonces captées par le site, toutes origines confondues. <strong>La Cote du Héros n'est affiliée à aucun site de vente</strong> : nous restons neutres.</p>
   <div class="disposition rc-dispo">
     <aside class="selecteur rc-sel" aria-label="Filtrer les annonces">
       <details class="rc-acc" id="rc-acc" open>
         <summary class="selecteur-tete"><span class="rc-sel-titre">Filtrer les annonces</span></summary>
         <div class="formulaire">
           <div class="champ rc-recherche"><label for="rc-q">Chercher un livre</label><input type="search" id="rc-q" autocomplete="off" placeholder="un mot du titre"></div>
-          <div class="champ rc-presets" id="rc-presets" role="group" aria-label="Préréglages">
-            <span class="etiquette">Préréglages</span>
-            <div class="rc-deux"><button type="button" data-preset="chasse">Chasse</button><button type="button" data-preset="veille">Veille</button></div>
-            <p class="sous rc-preset-txt" id="rc-preset-txt" hidden></p>
-          </div>
           <div class="champ"><label for="rc-source">Origine</label><select id="rc-source">
           <option value="tout">Toutes</option>
           <option value="ebay">eBay</option>
@@ -240,6 +234,11 @@ RECUES_PANNEAU = '''<div class="rv-pane" id="pane-recues" role="tabpanel" hidden
       </details>
     </aside>
     <div class="contenu">
+      <div class="rc-presets" id="rc-presets" role="group" aria-label="Préréglages">
+        <span class="etiquette">Préréglages</span>
+        <div class="rc-seg"><button type="button" data-preset="chasse" aria-pressed="false">Chasse</button><button type="button" data-preset="veille" aria-pressed="false">Veille</button></div>
+      </div>
+      <p class="sous rc-preset-txt" id="rc-preset-txt" hidden></p>
       <p class="sous" id="rc-etat" role="status" aria-live="polite"></p>
       <div class="outils">
         <div class="rc-seg" id="rc-quand" role="group" aria-label="Annonces reçues"><button type="button" data-quand="auj" aria-pressed="false">Aujourd'hui</button><button type="button" data-quand="sem" aria-pressed="false">Cette semaine</button><button type="button" data-quand="tout" aria-pressed="true">Toutes</button></div>
