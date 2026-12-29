@@ -3883,7 +3883,7 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 .rc-presets { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
 .rc-presets .etiquette { margin: 0; color: var(--muted); font: 600 var(--t-sm) var(--f-ui); }
 .rc-presets .rc-seg button { min-width: 7rem; }
-@media (max-width: 1000px) { .rc-presets .rc-seg { flex: 1; width: auto; } .rc-presets .rc-seg button { flex: 1; min-width: 0; } }
+@media (max-width: 1000px) { .rc-presets .rc-seg { flex: 1; width: auto; } .rc-presets .rc-seg button { flex: 1 1 auto; min-width: 0; padding: 4px 6px; white-space: nowrap; } }
 /* Téléphone : jaquette entière, un peu réduite, dans toutes les cartes */
 @media (max-width: 640px) {
   :root .rayon .livre-carte .couv { background: var(--surface-2); }
