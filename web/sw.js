@@ -1,7 +1,7 @@
 /* Service worker de La Cote du Héros : l'application s'ouvre sans réseau.
    - pages, scripts, styles, données : réseau d'abord (toujours la version à jour), copie locale en secours ;
    - jaquettes, polices, icônes : copie locale d'abord (elles ne changent pas). */
-const VERSION = 'cdh-v535';
+const VERSION = 'cdh-v536';
 const COEUR = ['./', 'index.html', 'etagere.html', 'app.js', 'theme.js', 'notes.js', 'plus.js', 'installer.js', 'pages.js', 'collection.html', 'le-projet.html', 'confidentialite.html', 'mentions-legales.html', 'evolutions.html', 'style.css', 'manifest.webmanifest', 'data/versions.json', 'data/meta.json', 'data/mouvements.json',
   'fonts/archivo.woff2', 'fonts/libre-franklin.woff2', 'fonts/fraunces-700.woff2', 'fonts/archivo-menu.woff2',
   'icons/icon-192.png', 'icons/apple-touch-icon.png', 'favicon-32.png'];

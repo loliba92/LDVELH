@@ -2863,7 +2863,7 @@
   function htmlAVendre(bl) {
     const lignes = bl.lignes.filter((x) => x.c.vendre);
     if (!lignes.length) return '';
-    return `<h3 id="titre-a-vendre">À vendre <span class="sous">(${lignes.length})</span></h3>
+    return `<h3 id="titre-a-vendre">À vendre <span class="sous">(${lignes.reduce((t, x) => t + x.c.qte, 0)})</span></h3>
       <p class="sous">Livres à sortir de votre collection, comptés dans le total jusqu'à la vente.</p>
       ${(() => {
         if (!voitAnnonces()) return '';
@@ -3304,7 +3304,7 @@
       $('#nb-cherche-seg').textContent = nbS ? `(${nbS})` : '';
     }
     if ($('#seg-vendre')) {
-      const nbV = Object.keys(COLL).filter((id) => COLL[id].vendre && livreDe(id)).length;
+      const nbV = Object.keys(COLL).filter((id) => COLL[id].vendre && livreDe(id)).reduce((t, id) => t + (COLL[id].qte || 1), 0);
       $('#seg-vendre').hidden = !nbV && !S.avendre && !Object.keys(COLL).length;      // visible dès qu'on possède un livre : on peut y arriver sans rien y avoir mis
       $('#nb-vendre-seg').textContent = nbV ? `(${nbV})` : '';
     }
