@@ -3426,3 +3426,31 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 :root :is(.compte-liste, .compte-menu, .compte-feuille) :is(.bouton-lien, .bouton-clair, button, a) { text-decoration: none; }
 :root .selecteur-tete { background: none; }
 [data-theme="nuit"] .serie-bande { background: color-mix(in srgb, var(--serie, #dededa) 48%, #000); }
+
+/* Accueil : blocs réguliers, tout aligné à gauche, accès en lignes à toucher */
+.rang { gap: 34px; }
+.rang > div:empty { display: none; }
+:root .rang :is(.carte, .tb-carte):not(.carte-ajouts) { margin: 0; padding: 18px 0 0; }
+:root .rang .carte > header h2, :root .rang .tb-titre { margin: 0 0 14px; font: 700 1.6rem/1.15 var(--f-display); letter-spacing: -.02em; color: var(--text); }
+:root .tb-chiffre b, :root .carte .valeur b { font: 700 2.1rem/1.05 var(--f-display); font-variant-numeric: lining-nums; }
+:root .tb-chiffre span { font-size: var(--t-base); }
+:root .bouton-clair { text-decoration-thickness: 2px; text-underline-offset: 6px; }
+:root .rang :is(.actions, .tb-liens) { display: grid; gap: 0; margin: 18px 0 0; padding: 0; min-width: 0; border-top: 1px solid var(--line); }
+:root .rang :is(.actions, .tb-liens) .bouton { display: flex; justify-content: flex-start; width: 100%; min-height: 50px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: 600 1rem var(--f-ui); text-align: left; text-decoration: none; }
+:root .rang :is(.actions, .tb-liens) .bouton::after { content: "›"; content: "›" / ""; margin-left: auto; color: var(--accent); font: 400 1.6rem/1 var(--f-ui); }
+:root .rang :is(.actions, .tb-liens) .bouton:hover { color: var(--accent); }
+@media (min-width: 701px) {
+  :root .rang :is(.actions, .tb-liens) { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); column-gap: 28px; }
+  :root .tb-carte { display: block; }
+}
+:root .tb-chiffres { gap: 20px 28px; }
+:root .tb-chiffre, :root .tb-chiffre + .tb-chiffre { padding: 0; border: 0; }
+:root .tb-donut { display: none; }          /* mêmes chiffres que les barres */
+:root .tb-barres { grid-column: 1 / -1; grid-row: auto; order: 1; padding: 0; margin: 0; gap: 7px; font-size: var(--t-sm); }
+:root .tb-barres li { grid-template-columns: 6.6rem minmax(0, 1fr) 3rem; }
+:root .rang .carte-ajouts { border-top: 1px solid var(--text); padding-top: 18px; }
+:root .rang #pa-titre { margin: 0 0 14px; font: 700 1.6rem/1.15 var(--f-display); letter-spacing: -.02em; color: var(--text); }
+:root .rang :is(.actions, .tb-liens) .bouton[data-compte] { justify-content: center; border: 0; background: var(--accent); color: var(--on-accent); }
+:root .rang :is(.actions, .tb-liens) .bouton[data-compte]::after { content: none; }
+@media (max-width: 700px) { :root .rang :is(.actions, .tb-liens) .bouton:last-child { border-bottom: 0; } }
+@media (max-width: 600px) { :root .tb-ajouts { grid-row: auto; } }
