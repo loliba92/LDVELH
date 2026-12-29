@@ -316,15 +316,32 @@
 
   /* ---------- Calculs ---------- */
   const libTranche = (mini, maxi) => (mini !== '' && maxi !== '' ? `${fmtN(+mini)} à ${fmtN(+maxi)} €` : (mini !== '' ? `à partir de ${fmtN(+mini)} €` : `moins de ${fmtN(+maxi)} €`));
+  // Recherche de l'accueil et de l'étagère : ISBN à 13 ou 10 chiffres, avec ou sans tirets, sinon tous les mots, dans n'importe quel ordre
+  function correspond(saisie) {
+    const q = norm(saisie).trim();
+    if (!q) return () => true;
+    const isbn = versIsbn13(saisie);
+    if (isbn) return (b) => b.isbn13 === isbn;
+    const debut = q.replace(/[\s-]/g, '');
+    if (/^\d{5,}$/.test(debut)) return (b) => (b.isbn13 || '').includes(debut);      // ISBN en cours de saisie
+    const mots = q.replace(/(^|\s)n\s*°\s*(?=\d)/g, ' ').split(/\s+/).filter((m) => /[a-z0-9]/.test(m));
+    if (!mots.length) return (b) => b._txt.includes(q);
+    const tests = mots.map((m) => {
+      if (!/^\d{1,4}$/.test(m)) return (b) => b._txt.includes(m);
+      const nombre = new RegExp('(^|[^a-z0-9])' + m);                                     // un nombre court se lit en début de mot, jamais au milieu d'un ISBN
+      return (b) => String(b.numero || '').startsWith(m) || nombre.test(b._txt);
+    });
+    return (b) => tests.every((f) => f(b));
+  }
   function filtrer(avecPrix = true) {
-    const q = norm(S.q.trim());
+    const trouve = correspond(S.q);
     const k = etatDe(S.h).k;
     const pmin = avecPrix && S.pmin !== '' && !cotesMasquees() ? +S.pmin : null;
     const pmax = avecPrix && S.pmax !== '' && !cotesMasquees() ? +S.pmax : null;
     const amin = S.amin ? +S.amin : null;
     const amax = S.amax ? +S.amax : null;
     return DATA.filter((b) =>
-      (!q || b._txt.includes(q)) && (!S.serie || b.serie === S.serie) && S.versions.has(b.version) &&
+      trouve(b) && (!S.serie || b.serie === S.serie) && S.versions.has(b.version) &&
       (!S.ed || (b.editeur || 'Non renseigné') === S.ed) &&
       (amin === null || (b.annee && b.annee >= amin)) && (amax === null || (b.annee && b.annee <= amax)) &&
       (!S.vente || b.en_vente === 1) && (!S.incoh || !estNiveau3() || incoherence(b)) && (!S.hors || !estNiveau3() || horsMarche(b)) && (!S.archive || !estNiveau3() || estSansRevision(b)) && (!S.mine || COLL[b.id]) && (!S.cherche || (SOUH[b.id] && !COLL[b.id])) && (!S.avendre || (COLL[b.id] && COLL[b.id].vendre)) &&
@@ -2118,7 +2135,7 @@
   }
 
   // Éventail de quelques couvertures de la collection (tirées au hasard), anneau des titres par série, série la plus proche d'être complète
-  const COULEURS_ANNEAU = ['#d9b45f', '#7f9fc4', '#8fb08a', '#c98a6b', '#8a8478'];
+  const COULEURS_ANNEAU = ['#c8202f', '#3f7ea8', '#3d8a5c', '#c48a12', '#777777'];
   function apercuVisuel(bl) {
     const series = seriesCollection(bl);
     if (!series.length) return '';
@@ -2370,37 +2387,33 @@
   async function dessinerCarte(b, x) {
     const L = 1080, H = 1350, c = document.createElement('canvas');
     c.width = L; c.height = H;
-    const g = c.getContext('2d'), or = (getComputedStyle(document.documentElement).getPropertyValue('--gold') || '#d9b45f').trim();
-    const serif = '"Cormorant Garamond", Georgia, serif', ui = '"Source Sans 3", system-ui, sans-serif', creme = '#f3e9d2', sourd = '#cdbf9f';
+    const g = c.getContext('2d'), rouge = '#c8202f';
+    const serif = '"EB Garamond", Georgia, serif', ui = '"Libre Franklin", system-ui, sans-serif', encre = '#1b1b1b', sourd = '#555555';
     try { await Promise.all([document.fonts.load(`700 64px ${serif}`), document.fonts.load(`700 30px ${ui}`), document.fonts.load(`400 30px ${ui}`)]); } catch (e) { /* polices de secours */ }
-    const lettres = (v) => { if ('letterSpacing' in g) g.letterSpacing = v; };
-    g.fillStyle = '#000'; g.fillRect(0, 0, L, H);
-    const lueur = g.createRadialGradient(L / 2, 470, 40, L / 2, 470, 780);
-    lueur.addColorStop(0, 'rgba(217,180,95,.22)'); lueur.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = lueur; g.fillRect(0, 0, L, H);
-    g.strokeStyle = or; g.lineWidth = 3; g.strokeRect(28, 28, L - 56, H - 56); g.lineWidth = 1; g.strokeRect(44, 44, L - 88, H - 88);
+    g.fillStyle = '#fff'; g.fillRect(0, 0, L, H);
+    g.fillStyle = '#bfe3cf'; g.fillRect(29, 125, L - 58, 58);
+    g.strokeStyle = encre; g.lineWidth = 2; g.strokeRect(28, 28, L - 56, H - 56); g.strokeRect(28, 124, L - 56, 60);
     g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     // en-tête : logo et nom du site, puis « PÉPITE DU JOUR »
     const logo = await chargerImage('icons/icon-192.png');
     g.font = `700 50px ${serif}`;
     const nom = 'La Cote du Héros', lw = g.measureText(nom).width, tot = (logo ? 60 + 16 : 0) + lw, x0n = (L - tot) / 2;
-    if (logo) g.drawImage(logo, x0n, 62, 60, 60);
-    g.textAlign = 'left'; g.fillStyle = creme; g.fillText(nom, x0n + (logo ? 76 : 0), 108);
-    g.textAlign = 'center'; g.fillStyle = or; g.font = `700 36px ${ui}`; lettres('12px'); g.fillText('PÉPITE DU JOUR', L / 2 + 6, 172); lettres('0px');
+    if (logo) g.drawImage(logo, x0n, 46, 60, 60);
+    g.textAlign = 'left'; g.fillStyle = encre; g.fillText(nom, x0n + (logo ? 76 : 0), 92);
+    g.textAlign = 'center'; g.fillStyle = encre; g.font = `700 36px ${ui}`; g.fillText('PÉPITE DU JOUR', L / 2, 167);
     // couverture, dans une boîte de 440 × 555
     const img = b.couverture ? await chargerImage(racine(b.couverture_grande || b.couverture)) : null;
-    const bw = 440, bh = 555, by = 195;
+    const bw = 440, bh = 555, by = 205;
     if (img) {
       const k = Math.min(bw / img.naturalWidth, bh / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k, x0 = (L - w) / 2, y0 = by + (bh - h) / 2;
-      g.save(); g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 36; g.shadowOffsetY = 14; g.fillStyle = '#111'; g.fillRect(x0, y0, w, h); g.restore();
       g.drawImage(img, x0, y0, w, h);
-      g.strokeStyle = 'rgba(217,180,95,.55)'; g.lineWidth = 2; g.strokeRect(x0, y0, w, h);
+      g.strokeStyle = encre; g.lineWidth = 2; g.strokeRect(x0, y0, w, h);
     } else {
-      g.fillStyle = '#111'; g.fillRect((L - 400) / 2, by, 400, bh); g.strokeStyle = or; g.lineWidth = 2; g.strokeRect((L - 400) / 2, by, 400, bh);
-      g.fillStyle = or; g.font = `700 200px ${serif}`; g.fillText((b.serie || b.titre || '?').trim().charAt(0).toUpperCase(), L / 2, by + 350);
+      g.fillStyle = '#f3f3f1'; g.fillRect((L - 400) / 2, by, 400, bh); g.strokeStyle = encre; g.lineWidth = 2; g.strokeRect((L - 400) / 2, by, 400, bh);
+      g.fillStyle = rouge; g.font = `700 200px ${serif}`; g.fillText((b.serie || b.titre || '?').trim().charAt(0).toUpperCase(), L / 2, by + 350);
     }
     // titre sur une ou deux lignes, puis la série et l'état
-    g.fillStyle = creme; g.font = `700 62px ${serif}`;
+    g.fillStyle = encre; g.font = `700 62px ${serif}`;
     const lignes = []; let cur = '';
     (b.titre || '').split(/\s+/).forEach((m) => { const t = cur ? cur + ' ' + m : m; if (g.measureText(t).width > 900 && cur) { lignes.push(cur); cur = m; } else cur = t; });
     lignes.push(cur);
@@ -2410,14 +2423,14 @@
     g.fillStyle = sourd; g.font = `400 30px ${ui}`;
     g.fillText(`${b.serie || ''}${numero(b)} · ${b.version}${x.etat ? ' · ' + x.etat : ''}`, L / 2, yS);
     // prix de l'annonce, puis l'économie en pourcentage (jamais la cote : elle reste réservée aux comptes connectés)
-    g.fillStyle = or; g.font = `700 128px ${serif}`; g.fillText(fmt(x.prix), L / 2, yS + 125);
+    g.fillStyle = rouge; g.font = `700 128px ${serif}`; g.fillText(fmt(x.prix), L / 2, yS + 125);
     const mot = x.pct != null ? `−${x.pct} % sous la cote` : 'sous la cote';
     g.font = `700 42px ${ui}`;
     const mw = g.measureText(mot).width + 72, my = yS + 190;
-    g.fillStyle = or; g.beginPath(); g.roundRect((L - mw) / 2, my, mw, 68, 34); g.fill();
-    g.fillStyle = '#000'; g.fillText(mot, L / 2, my + 48);
+    g.fillStyle = rouge; g.fillRect((L - mw) / 2, my, mw, 68);
+    g.fillStyle = '#fff'; g.fillText(mot, L / 2, my + 48);
     // appel et mention
-    g.fillStyle = or; g.font = `600 32px ${ui}`; g.fillText('Votre collection, sa cote : lacoteduheros.fr', L / 2, 1240);
+    g.fillStyle = rouge; g.font = `600 32px ${ui}`; g.fillText('Votre collection, sa cote : lacoteduheros.fr', L / 2, 1240);
     g.fillStyle = sourd; g.font = `400 25px ${ui}`;
     g.fillText(MENTION_CARTE[0], L / 2, 1272); g.fillText(MENTION_CARTE[1], L / 2, 1298);
     return new Promise((ok) => c.toBlob(ok, 'image/png'));
@@ -2552,7 +2565,7 @@
     return n;
   }
   // Répartition des annonces en ligne par verdict (même règle que les pastilles), pour le donut de l'accueil
-  const VERDICTS_DONUT = [['pepite', 'Pépite', '#d4a437'], ['dessous', 'Pas cher', '#7fd69c'], ['dans', 'Dans les prix', '#c9c2b0'], ['dessus', 'Trop cher', '#e0875a'], ['cher', 'Très cher', '#f08f99']];
+  const VERDICTS_DONUT = [['pepite', 'Pépite', '#c48a12'], ['dessous', 'Pas cher', '#3d8a5c'], ['dans', 'Dans les prix', '#9a9a96'], ['dessus', 'Trop cher', '#d0652f'], ['cher', 'Très cher', '#c8202f']];
   function repartitionVerdicts() {
     if (!ANN || !ANN.annonces) return null;
     const v = { pepite: 0, dessous: 0, dans: 0, dessus: 0, cher: 0, total: 0 };
@@ -2839,7 +2852,7 @@
             <p class="sous prix-detail">Négociable jusqu'à ${eurosArr(mini)} (−${baisse} %) · ${l.length ? `${l.length} annonce${l.length > 1 ? 's' : ''}, dès ${eurosArr(m)}${jl != null ? ` · en ligne depuis ${jl} j` : ''}` : 'aucune annonce au même état'}</p></div>`;
         })()}</div></div>
         <span class="vendre-actions"><button type="button" class="retirer" data-vendre-garder="${esc(b.id)}" title="Remettre dans ma collection" aria-label="Garder ${esc(b.titre)}, édition ${esc(b.version)}, dans ma collection">Je le garde</button>
-        <button type="button" class="retirer" data-vendu="${esc(b.id)}" aria-label="Vendu : retirer ${esc(b.titre)}, édition ${esc(b.version)}, de ma collection">Vendu</button></span></li>`).join('')}</ul>`;
+        <button type="button" class="retirer" data-vendu="${esc(b.id)}" aria-label="Vendu : retirer ${c.qte > 1 ? 'un exemplaire de ' : ''}${esc(b.titre)}, édition ${esc(b.version)}, de ma collection">Vendu</button></span></li>`).join('')}</ul>`;
   }
 
   // Page « Ma collection » : recherche d'un livre de la base pour l'ajouter d'un geste (titre, série, auteur ou ISBN)
@@ -3403,8 +3416,11 @@
         if (!COLL[id] || !garde()) return;
         if (t.dataset.vendu) {
           const ancien = COLL[id], b = livreDe(id);
-          delete COLL[id]; sauverColl(); afficher(); annonce('Livre vendu : retiré de votre collection.');
-          annulerRetrait(b, id, ancien, 'vendu, retiré de votre collection');
+          const reste = (ancien.qte || 1) - 1;                 // un clic, un exemplaire vendu
+          if (reste > 0) COLL[id] = { ...ancien, qte: reste }; else delete COLL[id];
+          const suite = reste > 0 ? `il vous en reste ${reste}` : 'retiré de votre collection';
+          sauverColl(); afficher(); annonce(reste > 0 ? `Un exemplaire vendu : ${suite}.` : `Livre vendu : ${suite}.`);
+          annulerRetrait(b, id, ancien, reste > 0 ? `: 1 vendu, il en reste ${reste}` : `vendu, ${suite}`);
         } else {
           const mettre = bVendre ? !COLL[id].vendre : false;
           if (mettre) COLL[id].vendre = true; else delete COLL[id].vendre;
