@@ -3811,33 +3811,37 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
   #fiche .infos { grid-template-columns: minmax(8.6rem, 1.2fr) minmax(0, 1fr); gap: 10px 12px; }
 }
 
-/* Cartes d'annonces (Butin et Annonces) : encadrées, série en haut comme sur l'étagère */
-:root .an-grille { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
-:root .an-carte { gap: 0; border: 1px solid var(--line-strong); background: var(--bg); }
-:root .an-carte.rc-butin .an-jaq { outline: 0; }
-.an-carte .an-verdict { display: block; min-height: 0; border-block: 1px solid var(--line-strong); }
-.an-carte .an-verdict :is(.rc-pastille, .rc-vs) { display: block; box-sizing: border-box; width: 100%; min-height: 34px; padding: 0 8px; border: 0; font: 700 var(--t-sm)/34px var(--f-ui); letter-spacing: 0; text-align: center; }
-.an-carte .rc-v-dessous { background: color-mix(in srgb, var(--vert-t) 12%, transparent); }
-.an-carte .rc-v-dessus { background: color-mix(in srgb, var(--ambre-t) 12%, transparent); }
-.an-carte .rc-v-cher { background: color-mix(in srgb, var(--rouge-t) 12%, transparent); }
-.an-corps { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; padding: 10px 12px 12px; }
-.an-corps .an-prixlien { flex-flow: row wrap; justify-content: space-between; align-items: baseline; gap: 0 8px; }
-.an-corps .rc-prix { color: var(--text); font: 700 1.5rem/1.15 var(--f-display); }
-.an-corps .an-site { color: var(--muted); font-size: var(--t-sm); }
-.an-corps .an-barre { margin: 8px 0 4px; }
-.an-corps a.an-titre { margin-top: 2px; }
-.an-corps .an-serie { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; color: var(--muted); font-size: var(--t-sm); }
-.an-corps .an-serie b { padding: 0 6px; border: 1px solid var(--line-strong); color: var(--text); font-size: var(--t-xs); line-height: 1.6; }
-.an-corps :is(.an-exclu, .an-new) { align-self: flex-start; font-size: var(--t-xs); }
-:root .an-grille:has(.corr-ann[open]) { align-items: start; }
-.an-corps .an-dates { margin-top: auto; padding-top: 4px; color: var(--muted); font-size: var(--t-xs); }
-.an-carte .an-lien { display: block; padding: 0 8px; border-top: 1px solid var(--line-strong); color: var(--accent); line-height: 44px; text-align: center; }
-.an-carte .an-lien:hover { background: var(--surface-2); }
-.an-carte .an-boutons { display: flex; gap: 0; border-top: 1px solid var(--line); }
-:root .an-carte .an-boutons button { flex: 1; min-width: 0; min-height: 40px; margin: 0; padding: 0 2px; border: 0; background: none; color: var(--muted); font: 600 var(--t-xs)/1.2 var(--f-ui); text-align: center; text-decoration: none; }
-:root .an-carte .an-boutons button + button { border-left: 1px solid var(--line); }
-:root .an-carte .an-boutons button:hover { background: var(--surface-2); color: var(--text); }
-.an-carte .corr-ann[open] { padding: 12px; border-top: 1px solid var(--line); }
+/* Cartes d'annonces (Butin et Annonces) : la carte de l'étagère, avec l'état annoncé à la place des boutons d'état */
+:root .rayon .an-fiche { padding-bottom: 0; }
+:root .rayon .an-fiche .ouvrir { flex: 1 1 auto; color: inherit; text-decoration: none; }
+:root .rayon .an-fiche .couv { position: relative; margin-bottom: 0; }
+.an-etats { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); color: var(--muted); font: 700 .8rem/44px var(--f-ui); text-align: center; }
+.an-etats .oui { background: var(--accent); color: var(--on-accent); }
+.an-etats .oui::before { content: "✓ "; content: "✓ " / ""; }
+.an-fiche :is(.an-new, .an-lot) { position: absolute; top: 6px; left: 6px; padding: 2px 8px; background: #1b1b1b; color: #fff; font: 700 var(--t-xs)/1.6 var(--f-ui); }
+.an-fiche .an-lot { top: auto; bottom: 6px; }
+.an-fiche .an-verdict { min-height: 0; padding: 0 10px; }
+.an-fiche .an-verdict :is(.rc-pastille, .rc-vs) { display: block; width: 100%; min-height: 36px; padding: 0; border: 0; background: none; font: 600 var(--t-sm)/36px var(--f-ui); letter-spacing: 0; text-align: left; }
+:root .an-fiche .an-verdict :is(.rc-v-pepite, .rc-v-super) { color: var(--vert-t); }
+:root .rayon .an-fiche .prix { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; cursor: default; }
+.an-fiche .prix small { margin: 0; }
+.an-fiche .an-lien { display: block; margin-top: 10px; border-top: 1px solid var(--line-strong); color: var(--accent); font: 600 var(--t-sm)/44px var(--f-ui); text-align: center; text-decoration: none; }
+.an-fiche .an-lien:hover { background: var(--surface-2); }
+.an-plus { border-top: 1px solid var(--line); font-size: var(--t-sm); }
+.an-plus > summary { min-height: 40px; padding: 10px; box-sizing: border-box; color: var(--muted); font: 600 var(--t-xs)/20px var(--f-ui); text-align: center; list-style: none; cursor: pointer; }
+.an-plus > summary::-webkit-details-marker { display: none; }
+.an-plus > summary::after { content: " ▾"; content: " ▾" / ""; }
+.an-plus[open] > summary::after { content: " ▴"; content: " ▴" / ""; }
+.an-corps { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 0 10px 12px; }
+.an-corps .an-barre { margin: 6px 0 2px; }
+.an-corps .an-exclu { align-self: flex-start; font-size: var(--t-xs); }
+.an-corps .an-dates { color: var(--muted); font-size: var(--t-xs); }
+.an-fiche .an-boutons { display: flex; gap: 0; border-top: 1px solid var(--line); }
+:root .an-fiche .an-boutons button { flex: 1; min-width: 0; min-height: 40px; margin: 0; padding: 0 2px; border: 0; background: none; color: var(--muted); font: 600 var(--t-xs)/1.2 var(--f-ui); text-align: center; text-decoration: none; }
+:root .an-fiche .an-boutons button + button { border-left: 1px solid var(--line); }
+:root .an-fiche .an-boutons button:hover { background: var(--surface-2); color: var(--text); }
+.an-fiche .corr-ann[open] { padding: 12px 10px; border-top: 1px solid var(--line); }
+:root .an-rayon:has(details[open]) { align-items: start; }
 :root .rc-ligne { padding: 12px 14px; border-left: 8px solid var(--serie, var(--line)); }
 [data-theme="nuit"] .rc-ligne { border-left-color: color-mix(in srgb, var(--serie) 48%, #000); }
 :root .rc-liste { display: grid; gap: 10px; }
@@ -3845,7 +3849,5 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 .rc-ligne2 .rc-meta { order: -2; }
 .rc-ligne2 .rc-src { order: -1; }
 @media (max-width: 600px) {
-  :root .an-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
-  .an-corps { padding: 10px; }
   .rc-ligne2 .rc-actions { flex: 1 0 100%; justify-content: flex-end; margin-top: 4px; }
 }

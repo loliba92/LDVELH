@@ -808,7 +808,7 @@
     let etatARestaurer = null, defilementEnAttente = null;
     try { const o = JSON.parse(sessionStorage.getItem('cdh-butin-etat') || 'null'); if (o && Date.now() - o.t < 2 * 3600 * 1000) etatARestaurer = o; sessionStorage.removeItem('cdh-butin-etat'); } catch (e) { /* sans stockage : retour à la liste de départ */ }
     liste.addEventListener('click', (e) => {
-      if (!e.target.closest('a.couv, a.titre, a.an-jaq, a.an-titre')) return;
+      if (!e.target.closest('a.couv, a.titre, a.ouvrir')) return;
       try {
         sessionStorage.setItem('cdh-butin-etat', JSON.stringify({ t: Date.now(), y: window.scrollY, tri: tri.value, sol: solides.checked, tr: trouver.checked }));
         sessionStorage.setItem('cdh-retour-fiche', 'butin.html#pepites');
@@ -1048,7 +1048,7 @@
       const sw = souhaits(), toutes = brutes.map((p) => Object.assign(p, { trouver: !!sw[p.ed.id] })).filter((p) => !trouver.checked || p.trouver), sures = toutes.filter((p) => !p.raisons.length), vues = ordonner(solides.checked ? sures : sures.concat(toutes.filter((p) => p.raisons.length)), tri.value);   // solides d'abord, puis à vérifier (chacun trié par économie)
       etat.textContent = `${toutes.length} bonne${toutes.length > 1 ? 's' : ''} affaire${toutes.length > 1 ? 's' : ''} · mis à jour le ${jour(BUT.date)}`;
       try { localStorage.setItem('cdh-butin-vu', String(Date.now())); } catch (e) { /* tant pis */ }          // les nouveautés comptées sur l'accueil repartent de zéro
-      liste.innerHTML = vues.length ? (carteButin ? '<div class="an-grille">' + vues.map((p) => carteButin(p, groupes.get(p.ed.isbn + '|' + p.cle))).join('') + '</div>' : '<div class="rayon pp-rayon">' + vues.map(cartePepite).join('') + '</div>') : '<p>Aucune bonne affaire pour ce filtre.</p>';
+      liste.innerHTML = vues.length ? (carteButin ? '<div class="rayon an-rayon">' + vues.map((p) => carteButin(p, groupes.get(p.ed.isbn + '|' + p.cle))).join('') + '</div>' : '<div class="rayon pp-rayon">' + vues.map(cartePepite).join('') + '</div>') : '<p>Aucune bonne affaire pour ce filtre.</p>';
       const pane = document.getElementById('pane-pepites');
       if (defilementEnAttente != null && pane && !pane.hidden) { const y = defilementEnAttente; defilementEnAttente = null; requestAnimationFrame(() => window.scrollTo(0, y)); setTimeout(() => window.scrollTo(0, y), 400); }
     };
@@ -1095,7 +1095,7 @@
         sessionStorage.setItem('cdh-annonces-etat', JSON.stringify(o)); sessionStorage.setItem('cdh-retour-fiche', 'butin.html#recues');
       } catch (e) { /* tant pis */ }
     };
-    liste.addEventListener('click', (e) => { if (e.target.closest('a.an-jaq, a.an-titre, a.rc-fiche')) sauverEtatRc(); });
+    liste.addEventListener('click', (e) => { if (e.target.closest('a.ouvrir, a.rc-fiche')) sauverEtatRc(); });
     const appliquerDefilement = () => {
       const pane = document.getElementById('pane-recues');
       if (defilementEnAttente == null || !pane || pane.hidden) return;
@@ -1359,24 +1359,29 @@
       const corr = panneauCorrection(a, true);
       const info = INFO_ED[a.ed.id] || {}, fiche = `etagere.html#fiche=${encodeURIComponent(a.ed.id)}`;
       const image = info.mini ? `<img src="${esc(info.mini)}" alt="Jaquette de ${esc(a.ed.titre)}" width="320" height="523" loading="lazy" decoding="async">` : `<span class="jaq-vide pp-sans-jaq"><span>${esc(a.ed.titre)}</span></span>`;
-      return `<article class="an-carte${a.butin ? ' rc-butin' : ''}">
-        ${window.bandeSerie(a.ed.serie)}
-        <a class="an-jaq" href="${fiche}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">${image}${lotBadge(a)}${a.trouver ? '<span class="an-trouver" title="À trouver">★</span>' : ''}</a>
+      const reserve = a.aberrant ? 'exclue du pricing' : a.butin && (a.points || []).length ? 'à vérifier' : '';
+      return `<article class="livre-carte an-fiche">
+        <a class="ouvrir" href="${fiche}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">
+          ${window.bandeSerie(a.ed.serie)}
+          <span class="couv">${image}${lotBadge(a)}${a.nouveau ? '<span class="an-new">Nouveau</span>' : ''}${a.trouver ? '<span class="an-trouver" title="À trouver">★</span>' : ''}</span>
+          <span class="an-etats" role="img" aria-label="État annoncé : ${esc(a.lib || ABR_ETAT[a.cle])}">${['convenable', 'bon', 'tres_bon'].map((e) => `<span${e === a.cle ? ' class="oui"' : ''}>${ABR_ETAT[e]}</span>`).join('')}</span>
+          <span class="infos"><span class="titre">${esc(a.ed.titre)}</span><span class="meta" style="display:block"><span class="ed">${a.ed.version ? `<b class="bv">${esc(a.ed.version)}</b>` : ''}${a.ed.numero && !/^0+$/.test(a.ed.numero) ? `<span>n° ${esc(a.ed.numero)}</span>` : ''}${info.annee ? `<span>${esc(String(info.annee))}</span>` : ''}</span></span></span>
+        </a>
         <div class="an-verdict">${a.pub == null ? '<span class="rc-vs">Pas de prix du site</span>' : pastilleVerdict(a.v, VERDICTS[a.v][0], cleRadar(a))}</div>
-        <div class="an-corps">
-          <div class="an-prixlien"><b class="rc-prix">${eur(a.prix)}</b>${a.pub != null ? ecartHtml(a) : ''}</div>
-          ${a.pub != null ? `<span class="an-site">site ${eur(a.pub)}</span>` : ''}
-          ${barrePrix(a)}
-          <a class="an-titre" href="${fiche}">${esc(a.ed.titre)}</a>
-          <span class="an-serie">${a.ed.version ? `<b>${esc(a.ed.version)}</b>` : ''}${a.ed.numero ? `<span>n° ${esc(a.ed.numero)}</span>` : ''}<span>${ABR_ETAT[a.cle]}</span><span>${NOM[a.fam]}</span>${a.partie ? '<span>plus vue</span>' : ''}</span>
-          ${nbLot(a) ? lotHtml(a).replace('meta pp-lot', 'an-meta an-lot-txt') : ''}
-          ${a.nouveau ? '<span class="an-new">Nouveau</span>' : ''}
-          ${a.aberrant ? exclueHtml : ''}
-          ${datesHtml(a)}
-          ${extra}
-        </div>
+        <span class="prix">${eur(a.prix)}${a.pub != null ? `<small>${ecartHtml(a)}</small>` : ''}</span>
         <a class="an-lien" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">Voir l'annonce ↗<span class="sr-only"> (nouvel onglet) : ${esc(a.ed.titre)}</span></a>
-        ${corr || offrir ? `<div class="an-boutons">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}${offrir}</div>` : ''}
+        <details class="an-plus"><summary>Détails${reserve ? ` · ${reserve}` : ''}</summary>
+          <div class="an-corps">
+            ${a.pub != null ? `<span class="an-site">Prix du site : ${eur(a.pub)}</span>` : ''}
+            ${barrePrix(a)}
+            <span>${NOM[a.fam]}${a.partie ? ' · plus vue' : ''}</span>
+            ${nbLot(a) ? lotHtml(a).replace('meta pp-lot', 'an-meta an-lot-txt') : ''}
+            ${a.aberrant ? exclueHtml : ''}
+            ${datesHtml(a)}
+            ${extra}
+          </div>
+          ${corr || offrir ? `<div class="an-boutons">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}${offrir}</div>` : ''}
+        </details>
         ${corr}
       </article>`;
     };
@@ -1474,7 +1479,7 @@
       RADAR.clear(); toutes.forEach((a) => { const k = cleRadar(a); if (k) RADAR.set(k, a); });
       const page = vues.slice(0, limite), carte = modeVue === 'grille' ? carteGrille : carteListe;
       dernieresVues = { vues, carte };
-      liste.innerHTML = (modeVue === 'grille' ? '<div class="an-grille">' + page.map(carte).join('') + '</div>' : '<div class="rc-liste">' + page.map(carte).join('') + '</div>') + (vues.length > limite ? `<p><button type="button" class="bouton bouton-clair" id="rc-plus">${libelleSuite(page.length, vues.length)}</button></p>` : '');
+      liste.innerHTML = (modeVue === 'grille' ? '<div class="rayon an-rayon">' + page.map(carte).join('') + '</div>' : '<div class="rc-liste">' + page.map(carte).join('') + '</div>') + (vues.length > limite ? `<p><button type="button" class="bouton bouton-clair" id="rc-plus">${libelleSuite(page.length, vues.length)}</button></p>` : '');
       appliquerDefilement();
     };
     liste.addEventListener('click', (e) => {
