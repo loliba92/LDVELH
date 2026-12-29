@@ -1104,7 +1104,7 @@
     };
     const boutonsQuand = [...document.querySelectorAll('#rc-quand [data-quand]')], boutonsVue = [...document.querySelectorAll('#rc-vue [data-vue]')];
     let modeVue = 'grille', periode = 'tout';
-    const accRc = $('#rc-acc'); if (accRc && window.matchMedia('(max-width: 600px)').matches) accRc.open = false;          // replié sur téléphone, ouvert sur ordinateur
+    if (window.matchMedia('(max-width: 1000px)').matches) document.querySelectorAll('.rc-acc').forEach((d) => { d.open = false; });          // repliés sur téléphone, colonne ouverte sur ordinateur
     boutonsQuand.forEach((b) => b.addEventListener('click', () => { periode = b.dataset.quand; boutonsQuand.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); limite = 60; dessinerRecues(); }));
     try { const m = localStorage.getItem('cdh-annonces-vue'); if (m === 'liste' || m === 'grille') modeVue = m; } catch (e) { /* sans stockage : jaquettes */ }
     boutonsVue.forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.vue === modeVue)); b.addEventListener('click', () => { modeVue = b.dataset.vue; boutonsVue.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); try { localStorage.setItem('cdh-annonces-vue', modeVue); } catch (e) { /* tant pis */ } limite = 60; dessinerRecues(); }); });

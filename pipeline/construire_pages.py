@@ -177,42 +177,18 @@ INDICE_PANNEAU = '''<div class="rv-pane" id="pane-indice" role="tabpanel" hidden
 </div>'''
 RECUES_PANNEAU = '''<div class="rv-pane" id="pane-recues" role="tabpanel" hidden>
   <p class="chapeau">Voici les annonces captées par le site, toutes origines confondues. <strong>La Cote du Héros n'est affiliée à aucun site de vente</strong> : nous restons neutres.</p>
-  <div class="pp-barre rc-barre">
-    <p class="sous" id="rc-etat" role="status" aria-live="polite"></p>
-    <div class="rv-onglets rc-vue rc-periode" id="rc-quand" role="group" aria-label="Annonces reçues"><button type="button" data-quand="auj" aria-pressed="false">Aujourd'hui</button><button type="button" data-quand="sem" aria-pressed="false">Cette semaine</button><button type="button" data-quand="tout" aria-pressed="true">Toutes</button></div>
-    <div class="rv-onglets rc-vue" id="rc-vue" role="group" aria-label="Affichage des annonces"><button type="button" data-vue="grille" aria-pressed="true">Jaquettes</button><button type="button" data-vue="liste" aria-pressed="false">Liste</button></div>
-    <div class="champ rc-recherche"><label for="rc-q">Chercher un livre</label><input type="search" id="rc-q" autocomplete="off" placeholder="un mot du titre"></div>
-    <div class="rc-presets" id="rc-presets" role="group" aria-label="Préréglages">
-      <span class="rc-presets-lib">Préréglages</span>
-      <button type="button" data-preset="chasse">Chasse</button>
-      <button type="button" data-preset="veille">Veille</button>
-    </div>
-    <p class="sous rc-preset-txt" id="rc-preset-txt" hidden></p>
-    <details class="rc-acc" id="rc-acc" open>
-    <summary>Filtres et tri <span class="rc-nb" id="rc-nb-filtres"></span></summary>
-    <div class="pp-outils">
-      <label class="pp-tri"><span>Trier par</span><select id="rc-tri">
-        <option value="recent">Date et heure (récentes d'abord)</option>
-        <option value="ancien">Plus anciennes d'abord</option>
-        <option value="prix">Prix croissant</option>
-        <option value="prixdesc">Prix décroissant</option>
-        <option value="ecart">Meilleures affaires d'abord</option>
-        <option value="eco">Plus grosse économie (€)</option>
-        <option value="serie">Série et numéro</option>
-        <option value="editeur">Éditeur</option>
-        <option value="origine">Origine</option>
-      </select></label>
-    </div>
-    <div class="rc-rapides" role="group" aria-label="Filtres rapides">
-      <label class="rc-filtre"><input type="checkbox" id="rc-trouver"><span>★ À trouver <b id="rc-nb-trouver"></b></span></label>
-      <label class="rc-filtre"><input type="checkbox" id="rc-pep"><span>Pépites</span></label>
-      <label class="rc-filtre"><input type="checkbox" id="rc-bon"><span>Pas cher et mieux</span></label>
-      <label class="rc-filtre"><input type="checkbox" id="rc-sans"><span>Sans réserve</span></label>
-      <button type="button" class="rc-effacer" id="rc-effacer" hidden>Tout effacer</button>
-    </div>
-    <div class="rc-plus" id="rc-plus-filtres">
-      <div class="pp-outils">
-        <label class="pp-tri"><span>Origine</span><select id="rc-source">
+  <div class="disposition rc-dispo">
+    <aside class="selecteur rc-sel" aria-label="Filtrer les annonces">
+      <details class="rc-acc" id="rc-acc" open>
+        <summary class="selecteur-tete"><span class="rc-sel-titre">Filtrer les annonces</span></summary>
+        <div class="formulaire">
+          <div class="champ rc-recherche"><label for="rc-q">Chercher un livre</label><input type="search" id="rc-q" autocomplete="off" placeholder="un mot du titre"></div>
+          <div class="champ rc-presets" id="rc-presets" role="group" aria-label="Préréglages">
+            <span class="etiquette">Préréglages</span>
+            <div class="rc-deux"><button type="button" data-preset="chasse">Chasse</button><button type="button" data-preset="veille">Veille</button></div>
+            <p class="sous rc-preset-txt" id="rc-preset-txt" hidden></p>
+          </div>
+          <div class="champ"><label for="rc-source">Origine</label><select id="rc-source">
           <option value="tout">Toutes</option>
           <option value="ebay">eBay</option>
           <option value="leboncoin">Leboncoin</option>
@@ -222,8 +198,8 @@ RECUES_PANNEAU = '''<div class="rv-pane" id="pane-recues" role="tabpanel" hidden
           <option value="fnac">Fnac</option>
           <option value="abebooks">AbeBooks</option>
           <option value="recyclivre">Recyclivre</option>
-        </select></label>
-        <label class="pp-tri"><span>Prix</span><select id="rc-verdict">
+        </select></div>
+          <div class="champ"><label for="rc-verdict">Prix</label><select id="rc-verdict">
           <option value="tout">Tous</option>
           <option value="super">Super pépites</option>
           <option value="pepite">Pépites</option>
@@ -231,30 +207,58 @@ RECUES_PANNEAU = '''<div class="rv-pane" id="pane-recues" role="tabpanel" hidden
           <option value="dans">Dans les prix</option>
           <option value="dessus">Trop cher</option>
           <option value="cher">Très chers</option>
-        </select></label>
-        <label class="pp-tri"><span>Série</span><select id="rc-serie"><option value="">Toutes</option></select></label>
-        <label class="pp-tri"><span>Édition</span><select id="rc-edition"><option value="">Toutes</option></select></label>
-        <label class="pp-tri"><span>Éditeur</span><select id="rc-editeur"><option value="">Tous</option></select></label>
-        <label class="pp-tri"><span>État</span><select id="rc-etatf">
+        </select></div>
+          <div class="champ"><label for="rc-serie">Série</label><select id="rc-serie"><option value="">Toutes</option></select></div>
+          <div class="champ"><label for="rc-edition">Édition</label><select id="rc-edition"><option value="">Toutes</option></select></div>
+          <div class="champ"><label for="rc-editeur">Éditeur</label><select id="rc-editeur"><option value="">Tous</option></select></div>
+          <div class="champ"><label for="rc-etatf">État</label><select id="rc-etatf">
           <option value="">Tous</option>
           <option value="convenable">Convenable</option>
           <option value="bon">Bon</option>
           <option value="tres_bon">Très bon</option>
-        </select></label>
-        <label class="pp-tri"><span>Prix de</span><input type="number" id="rc-pmin" inputmode="decimal" min="0" step="1" placeholder="0" class="rc-prix-champ"> <span>à</span> <input type="number" id="rc-pmax" inputmode="decimal" min="0" step="1" placeholder="999" class="rc-prix-champ"> <span>€</span></label>
-        <label class="case"><input type="checkbox" id="rc-aberr"><span>Masquer les prix aberrants (2 fois le très bon état ou plus) <b id="rc-aberr-nb"></b></span></label>
-        <label class="case"><input type="checkbox" id="rc-verif"><span>À vérifier seulement</span></label>
-        <label class="case"><input type="checkbox" id="rc-enligne" checked><span>Revues au dernier relevé seulement</span></label>
+        </select></div>
+          <div class="champ" role="group" aria-labelledby="rc-lib-prix">
+            <span class="etiquette" id="rc-lib-prix">Prix de</span>
+            <div class="deux"><input type="number" id="rc-pmin" inputmode="decimal" min="0" step="1" placeholder="Min. €" aria-label="Prix minimum, en euros"><span aria-hidden="true">à</span><input type="number" id="rc-pmax" inputmode="decimal" min="0" step="1" placeholder="Max. €" aria-label="Prix maximum, en euros"></div>
+          </div>
+          <div class="rc-cases">
+          <label class="case"><input type="checkbox" id="rc-trouver"><span>★ À trouver <b id="rc-nb-trouver"></b></span></label>
+          <label class="case"><input type="checkbox" id="rc-pep"><span>Pépites</span></label>
+          <label class="case"><input type="checkbox" id="rc-bon"><span>Pas cher et mieux</span></label>
+          <label class="case"><input type="checkbox" id="rc-sans"><span>Sans réserve</span></label>
+          <label class="case"><input type="checkbox" id="rc-verif"><span>À vérifier seulement</span></label>
+          <label class="case"><input type="checkbox" id="rc-aberr"><span>Masquer les prix aberrants (2 fois le très bon état ou plus) <b id="rc-aberr-nb"></b></span></label>
+          <label class="case"><input type="checkbox" id="rc-enligne" checked><span>Revues au dernier relevé seulement</span></label>
+          </div>
+          <button type="button" class="rc-effacer" id="rc-effacer" hidden>Tout effacer</button>
+        </div>
+      </details>
+    </aside>
+    <div class="contenu">
+      <p class="sous" id="rc-etat" role="status" aria-live="polite"></p>
+      <div class="outils">
+        <div class="rc-seg" id="rc-quand" role="group" aria-label="Annonces reçues"><button type="button" data-quand="auj" aria-pressed="false">Aujourd'hui</button><button type="button" data-quand="sem" aria-pressed="false">Cette semaine</button><button type="button" data-quand="tout" aria-pressed="true">Toutes</button></div>
+        <div class="rc-seg" id="rc-vue" role="group" aria-label="Affichage des annonces"><button type="button" data-vue="grille" aria-pressed="true">Jaquettes</button><button type="button" data-vue="liste" aria-pressed="false">Liste</button></div>
+        <div class="champ champ-ligne"><label for="rc-tri">Trier par</label><select id="rc-tri">
+        <option value="recent">Date et heure (récentes d'abord)</option>
+        <option value="ancien">Plus anciennes d'abord</option>
+        <option value="prix">Prix croissant</option>
+        <option value="prixdesc">Prix décroissant</option>
+        <option value="ecart">Meilleures affaires d'abord</option>
+        <option value="eco">Plus grosse économie (€)</option>
+        <option value="serie">Série et numéro</option>
+        <option value="editeur">Éditeur</option>
+        <option value="origine">Origine</option>
+      </select></div>
       </div>
-    </div>
-    </details>
-  </div>
   <details class="rc-legende">
     <summary>Comment lire une carte ?</summary>
     <p>Sous la jaquette, la case rouge est l'état annoncé. Dans « Détails », la barre montre où se situe son prix parmi les annonces du même livre dans le même état. Chaque trait est une annonce, le point doré est celle-ci, le trait clair plus haut est le prix du site. Le vert est le bas de la fourchette, le rouge le haut.</p>
     <p>Deux dates, aussi dans « Détails ». « Publiée » : le jour de mise en ligne de l'annonce, coloré selon son âge (vert : 2 jours ou moins, avec le badge « Nouveau » ; blanc : 3 à 14 jours ; gris : 15 à 30 jours ; rouge pâle : plus de 30 jours, souvent un prix trop haut). « Trouvée » : le jour et l'heure où le site l'a repérée. Quand la publication n'est pas connue (souvent sur Vinted), seule la ligne « Vue par le site » s'affiche : elle ne dit pas si l'annonce est fraîche.</p>
   </details>
   <div id="rc-liste"></div>
+    </div>
+  </div>
 </div>'''
 
 
@@ -528,22 +532,29 @@ REVUE = '''<h1>Prix et corrections</h1>
 </section>
 </div>
 <div class="rv-pane" id="pane-pepites" role="tabpanel" hidden>
-  <div class="pp-barre">
-    <p class="sous" id="pp-etat" role="status" aria-live="polite"></p>
-    <div class="pp-outils">
-      <label class="pp-tri"><span>Trier par</span><select id="pp-tri">
+  <div class="disposition rc-dispo">
+    <aside class="selecteur rc-sel" aria-label="Filtrer le butin">
+      <details class="rc-acc" open>
+        <summary class="selecteur-tete"><span class="rc-sel-titre">Filtrer le butin</span></summary>
+        <div class="formulaire rc-cases">
+          <label class="case"><input type="checkbox" id="pp-trouver"><span>Mes « à trouver » seulement</span></label>
+          <label class="case"><input type="checkbox" id="pp-solides"><span>Sans point à vérifier</span></label>
+        </div>
+      </details>
+    </aside>
+    <div class="contenu">
+      <p class="sous" id="pp-etat" role="status" aria-live="polite"></p>
+      <div class="outils"><div class="champ champ-ligne"><label for="pp-tri">Trier par</label><select id="pp-tri">
         <option value="solides">Sans point à vérifier d'abord</option>
         <option value="eco">Plus grosse économie</option>
         <option value="pct">Plus forte réduction</option>
         <option value="prix">Prix de l'annonce, croissant</option>
         <option value="date">Nouvelles annonces d'abord</option>
         <option value="titre">Titre, de A à Z</option>
-      </select></label>
-      <label class="case"><input type="checkbox" id="pp-trouver"><span>Mes « à trouver » seulement</span></label>
-      <label class="case"><input type="checkbox" id="pp-solides"><span>Sans point à vérifier</span></label>
+      </select></div></div>
+  <div id="pp-liste"></div>
     </div>
   </div>
-  <div id="pp-liste"></div>
   <p class="note-bas">Les bonnes affaires : <strong>50 % du prix du site ou moins</strong>, même édition, même état, 3 € d'économie au moins. Ouvrez l'annonce pour vérifier le livre, l'état et les frais de port.</p>
 </div>
 <div class="rv-pane" id="pane-ajout" role="tabpanel" hidden>
