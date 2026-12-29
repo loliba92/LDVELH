@@ -117,6 +117,17 @@ THEMES = [
          "<p>Ajoutez-les à votre liste <strong>À trouver</strong>. Si vous êtes Sorcier, une étoile ★ vous signale ceux qui ont une bonne affaire en ce moment.</p>"),
         ("valeur", "Combien vaut ma collection ?", H,
          "<p><strong>Ma collection</strong> estime sa valeur, série par série, et la suit dans le temps. C'est une estimation, calculée à partir des prix du guide.</p>"),
+        ("damier", "Comment lire la carte de ma collection ?", S,
+         "<p>Cette grille de quatre cases range vos livres selon deux questions : le livre est-il <strong>cher</strong>, et en trouve-t-on <strong>beaucoup d'annonces</strong> ? Le nombre dans chaque case est celui de vos exemplaires.</p>"
+         '<div class="faq-tableau"><table><thead><tr><th scope="col"></th><th scope="col">Peu d\'annonces</th><th scope="col">Beaucoup d\'annonces</th></tr></thead><tbody>'
+         "<tr><th scope=\"row\">Cher</th><td><strong>La rareté</strong></td><td><strong>Cher et liquide</strong></td></tr>"
+         "<tr><th scope=\"row\">Bon marché</th><td><strong>Un marché calme</strong></td><td><strong>Le courant</strong></td></tr></tbody></table></div>"
+         "<ul><li><strong>La rareté</strong> : peu de vendeurs et un prix élevé. Ce sont les livres les plus difficiles à retrouver.</li>"
+         "<li><strong>Cher et liquide</strong> : un prix élevé, mais on en voit souvent passer.</li>"
+         "<li><strong>Un marché calme</strong> : peu d'annonces, et un prix qui reste bas.</li>"
+         "<li><strong>Le courant</strong> : facile à trouver, à petit prix.</li></ul>"
+         "<p>« Cher » et « beaucoup » se jugent par rapport aux autres livres du guide : la limite est placée au milieu, avec autant de livres au-dessus qu'en dessous. Un livre peut donc changer de case quand sa cote ou le nombre d'annonces évolue.</p>"
+         "<p>La petite grille est sur l'accueil, dans « Ma collection ». La grande, avec la valeur de chaque case, est dans <strong>Ma collection</strong>, onglet <strong>Analyse</strong>. Un livre sans ISBN ou sans cote n'est pas classé.</p>"),
         ("exporter", "Comment garder une copie de ma collection ?", H,
          "<p>Touchez <strong>Exporter ma collection</strong> : vous obtenez un fichier que vous pouvez garder ou ouvrir dans un tableur.</p>"),
         ("noter", "Comment noter un livre ?", H,

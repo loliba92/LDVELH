@@ -3932,3 +3932,10 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 .rayon-coll { margin-top: 14px; }
 @media (min-width: 1000px) { .rayon-coll { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } }
 .livre-carte .couv .jaq-vide { display: grid; place-items: center; }
+.damier-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; max-width: 620px; }
+.damier-tete h3 { margin: 0; }
+.damier-aide { display: inline-block; padding: 10px 0; color: var(--rouge-t); font: 600 .85rem/1.45 var(--f-ui); }
+[data-theme="nuit"] .damier-aide { color: var(--accent); }
+.dm-grille { color: var(--text); text-decoration: none; }
+.damier-mini small { display: block; }
+.damier-mini .damier-aide { padding: 4px 0 8px; }
