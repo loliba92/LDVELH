@@ -225,6 +225,6 @@
   "n_paires": 343,
   "gain": 0.011,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.0
+  "rapport_global": 1.001
  }
 }
