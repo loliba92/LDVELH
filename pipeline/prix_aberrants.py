@@ -1,13 +1,25 @@
 """Annonces à prix aberrant : 2 fois le prix du très bon état de leur édition, ou plus. Elles restent affichées mais sont écartées de la cote."""
 import json
+from datetime import date
 from pathlib import Path
 
 SEUIL = 2          # décision du propriétaire : à partir de 2 fois le très bon état, le prix est jugé fou ou trompeur
 REVUE = Path(__file__).resolve().parent.parent / "web" / "data" / "revue.json"
+HISTORIQUE = Path(__file__).resolve().parent.parent / "data" / "processed" / "cotes-historique.json"
 
 
-def charger_tbe(chemin=None):
-    """{isbn13: prix publié du très bon état}, lu dans le dernier fichier de revue des prix ; vide si le fichier manque."""
+def charger_tbe(chemin=None, historique=None, aujourdhui=None):
+    """{isbn13: prix du très bon état de la veille} : référence fixe toute la journée, qui ne dépend pas de la publication en cours.
+    Sans prix de la veille, ou si `chemin` est donné : prix publié du fichier de revue ; vide si le fichier manque."""
+    if chemin is None:
+        jour = (aujourdhui or date.today()).isoformat()
+        try:
+            veilles = [h for h in json.loads(Path(historique or HISTORIQUE).read_text(encoding="utf-8")) if h["date"] < jour]
+        except (OSError, ValueError):
+            veilles = []
+        if veilles:
+            prix = max(veilles, key=lambda h: h["date"])["prix"]
+            return {cle.split("|")[0]: float(p) for cle, p in prix.items() if cle.endswith("|tres_bon") and p}
     try:
         lignes = json.loads(Path(chemin or REVUE).read_text(encoding="utf-8"))
     except (OSError, ValueError):
