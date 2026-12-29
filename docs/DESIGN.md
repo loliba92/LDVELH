@@ -8,7 +8,7 @@ Spécification établie avec les compétences `aesthetic-literacy` et `aesthetic
 
 ## Habillage en vigueur : « Couverture Folio »
 
-Inspiré des couvertures Folio Junior : fond blanc, filets noirs, bandeaux pastel, titres serrés, vraies jaquettes entières. Cette section prévaut sur les sections 1 à 4, gardées pour mémoire.
+Inspiré des couvertures Folio Junior : fond blanc, filets clairs pour les cadres et noirs pour les champs, prix en noir (le rouge est réservé aux actions), bandeaux pastel, titres serrés, vraies jaquettes entières. Cette section prévaut sur les sections 1 à 4, gardées pour mémoire.
 
 | Rôle | Variable | Jour | Nuit |
 |---|---|---|---|
