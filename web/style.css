@@ -3761,3 +3761,20 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 :root .fp-piste :is(.fp-tick, .rd-tick) { background: var(--text); opacity: .75; }
 :root .rd-z1 { background: #1f7f45; } :root .rd-z2 { background: #7fb256; } :root .rd-z3 { background: #e0b13c; } :root .rd-z4 { background: #dd7a45; } :root .rd-z5 { background: #d9434f; }
 :root #apropos .pied-liens { margin-top: 0; padding-top: 0; border-top: 0; }
+/* Mouvements sur téléphone : barres horizontales */
+.rf-tel { display: none; }
+@media (max-width: 700px) {
+  :root .rf-graph { display: none; }
+  .rf-tel { display: block; margin: 8px 0 12px; padding: 0; list-style: none; border: 1px solid var(--line); }
+  .rf-tel li + li { border-top: 1px solid var(--line); }
+  .rf-ligne { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: baseline; width: 100%; min-height: 44px; padding: 10px 12px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; }
+  .rf-ln { overflow-wrap: anywhere; line-height: 1.3; }
+  .rf-lv { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rf-repere { align-items: center; background: var(--surface-2); font-weight: 700; }
+  .rf-piste { position: relative; grid-column: 1 / -1; height: 12px; }
+  .rf-piste i { position: absolute; top: 0; bottom: 0; min-width: 2px; }
+  .rf-piste u { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--muted); }
+  .rf-plus { background: var(--vert-t); }
+  .rf-moins { background: var(--rouge-t); }
+  .rf-ligne:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+}
