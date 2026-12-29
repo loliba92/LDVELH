@@ -1437,8 +1437,8 @@
       const moi = pts.find((x) => x.id === b.id);
       const part = (f) => Math.round(100 * pts.filter(f).length / pts.length);
       const boite = (titre, texte) => `<div class="fp-verdict"><b>${esc(titre)}</b>${esc(texte)}</div>`;
-      const jauge = (question, valeur, pct, bas, haut, phrase, mediane) => `<div class="fp-jauge"><div class="fp-jt"><span>${question}</span><span>${valeur}</span></div>
-        <div class="fp-piste" role="img" aria-label="${esc(`${question} ${valeur}. ${phrase.replace(/<[^>]+>/g, '')}`)}"><i class="fp-tick"></i><i class="fp-rep" style="left:${Math.min(97, Math.max(3, pct))}%"></i></div>
+      const jauge = (question, valeur, pct, bas, haut, phrase, mediane, inverse) => `<div class="fp-jauge"><div class="fp-jt"><span>${question}</span><span>${valeur}</span></div>
+        <div class="fp-piste${inverse ? ' fp-inverse' : ''}" role="img" aria-label="${esc(`${question} ${valeur}. ${phrase.replace(/<[^>]+>/g, '')}`)}"><i class="fp-tick"></i><i class="fp-rep" style="left:${Math.min(97, Math.max(3, pct))}%"></i></div>
         <div class="fp-ext"><span>${bas}</span><span class="fp-med-t">médiane : ${mediane}</span><span>${haut}</span></div><p class="fp-phrase">${phrase}</p></div>`;
       // Cote de l'édition dans le temps (relevés des prix), avec la médiane des livres de même éditeur et même version (éditeur seul sous 5 livres, puis tout le guide) : même état que « Quel prix ? », échelle logique pour garder les deux courbes lisibles
       const histoCote = () => {
@@ -1499,7 +1499,7 @@
           + `<text x="${gx}" y="${H - 8}" class="fp-ax">← peu d'annonces</text><text x="${W - dr}" y="${H - 8}" text-anchor="end" class="fp-ax">beaucoup d'annonces →</text></svg>`;
         haut = `<p class="sous">Ce bloc compare cette édition aux autres éditions du guide : combien d'annonces, à quel prix, et si le marché bouge.</p>
           ${boite(titre, LECTURES_FP[`${offre}/${prix}`])}
-          ${jauge("Combien d'annonces ?", moi.n ? pl(moi.n) + ' en ce moment' : 'aucune en ce moment', moi.n ? pctN : 0, "peu<small>rare à trouver</small>", "beaucoup<small>facile à trouver</small>", moi.n ? `Plus d'annonces que <b>${pctN} livres sur 100</b>.` : 'Aucune annonce en ce moment.', `${mn}<small>annonce${mn > 1 ? 's' : ''}</small>`)}
+          ${jauge("Combien d'annonces ?", moi.n ? pl(moi.n) + ' en ce moment' : 'aucune en ce moment', moi.n ? pctN : 0, "peu<small>rare à trouver</small>", "beaucoup<small>facile à trouver</small>", moi.n ? `Plus d'annonces que <b>${pctN} livres sur 100</b>.` : 'Aucune annonce en ce moment.', `${mn}<small>annonce${mn > 1 ? 's' : ''}</small>`, true)}
           ${jauge('Quel prix ?', `${fmt(moi.p)} en ${moi.tbe ? 'très bon' : 'bon'} état`, pctP, 'bon marché', 'cher', `Plus cher que <b>${pctP} livres sur 100</b>.`, fmt(mp))}
           <p class="sous fp-note">${seuils}</p>
           <p class="sous fp-note">Médiane : la moitié des livres est en dessous, l'autre au-dessus.</p>
@@ -4263,17 +4263,11 @@
 
   /* ---------- Pied de page ---------- */
   function afficherPied() {
-    const minus = (t) => t.charAt(0).toLowerCase() + t.slice(1);
-    if ($('#etats-def')) $('#etats-def').innerHTML = ETATS.map((e) =>
-      `<strong>${e.k === 'tres_bon' ? '<abbr title="Très bon état">TBE</abbr>' : e.court}</strong> : ${esc(minus(e.def.replace(' TBE signifie « très bon état ».', '')))}`).join('<br>');
-    if ($('#pied-sources')) $('#pied-sources').innerHTML = prixAnciens()
-      ? `Prix : ancien relevé, qui n'est plus mis à jour. Ils indiquent un ordre de grandeur, pas la cote du jour.`
-      : `Prix : cotes d'archives (ancien relevé), complétées pour ${nbActuels()} cote${nbActuels() > 1 ? 's' : ''} par des prix actuels (annonces et ventes constatées). Une annonce est un prix demandé, pas un prix payé.`;
     const avis = $('#avis-prix');
     if (avis) avis.innerHTML = prixAnciens()
       ? "<strong>Cotes d'archives.</strong> Les prix viennent d'un ancien relevé, qui n'est plus tenu à jour : lisez-les comme un repère de grandeur, pas comme la cote du jour. Pour ajouter un livre à votre collection, cliquez sur son état&nbsp;: <strong>C</strong>, <strong>BE</strong> ou <strong>TBE</strong>."
       : `<strong>Prix actuels en cours d'ajout.</strong> ${nbActuels() > 1 ? `${nbActuels()} cotes reposent` : '1 cote repose'} sur des prix récents ; les autres restent des cotes d'archives, à lire comme un repère de grandeur. Pour ajouter un livre à votre collection, cliquez sur son état&nbsp;: <strong>C</strong>, <strong>BE</strong> ou <strong>TBE</strong>.`;
-    if ($('#pied-meta')) $('#pied-meta').textContent = `${META.nb_versions} éditions · ${META.nb_livres} livres · ${META.nb_series} séries · données du ` +
+    if ($('#pied-meta')) $('#pied-meta').textContent = ' · données du ' +
       new Date(META.genere_le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
   }
 

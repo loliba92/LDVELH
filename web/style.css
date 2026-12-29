@@ -3742,3 +3742,22 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
   :root .hc-grille > .hc-fig { display: flex; align-items: center; }
   :root .hc-grille > .hc-cles { align-content: space-between; }
 }
+@media (max-width: 700px) {
+  :root .hero-recherche.avec-scan .scan-hero { gap: 6px; padding: 0 11px; }
+  :root .hero-recherche.avec-scan input { padding-left: 11px; padding-right: 4px; text-overflow: ellipsis; }
+}
+@media (max-width: 380px) { :root .hero-recherche.avec-scan input::placeholder { font-size: 15px; } }
+/* Livre possédé : carte surlignée, état choisi en plein */
+:root .rayon .livre-carte.possede-oui:not(.vendre-oui) { background: var(--paille); }
+:root .rayon .livre-carte.possede-oui .meta, :root .rayon .livre-carte.possede-oui .souhait-carte, :root .rayon .livre-carte.possede-oui .prix small { color: var(--text); }
+@media (max-width: 700px), (hover: none) {
+  :root .livre-carte.possede-oui .etats-carte button { color: var(--text); }
+  :root .livre-carte .etats-carte button[aria-pressed="true"] { border-bottom-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+}
+:root .surtitre-hero { text-transform: uppercase; letter-spacing: .02em; }
+/* Jauges : du vert (favorable à l'acheteur) au rouge ; sens inverse pour le nombre d'annonces */
+:root .fp-piste { background: linear-gradient(90deg, #40a364, #e0b13c 50%, #d9434f); }
+:root .fp-piste.fp-inverse { background: linear-gradient(90deg, #d9434f, #e0b13c 50%, #40a364); }
+:root .fp-piste :is(.fp-tick, .rd-tick) { background: var(--text); opacity: .75; }
+:root .rd-z1 { background: #1f7f45; } :root .rd-z2 { background: #7fb256; } :root .rd-z3 { background: #e0b13c; } :root .rd-z4 { background: #dd7a45; } :root .rd-z5 { background: #d9434f; }
+:root #apropos .pied-liens { margin-top: 0; padding-top: 0; border-top: 0; }
