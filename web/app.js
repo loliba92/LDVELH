@@ -316,15 +316,32 @@
 
   /* ---------- Calculs ---------- */
   const libTranche = (mini, maxi) => (mini !== '' && maxi !== '' ? `${fmtN(+mini)} à ${fmtN(+maxi)} €` : (mini !== '' ? `à partir de ${fmtN(+mini)} €` : `moins de ${fmtN(+maxi)} €`));
+  // Recherche de l'accueil et de l'étagère : ISBN à 13 ou 10 chiffres, avec ou sans tirets, sinon tous les mots, dans n'importe quel ordre
+  function correspond(saisie) {
+    const q = norm(saisie).trim();
+    if (!q) return () => true;
+    const isbn = versIsbn13(saisie);
+    if (isbn) return (b) => b.isbn13 === isbn;
+    const debut = q.replace(/[\s-]/g, '');
+    if (/^\d{5,}$/.test(debut)) return (b) => (b.isbn13 || '').includes(debut);      // ISBN en cours de saisie
+    const mots = q.replace(/(^|\s)n\s*°\s*(?=\d)/g, ' ').split(/\s+/).filter((m) => /[a-z0-9]/.test(m));
+    if (!mots.length) return (b) => b._txt.includes(q);
+    const tests = mots.map((m) => {
+      if (!/^\d{1,4}$/.test(m)) return (b) => b._txt.includes(m);
+      const nombre = new RegExp('(^|[^a-z0-9])' + m);                                     // un nombre court se lit en début de mot, jamais au milieu d'un ISBN
+      return (b) => String(b.numero || '').startsWith(m) || nombre.test(b._txt);
+    });
+    return (b) => tests.every((f) => f(b));
+  }
   function filtrer(avecPrix = true) {
-    const q = norm(S.q.trim());
+    const trouve = correspond(S.q);
     const k = etatDe(S.h).k;
     const pmin = avecPrix && S.pmin !== '' && !cotesMasquees() ? +S.pmin : null;
     const pmax = avecPrix && S.pmax !== '' && !cotesMasquees() ? +S.pmax : null;
     const amin = S.amin ? +S.amin : null;
     const amax = S.amax ? +S.amax : null;
     return DATA.filter((b) =>
-      (!q || b._txt.includes(q)) && (!S.serie || b.serie === S.serie) && S.versions.has(b.version) &&
+      trouve(b) && (!S.serie || b.serie === S.serie) && S.versions.has(b.version) &&
       (!S.ed || (b.editeur || 'Non renseigné') === S.ed) &&
       (amin === null || (b.annee && b.annee >= amin)) && (amax === null || (b.annee && b.annee <= amax)) &&
       (!S.vente || b.en_vente === 1) && (!S.incoh || !estNiveau3() || incoherence(b)) && (!S.hors || !estNiveau3() || horsMarche(b)) && (!S.archive || !estNiveau3() || estSansRevision(b)) && (!S.mine || COLL[b.id]) && (!S.cherche || (SOUH[b.id] && !COLL[b.id])) && (!S.avendre || (COLL[b.id] && COLL[b.id].vendre)) &&
@@ -2839,7 +2856,7 @@
             <p class="sous prix-detail">Négociable jusqu'à ${eurosArr(mini)} (−${baisse} %) · ${l.length ? `${l.length} annonce${l.length > 1 ? 's' : ''}, dès ${eurosArr(m)}${jl != null ? ` · en ligne depuis ${jl} j` : ''}` : 'aucune annonce au même état'}</p></div>`;
         })()}</div></div>
         <span class="vendre-actions"><button type="button" class="retirer" data-vendre-garder="${esc(b.id)}" title="Remettre dans ma collection" aria-label="Garder ${esc(b.titre)}, édition ${esc(b.version)}, dans ma collection">Je le garde</button>
-        <button type="button" class="retirer" data-vendu="${esc(b.id)}" aria-label="Vendu : retirer ${esc(b.titre)}, édition ${esc(b.version)}, de ma collection">Vendu</button></span></li>`).join('')}</ul>`;
+        <button type="button" class="retirer" data-vendu="${esc(b.id)}" aria-label="Vendu : retirer ${c.qte > 1 ? 'un exemplaire de ' : ''}${esc(b.titre)}, édition ${esc(b.version)}, de ma collection">Vendu</button></span></li>`).join('')}</ul>`;
   }
 
   // Page « Ma collection » : recherche d'un livre de la base pour l'ajouter d'un geste (titre, série, auteur ou ISBN)
@@ -3403,8 +3420,11 @@
         if (!COLL[id] || !garde()) return;
         if (t.dataset.vendu) {
           const ancien = COLL[id], b = livreDe(id);
-          delete COLL[id]; sauverColl(); afficher(); annonce('Livre vendu : retiré de votre collection.');
-          annulerRetrait(b, id, ancien, 'vendu, retiré de votre collection');
+          const reste = (ancien.qte || 1) - 1;                 // un clic, un exemplaire vendu
+          if (reste > 0) COLL[id] = { ...ancien, qte: reste }; else delete COLL[id];
+          const suite = reste > 0 ? `il vous en reste ${reste}` : 'retiré de votre collection';
+          sauverColl(); afficher(); annonce(reste > 0 ? `Un exemplaire vendu : ${suite}.` : `Livre vendu : ${suite}.`);
+          annulerRetrait(b, id, ancien, reste > 0 ? `: 1 vendu, il en reste ${reste}` : `vendu, ${suite}`);
         } else {
           const mettre = bVendre ? !COLL[id].vendre : false;
           if (mettre) COLL[id].vendre = true; else delete COLL[id].vendre;
