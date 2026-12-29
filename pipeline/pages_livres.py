@@ -20,6 +20,23 @@ LEGENDE = [("€", "moins de 10 €"), ("€€", "10 à 20 €"), ("€€€",
 ACCUEIL_TITRE = "La Cote du Héros"
 
 
+JAQUETTES = {"butin": "333929 333851 333738", "etagere": "332724 332878 332694", "communaute": "333226 335060 335039",
+             "aide": "333622 334155 333318", "livres": "332908 334278 334032", "": "332526 332687 332939"}
+
+
+def eventail(cle="", racine=""):
+    """Trois jaquettes en éventail, à droite du haut de page."""
+    codes = JAQUETTES.get(cle, JAQUETTES[""]).split()
+    images = "".join(f'<img src="{racine}covers/medium/9782070{c}.webp" alt="" width="600" height="981" loading="lazy" decoding="async">' for c in codes)
+    return f'<div class="hero-visuel" aria-hidden="true">{images}</div>'
+
+
+def tete_page(html, visuel=""):
+    """Regroupe surtitre, titre et chapeau dans le haut de page en couleur."""
+    return re.sub(r'((?:<p class="surtitre">.*?</p>\s*)?<h1[^>]*>.*?</h1>(?:\s*<p class="chapeau">.*?</p>)?)',
+                  lambda m: f'<div class="tete-page"><div>\n{m.group(1)}\n</div>{visuel}</div>', html, count=1, flags=re.S)
+
+
 def e(texte):
     return html.escape("" if texte is None else str(texte), quote=True)
 
@@ -209,8 +226,10 @@ def page_livre(b, freres, web, frag):
 </div>
 
 <main id="main" class="cadre page">
+<div class="tete-page"><div>
 <p class="surtitre">{e(serie) if serie else "Livre dont vous êtes le héros"}{e(numero(b))} · édition {e(b["version"])}</p>
 <h1>{e(titre)}</h1>
+</div></div>
 <div class="livre-tete">
   <div class="livre-couv">{img}</div>
   <p class="chapeau">{e(chapeau)}</p>
@@ -322,7 +341,7 @@ def page_index(livres, frag):
 <script src="../theme.js"></script>
 <link rel="stylesheet" href="../style.css">
 </head>
-<body class="annexe">
+<body class="annexe livre-index">
 <a class="evitement" href="#main">Aller au contenu</a>
 
 <div class="haut">
@@ -331,9 +350,11 @@ def page_index(livres, frag):
 </div>
 
 <main id="main" class="cadre page">
+<div class="tete-page"><div>
 <p class="surtitre">Le guide</p>
 <h1>Tous les livres</h1>
 <p class="chapeau">{len(livres)} éditions de livres dont vous êtes le héros, classées par série. Chaque livre a sa page : fiche, niveau de prix et autres éditions.</p>
+</div>{eventail("livres", "../")}</div>
 {"".join(sections)}
 </main>
 

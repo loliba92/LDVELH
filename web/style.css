@@ -10,6 +10,8 @@
 @font-face { font-family: "Libre Franklin"; font-style: normal; font-weight: 300 900; font-display: swap;
   src: url("fonts/libre-franklin.woff2") format("woff2"); size-adjust: 94%;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/fraunces-700.woff2") format("woff2"); }
+@font-face { font-family: "Archivo menu"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("fonts/archivo-menu.woff2") format("woff2"); }
 
 :root {
   color-scheme: light;
@@ -3569,13 +3571,16 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
   :root .rang .carte-coll .actions .bouton { border-bottom: 0; }
 }
 @media (min-width: 1001px) {
-  :root .bandeau-in { gap: 6px 14px; justify-content: flex-start; padding-block: 10px 0; }
-  :root .bandeau-in::after { content: ""; order: 2; flex: 0 0 100%; height: 0; margin-top: -6px; }
+  :root .bandeau-in { gap: 0 12px; justify-content: flex-start; padding-block: 16px 0; }
+  :root .bandeau { border-bottom: 1px solid var(--line-strong); }
+  :root .bandeau-in::after { content: ""; order: 2; flex: 0 0 100%; height: 3px; margin-top: 8px; background: var(--text); }
+  :root .marque-nom { font-size: 2.1rem; }
+  :root .marque-sceau { width: 44px; height: 44px; }
   :root .bandeau .menu { display: contents; }
   :root .menu > :is(.menu-aide, .menu-theme, .menu-cafe, .compte) { order: 1; margin: 0; }
   :root .menu > .menu-aide { margin-left: auto; }
-  :root .menu > a:not(.menu-aide, .menu-cafe) { order: 3; margin: 0; }
-  :root .bandeau .menu > a.menu-maison { padding-left: 0; }
+  :root .bandeau .menu > a:not(.menu-aide, .menu-cafe) { order: 3; margin: 0 16px 0 0; padding-inline: 0; min-height: 48px; font-weight: 600; }
+  :root .bandeau .menu > a:not(.menu-aide, .menu-cafe)::before, :root .bandeau .menu > a:not(.menu-aide, .menu-cafe) > svg { display: none; }
   :root .hero .hero-in { grid-template-columns: 1.35fr 1fr; }
   :root .rang { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   :root .rang > :is(.carte-ajouts, #pepite-accueil-zone, #butin-alerte-zone) { grid-column: 1 / -1; order: 1; }
@@ -3603,3 +3608,85 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
   :root .tb-carte:not(:has(.tb-barres)) .tb-chiffre > * { margin: 0; }
 }
 :root .tb-chiffre small .nowrap { font: inherit; color: inherit; }
+
+/* Hauts de page en couleur et cadres, communs aux pages intérieures */
+:root body:not([data-page="accueil"]):not(.page-collection) .haut::after { content: none; }
+.tete-page { --teinte: var(--menthe); position: relative; display: grid; overflow: hidden; border-image: linear-gradient(var(--teinte) calc(100% - 3px), var(--text) 0) fill 0 / 0 / 0 100vmax; }
+.page-butin .tete-page, .page-evolutions .tete-page, .page-revue-prix .tete-page { --teinte: var(--paille); }
+.page-communaute .tete-page, .page-contact .tete-page, .page.nouvelle .tete-page { --teinte: var(--rose); }
+.page-aide .tete-page, .page-le-projet .tete-page { --teinte: var(--ciel); }
+:root .page { padding-top: 0; }
+:root .page > .tete-page { max-width: none; margin: 0 0 28px; }
+.tete-page > div:first-child { padding-block: 34px 34px; }
+:root .tete-page .surtitre { margin: 0 0 10px; color: var(--text); font: 500 1.15rem/1.2 var(--f-display); }
+:root .tete-page h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1; text-wrap: balance; }
+:root .tete-page :is(.chapeau, .hero-chiffres) { margin: 12px 0 0; color: var(--text); }
+:root .tete-page .hero-recherche { margin-top: 18px; }
+:root .tete-page .hero-recherche input { border: 2px solid var(--text); background: var(--bg); }
+:root .tete-page .hero-recherche .scan-bouton { background: var(--bg); }
+:root .tete-page .scan-aide { margin: 8px 0 0; padding: 0; background: none; color: var(--text); text-align: left; }
+.tete-page .hero-visuel { display: none; }
+:root .banniere { border-bottom: 3px solid var(--text); }
+:root .banniere .surtitre { color: var(--text); font: 500 1.15rem/1.2 var(--f-display); }
+@media (min-width: 1001px) {
+  .tete-page:has(.hero-visuel) { grid-template-columns: 1.7fr 1fr; gap: 40px; min-height: 236px; align-items: center; }
+  :root .tete-page .hero-visuel { display: block; position: relative; align-self: stretch; margin-right: 14px; }
+  .tete-page .hero-visuel img { top: 26px; bottom: auto; height: auto; }
+  .tete-page .hero-visuel img:nth-child(2) { top: 14px; }
+}
+:root .page > :is(.faq-outils, .faq-theme, .comm-liste, .rv-nav, .rv-pane, .livre-tete, .stats, table, h2 + .livre-liste, .eq-bloc) { max-width: none; }
+
+/* Cadres */
+.faq-theme, .comm-lien.comm-lien, :root .page .carte.carte, .eq-bloc, .page .contact-form { border: 2px solid var(--text); background: var(--bg); }
+:root .page .faq-theme { margin-top: 24px; }
+:root .page .faq-theme h2 { margin: 0; padding: 11px 20px; background: var(--text); color: var(--bg); font-size: 1.35rem; }
+.page .faq-theme h2 svg { color: inherit; }
+.faq-theme .faq-q { padding-inline: 20px; border-top: 0; border-bottom: 1px solid var(--line); }
+.faq-theme .faq-q:last-child { border-bottom: 0; }
+:root .page .carte.carte, .page .contact-form { padding: 20px; }
+:root .page .carte > h2 { margin-top: 0; }
+:root .page .eq-bloc { padding-bottom: 12px; }
+:root .page .eq-bloc > h2 { margin: 0 0 12px; padding: 11px 20px; background: var(--text); color: var(--bg); font-size: 1.35rem; }
+.eq-bloc > :not(h2) { margin-inline: 20px; }
+.comm-lien > :first-child { border-bottom: 2px solid var(--text); }
+:root .livre-index h2[id] { padding: 9px 16px; background: var(--text); color: var(--bg); font-size: 1.25rem; }
+.livre-index h2[id] .sous { color: inherit; }
+@media (min-width: 701px) { :root .page table.cartes th { background: var(--text); color: var(--bg); padding-block: 9px; } }
+@media (min-width: 1001px) { :root .comm-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+
+/* Chiffres en feuille d'aventure */
+:root .page .stats > div, :root .cote .stats > div, :root .coll-cles > li, :root .page .livre-niveaux li { display: block; padding: 0 0 10px; border: 1px solid var(--text); background: var(--bg); text-align: center; }
+:root :is(.page, .cote) .stats dt, :root .coll-cles .cle-lib, :root .page .livre-niveaux .petit { display: block; margin: 0 0 10px; padding: 5px 4px; border-bottom: 1px solid var(--text); background: var(--menthe); color: var(--text); font: 600 .85rem/1.2 var(--f-ui); }
+:root :is(.stats > div:nth-child(3n+2) dt, .coll-cles li:nth-child(3n+2) .cle-lib, .livre-niveaux li:nth-child(2) .petit) { background: var(--rose); }
+:root :is(.stats > div:nth-child(3n) dt, .coll-cles li:nth-child(3n) .cle-lib, .livre-niveaux li:nth-child(3) .petit) { background: var(--paille); }
+:root .coll-cles b, :root :is(.page, .cote) .stats dd { font: 700 1.7rem/1.1 var(--f-display); }
+:root .coll-cles small { display: block; padding: 2px 6px 0; }
+
+/* Étagère : filtres dans un cadre */
+@media (min-width: 1001px) {
+  :root .selecteur { padding: 0 16px 16px; border: 2px solid var(--text); }
+  :root .selecteur .selecteur-tete { top: 0; margin: 0 -16px 16px; padding: 11px 16px; background: var(--text); color: var(--bg); }
+  :root .selecteur h2 { font-size: 1.25rem; color: var(--bg); }
+  :root .selecteur .selecteur-tete .bouton-lien { color: var(--bg); }
+}
+
+:root .page .livre-niveaux .petit { width: auto; justify-self: stretch; align-self: stretch; }
+:root .tete-page h1 { font-weight: 700; }
+.livre-index .page > h2[id] { max-width: none; }
+@media (min-width: 1001px) { .livre-index .page .livre-liste { columns: 3; } }
+
+/* Haut de page : titre en Fraunces, menu en Archivo */
+:root { --ocre: #99600b; }
+:root[data-theme="nuit"] { --ocre: #e0a63f; }
+:root :is(.marque-nom, .titre-marque) { font-family: "Fraunces", Georgia, serif; font-weight: 700; letter-spacing: 0; }
+:is(.marque-nom, .titre-marque) b { color: var(--ocre); font-weight: inherit; }
+:root .hero h1.titre-marque { font-weight: 700; letter-spacing: -.01em; }
+@media (min-width: 1001px) {
+  :root .bandeau .menu > a:not(.menu-aide, .menu-cafe) { font: 600 1rem/1.4 "Archivo menu", Arial, sans-serif; margin-right: 12px; }
+}
+:root .hero h1.titre-marque { font-size: clamp(2rem, 10.6vw, 3.9rem); white-space: nowrap; }
+@media (max-width: 1000px) { :root .marque-nom { font-size: clamp(1.05rem, 5vw, 1.5rem); } }
+@media (max-width: 420px) { :root .bandeau .marque { gap: 8px; } :root .bandeau .marque-sceau { width: 34px; height: 34px; } }
+@media (min-width: 1001px) { :root .hero h1.titre-marque { font-size: 3.9rem; } }
+@media (min-width: 701px) and (max-width: 1000px) { :root .hero h1.titre-marque { font-size: 6vw; } }
+@media (max-width: 380px) { :root .marque-nom { font-size: 1rem; } :root .bandeau .marque { gap: 6px; } }

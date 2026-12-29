@@ -91,7 +91,7 @@ def entete(courante):
   <div class="cadre bandeau-in">
     <a class="marque" href="./" aria-label="La Cote du Héros, accueil">
       <span class="marque-sceau" aria-hidden="true"></span>
-      <span class="marque-nom">La Cote du Héros</span>
+      <span class="marque-nom">La Cote du <b>Héros</b></span>
     </a>
     <nav class="menu" aria-label="Navigation">
       <a class="menu-maison" href="./"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a>
@@ -281,7 +281,7 @@ def _butin():
 
 def page(nom, corps):
     court, titre, desc = PAGES[nom]
-    corps = corps.replace("{ISSUES}", ISSUES)
+    corps = pages_livres.tete_page(corps.replace("{ISSUES}", ISSUES), pages_livres.eventail(nom.removesuffix(".html")))
     noindex = '\n<meta name="robots" content="noindex">' if nom in ("mentions-legales.html", "revue-prix.html", "equipe.html", "evolutions.html", "butin.html", "ajouter.html") else ""
     return f'''<!doctype html>
 <html lang="fr">
@@ -312,7 +312,7 @@ def page(nom, corps):
 <script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="annexe{' projet' if nom == 'le-projet.html' else ''}">
+<body class="annexe page-{nom.removesuffix('.html')}{' projet' if nom == 'le-projet.html' else ''}">
 <a class="evitement" href="#main">Aller au contenu</a>
 
 <div class="haut">
@@ -918,7 +918,7 @@ def page_etagere(index_html):
     debut = debut.replace('class="annexe page-collection" data-page="collection"', 'class="annexe page-etagere" data-page="etagere"')
     debut = debut.replace('<a href="collection.html" aria-current="page">', '<a href="collection.html">').replace('<a href="etagere.html">', '<a href="etagere.html" aria-current="page">')
     fin = fin.replace('<a class="barre-centre" href="collection.html" aria-current="page">', '<a class="barre-centre" href="collection.html">').replace('<a href="etagere.html">', '<a href="etagere.html" aria-current="page">', 1)
-    return debut + f'''<div class="cadre tete-etagere">
+    return debut + f'''<div class="cadre tete-page tete-etagere"><div>
   <h1>L'étagère</h1>
   <p class="hero-chiffres" id="chiffres-hero"></p>
   <form class="hero-recherche" id="hero-recherche" role="search">
@@ -926,7 +926,7 @@ def page_etagere(index_html):
     <input type="search" id="h-q" placeholder="Titre, auteur ou ISBN" autocomplete="off" enterkeyhint="search">
     <button type="submit" class="bouton">Chercher</button>
   </form>
-</div>
+</div>{pages_livres.eventail("etagere")}</div>
 
 {bloc}
 ''' + fin

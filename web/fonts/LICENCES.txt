@@ -1,5 +1,7 @@
 Polices auto-hébergées (sous-ensemble latin), obtenues depuis Google Fonts.
 - Archivo (largeur fixée à 78 %) — © The Archivo Project Authors — SIL Open Font License 1.1
+- Archivo, largeur normale (archivo-menu) — © The Archivo Project Authors — SIL Open Font License 1.1
+- Fraunces — © The Fraunces Project Authors — SIL Open Font License 1.1
 - Libre Franklin — © The Libre Franklin Project Authors — SIL Open Font License 1.1
 - Cormorant Garamond — © The Cormorant Project Authors — SIL Open Font License 1.1
 - Source Sans 3 — © Adobe — SIL Open Font License 1.1
