@@ -216,9 +216,9 @@
 
   function carte(ed) {
     const jaq = JAQ[ed.id] ? `<img class="rv-jaq" src="${esc(JAQ[ed.id])}" alt="Jaquette de ${esc(ed.titre)}" width="56" height="80" loading="lazy" decoding="async">` : '';
-    return `<article class="rv-edition"><header class="rv-tete">${jaq}<div class="rv-titre"><a href="./#q=${encodeURIComponent(ed.isbn || ed.id)}">${esc(ed.titre)}</a>` +
+    return `<article class="rv-edition"><header class="rv-tete">${jaq}<div class="rv-titre"><a href="etagere.html#q=${encodeURIComponent(ed.isbn || ed.id)}">${esc(ed.titre)}</a>` +
       `<span class="sous">${esc(ed.serie)}${ed.numero && !/^0+$/.test(ed.numero) ? ' n° ' + esc(ed.numero) : ''} · <span class="badge">${esc(ed.version)}</span>${RAR[ed.id] && /rare$/.test(RAR[ed.id].niveau) ? ` · <span class="rarete rarete-${RAR[ed.id].niveau}" title="Possédé par ${RAR[ed.id].pct} % des collections">${{ tres_rare: 'très rare', rare: 'rare', peu_courant: 'peu courant', courant: 'courant' }[RAR[ed.id].niveau]}</span>` : ''}</span>${derniereRevision(ed)}` +
-      `<a class="rv-fiche" href="./#fiche=${encodeURIComponent(ed.id)}&corriger=1" target="_blank" rel="noopener">Corriger les prix dans la fiche</a>${voirAnnonces(ed) ? `<button type="button" class="bouton-lien rv-voir-ann" data-annonces="${esc(ed.id)}">Voir les annonces</button>` : (estNiveau3() && ANN ? '<span class="sous rv-pas-ann">Aucune annonce retenue au dernier relevé</span>' : '')}</div></header>` +
+      `<a class="rv-fiche" href="etagere.html#fiche=${encodeURIComponent(ed.id)}&corriger=1" target="_blank" rel="noopener">Corriger les prix dans la fiche</a>${voirAnnonces(ed) ? `<button type="button" class="bouton-lien rv-voir-ann" data-annonces="${esc(ed.id)}">Voir les annonces</button>` : (estNiveau3() && ANN ? '<span class="sous rv-pas-ann">Aucune annonce retenue au dernier relevé</span>' : '')}</div></header>` +
       `<div class="rv-trois">${ETATS.map((e) => cellule(e, ed)).join('')}</div>${fiabiliteHtml(ed)}` +
       `<span class="rv-liens"><span class="rv-liens-titre">Chercher en vente</span>${[
         ['eBay', `https://www.ebay.fr/sch/i.html?_nkw=${requete(ed.titre + ' ' + (ed.isbn || ''))}`],
@@ -473,7 +473,7 @@
         const eds = l.ids.map((i) => ({ i, ...T.detail[cle][i] })).sort((a, b) => a.var - b.var);
         return `<p class="sous">${l.n} édition${l.n > 1 ? 's' : ''}, de la plus forte baisse à la plus forte hausse. Chaque ligne montre l'ancienne cote et la cote publiée, par état.</p><ul class="tr-eds">` + eds.map((e) => {
           const s = e.var > 0.005 ? 'haut' : e.var < -0.005 ? 'bas' : 'stable', sources = [...new Set(e.lignes.map((x) => (x.nature === 'validé' ? (x.par ? 'prix validé par ' + x.par : NAT['validé']) : NAT[x.nature] || x.nature)))].join(', ');
-          return `<li class="tr-ed"><div class="tr-ed-tete"><a href="./#q=${encodeURIComponent(e.isbn)}">${esc(e.titre)}</a><b class="tr-val tr-v-${s}">${pct(e.var)}</b></div>
+          return `<li class="tr-ed"><div class="tr-ed-tete"><a href="etagere.html#q=${encodeURIComponent(e.isbn)}">${esc(e.titre)}</a><b class="tr-val tr-v-${s}">${pct(e.var)}</b></div>
             <small>${esc([e.serie, e.numero && e.numero !== '0' && e.numero !== '000' ? 'n° ' + parseInt(e.numero, 10) : '', e.version, e.annee, e.editeur].filter(Boolean).join(' · '))}</small>
             <small class="tr-etats">${e.lignes.map((x) => `${ABR[x.etat]} ${eur(x.archive)} → ${eur(x.publie)}`).join(' · ')}</small><small class="tr-src">Source : ${esc(sources)}</small></li>`;
         }).join('') + '</ul>';
@@ -786,13 +786,13 @@
     const source = p.origine === 'librairie' ? 'Librairie' : p.origine === 'leboncoin' ? 'Leboncoin' : p.origine === 'vinted' ? 'Vinted' : REVENDEURS[p.origine] || 'eBay';          // libellé visible de la source
     const img = JAQ[p.ed.id] ? `<img src="${esc(JAQ[p.ed.id])}" alt="Jaquette de ${esc(p.ed.titre)}" width="88" height="124" loading="lazy" decoding="async">`
       : `<span class="jaq-vide pp-sans-jaq"><span>${esc(p.ed.titre)}</span></span>`;
-    return `<article class="livre-carte pp-carte ${solide ? 'solide' : 'verifier'}"><a class="couv" href="./#fiche=${encodeURIComponent(p.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(p.ed.titre)}">${img}` +
+    return `<article class="livre-carte pp-carte ${solide ? 'solide' : 'verifier'}"><a class="couv" href="etagere.html#fiche=${encodeURIComponent(p.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(p.ed.titre)}">${img}` +
       (superPepite(p) ? `<span class="pp-super">Super pépite</span>` : '') +
       lotBadge(p) +
       (p.trouver ? `<span class="pp-trouver">★ À trouver</span>` : '') +
       (nouvelle(p) ? `<span class="pp-nouveau">Nouveau</span>` : '') +
       `<span class="pp-voile"><strong class="pp-prix">${eur(p.prix)}</strong><span class="pp-pct">−${pct} %</span></span></a>` +
-      `<span class="infos"><a class="titre" href="./#fiche=${encodeURIComponent(p.ed.id)}">${esc(p.ed.titre)}</a>` +
+      `<span class="infos"><a class="titre" href="etagere.html#fiche=${encodeURIComponent(p.ed.id)}">${esc(p.ed.titre)}</a>` +
       `<span class="meta">${esc(p.ed.serie)}${num} · ${esc(p.ed.version)} · ${esc(p.lib)}</span>` +
       `<span class="meta pp-eco">au lieu de ${eur(p.pub)} · ${eur(eco)} d'économie</span>` +
       `<span class="meta pp-source">Source : ${source}</span>` + lotHtml(p) + (p.partie ? '<span class="meta pp-plusvue">Plus vue au dernier relevé : peut-être vendue</span>' : '') +
@@ -1278,7 +1278,7 @@
         .filter((o) => o.marge >= 5 && o.roi >= 0.25).sort((x, y) => y.score - x.score);
       const hautes = liste.filter((o) => o.fiab === 'haute').length;
       const cartes = liste.slice(0, nbOppAffichees).map((o) => {
-        const a = o.a, fiche = `./#fiche=${encodeURIComponent(a.ed.id)}`, n = (a.tous || []).length;
+        const a = o.a, fiche = `etagere.html#fiche=${encodeURIComponent(a.ed.id)}`, n = (a.tous || []).length;
         const num = a.ed.numero && !/^0+$/.test(a.ed.numero) ? ' n° ' + esc(a.ed.numero) : '';
         return `<article class="opp-carte opp-${o.fiab}">
           <div class="opp-tete"><a class="opp-titre" href="${fiche}">${esc(a.ed.titre)}</a><span class="opp-fiab opp-f-${o.fiab}" title="${o.fiab === 'faible' ? esc(o.raison) : o.fiab === 'moyenne' ? 'Cote correcte, mais date de publication inconnue ou ancienne' : 'Cote confirmée par le marché, état précisé, annonce publiée il y a 30 jours ou moins'}">${LIB_FIAB[o.fiab]}</span></div>
@@ -1357,7 +1357,7 @@
     };
     const carteGrilleBase = (a, extra) => {
       const corr = panneauCorrection(a, true);
-      const info = INFO_ED[a.ed.id] || {}, fiche = `./#fiche=${encodeURIComponent(a.ed.id)}`;
+      const info = INFO_ED[a.ed.id] || {}, fiche = `etagere.html#fiche=${encodeURIComponent(a.ed.id)}`;
       const image = info.mini ? `<img src="${esc(info.mini)}" alt="Jaquette de ${esc(a.ed.titre)}" width="320" height="523" loading="lazy" decoding="async">` : `<span class="jaq-vide pp-sans-jaq"><span>${esc(a.ed.titre)}</span></span>`;
       return `<article class="an-carte${a.butin ? ' rc-butin' : ''}">
         <a class="an-jaq" href="${fiche}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">${image}${lotBadge(a)}${a.trouver ? '<span class="an-trouver" title="À trouver">★</span>' : ''}</a>
@@ -1461,7 +1461,7 @@
         return `<article class="rc-ligne${a.butin ? ' rc-butin' : ''}">
         <a class="rc-titre" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">${esc(a.ed.titre)}<span class="sr-only"> : ouvrir l'annonce (nouvel onglet)</span></a>
         <b class="rc-prix">${eur(a.prix)}</b>
-        <span class="rc-ligne2">${a.nouveau ? '<span class="an-new an-new-ligne">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${nbLot(a) ? `<span class="an-lot-ligne" title="Annonce de lot : le prix est la part de ce livre">Lot de ${nbLot(a)} livres${totalLot(a) ? ' · ' + eurLot(totalLot(a)) : ''}</span>` : ''}${datesHtml(a, true)}${a.trouver ?'<span class="pp-trouver rc-trouver">★ À trouver</span>' : ''}${comparaison(a.prix, a.pub, a.v, a.lot, cleRadar(a))}${thermometre(a)}<span class="rc-src">${NOM[a.fam]}</span><span class="rc-meta">${esc(a.ed.serie)} ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]}${a.partie ? ' · plus vue' : ''}</span><span class="rc-actions">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}<a class="rc-fiche" href="./#fiche=${encodeURIComponent(a.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">Fiche ↗</a></span></span>
+        <span class="rc-ligne2">${a.nouveau ? '<span class="an-new an-new-ligne">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${nbLot(a) ? `<span class="an-lot-ligne" title="Annonce de lot : le prix est la part de ce livre">Lot de ${nbLot(a)} livres${totalLot(a) ? ' · ' + eurLot(totalLot(a)) : ''}</span>` : ''}${datesHtml(a, true)}${a.trouver ?'<span class="pp-trouver rc-trouver">★ À trouver</span>' : ''}${comparaison(a.prix, a.pub, a.v, a.lot, cleRadar(a))}${thermometre(a)}<span class="rc-src">${NOM[a.fam]}</span><span class="rc-meta">${esc(a.ed.serie)} ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]}${a.partie ? ' · plus vue' : ''}</span><span class="rc-actions">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}<a class="rc-fiche" href="etagere.html#fiche=${encodeURIComponent(a.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">Fiche ↗</a></span></span>
         ${corr}
       </article>`;
       };
@@ -1726,7 +1726,7 @@
       const pill = (liste, actuel, cle) => liste.map(([v, lib]) => `<button type="button" data-${cle}="${v}" aria-pressed="${String(v) === String(actuel)}">${lib}</button>`).join('');
       const ligneEd = ({ ed }) => {
         const cote = coteDe(ed), num = ed.numero && !/^0+$/.test(ed.numero) ? ` n° ${esc(ed.numero)}` : '';
-        return `<li><a href="./#fiche=${encodeURIComponent(ed.id)}">${esc(ed.titre)}</a><span class="meta">${esc(ed.serie)}${num} · ${esc(ed.version)}</span>${cote ? `<span class="couv-cote">${eur(cote)}</span>` : ''}</li>`;
+        return `<li><a href="etagere.html#fiche=${encodeURIComponent(ed.id)}">${esc(ed.titre)}</a><span class="meta">${esc(ed.serie)}${num} · ${esc(ed.version)}</span>${cote ? `<span class="couv-cote">${eur(cote)}</span>` : ''}</li>`;
       };
       zone.innerHTML = `<section class="couv" aria-label="Annonces par édition">
         ${blocValidation(pill)}

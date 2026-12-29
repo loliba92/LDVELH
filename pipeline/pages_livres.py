@@ -217,7 +217,7 @@ def page_livre(b, freres, web, frag):
   <dl class="livre-faits">{faits_html}</dl>
 </div>
 <aside class="livre-pepite" id="pepite" hidden></aside>
-<p class="actions"><a class="bouton" href="../index.html#fiche={e(b["id"])}">Voir la cote exacte</a> <a class="bouton bouton-clair" href="{e(partage)}" target="_blank" rel="noopener noreferrer">Partager sur Facebook</a></p>
+<p class="actions"><a class="bouton" href="../etagere.html#fiche={e(b["id"])}">Voir la cote exacte</a> <a class="bouton bouton-clair" href="{e(partage)}" target="_blank" rel="noopener noreferrer">Partager sur Facebook</a></p>
 {prix_html}
 {autres}
 {lien_serie}
@@ -362,7 +362,7 @@ def page_index(livres, frag):
 '''
 
 
-PAGES_PUBLIQUES = ["", "le-projet.html", "communaute.html", "aide.html", "contact.html", "confidentialite.html"]
+PAGES_PUBLIQUES = ["", "etagere.html", "le-projet.html", "communaute.html", "aide.html", "contact.html", "confidentialite.html"]
 
 
 def plan_du_site(livres):

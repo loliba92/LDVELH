@@ -165,8 +165,8 @@
     const b = bouton('scan-hero');
     const lancer = () => scanner((isbn) => {
       hq.value = isbn;
-      hero.requestSubmit ? hero.requestSubmit() : hero.dispatchEvent(new Event('submit', { cancelable: true }));
       const livre = window.AjoutRapide && window.AjoutRapide.trouver(isbn);
+      if (!livre || document.body.dataset.page !== 'accueil') hero.requestSubmit ? hero.requestSubmit() : hero.dispatchEvent(new Event('submit', { cancelable: true }));
       if (livre) window.AjoutRapide.ouvrir(livre.id);
     });
     // Le scan est réservé aux comptes : sans compte, la fenêtre de connexion s'ouvre puis le scan démarre
