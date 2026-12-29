@@ -3724,3 +3724,21 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 }
 .fiche-precommande { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 :root .page .note-bas { margin-top: 26px; padding-top: 12px; font-size: var(--t-sm); line-height: 1.5; }
+:root .livre-carte .meta .ed { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+:root .livre-carte .meta .bv { margin-right: 0; }
+/* Ma collection sur ordinateur : repères sur une ligne, menus et graphiques à taille normale */
+@media (min-width: 701px) {
+  :root .hc-cles-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 12px 0 20px; }
+  :root .seg-choix { flex-wrap: nowrap; }
+  :root .seg-choix label { flex: none; margin: 0; }
+  :root .seg-choix select { width: auto; min-width: 220px; max-width: 340px; }
+  :root .rf-graph { padding: 16px 12px 8px; border: 1px solid var(--line); }
+  :root .rf-graph svg, :root #collection .histo svg { max-height: 340px; }
+  :root .rf-nom { font-size: 14px; }
+  :root .rf-valeur { font-size: 16px; }
+}
+@media (min-width: 801px) {
+  :root .hc-grille:has(> .hc-fig) { align-items: stretch; }
+  :root .hc-grille > .hc-fig { display: flex; align-items: center; }
+  :root .hc-grille > .hc-cles { align-content: space-between; }
+}
