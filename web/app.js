@@ -781,30 +781,33 @@
 
   const bandeSerie = window.bandeSerie;
 
+  // Carte d'un livre, commune à l'étagère et à « Ma collection » (dansColl : cote dans l'état possédé, sans case de lot)
+  function carteLivre(b, e, dansColl = false) {
+    const p = b.prix[e.k];
+    const masq = cotesMasquees(), poss = masq ? null : COLL[b.id], souh = masq ? null : SOUH[b.id], incoh = estNiveau3() ? incoherence(b) : null;
+    return `<article class="livre-carte${SEL_LOT.has(b.id) && voitAnnonces() && !dansColl ? ' sel-oui' : ''}${poss && !dansColl ? ' possede-oui' : ''}${poss && poss.vendre ? ' vendre-oui' : ''}${!poss && souh ? ' trouver-oui' : ''}">
+      <button type="button" class="ouvrir" data-id="${esc(b.id)}" aria-label="${esc(b.titre)}, édition ${esc(b.version)}${p != null ? ', ' + (cotesMasquees() ? 'niveau de prix ' + niveauCote(p, e.k) + ' sur 5' : fmt(p)) + ' en ' + e.long.toLowerCase() : ''}${poss ? ', dans ma collection en ' + etatDe(poss.etat).long.toLowerCase() : ''}">
+        ${bandeSerie(b.serie)}
+        <span class="couv">${b.couverture
+          ? `<img src="${esc(racine(b.couverture))}" alt="" width="88" height="124" loading="lazy" decoding="async" data-i="${esc((b.serie || '?').trim().charAt(0).toUpperCase())}">`
+          : tuile(b)}</span>
+        <span class="infos"><span class="titre">${esc(b.titre)}</span><span class="meta" style="display:block"><span class="ed"><b class="bv">${esc(b.version)}</b>${[numero(b).trim(), b.annee].filter(Boolean).map((x) => `<span>${esc(String(x))}</span>`).join('')}</span></span></span>
+      </button>
+      ${window.Notes ? window.Notes.pastille(b.livre_id) : ''}
+      ${voitAnnonces() && !dansColl ? `<button type="button" class="sel-case" data-sel-lot="${esc(b.id)}" aria-pressed="${SEL_LOT.has(b.id)}" aria-label="Ajouter au lot : ${esc(b.titre)}, édition ${esc(b.version)}" title="Ajouter au lot pour estimer un achat groupé"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>` : ''}
+      <div class="etats-carte" role="group" aria-label="Ajouter à ma collection : ${esc(b.titre)}, édition ${esc(b.version)}">${ETATS.map((x) =>
+        `<button type="button" data-etat-possede="${esc(b.id)}" data-e="${x.k}" aria-pressed="${!!poss && poss.etat === x.k}" title="${poss && poss.etat === x.k ? 'Dans ma collection en ' + x.long.toLowerCase() + ' : retirer' : 'Ajouter en ' + x.long.toLowerCase()}" aria-label="${poss && poss.etat === x.k ? 'Retirer de ma collection' : 'Ajouter en ' + x.long.toLowerCase()} : ${esc(b.titre)}, édition ${esc(b.version)}">${ABREGE[x.k]}</button>`).join('')}</div>${poss ? `<button type="button" class="souhait-carte" data-vendre-carte="${esc(b.id)}" aria-pressed="${!!poss.vendre}" title="${poss.vendre ? 'Dans ma liste à vendre : retirer' : 'Mettre à vendre'}" aria-label="${poss.vendre ? 'Retirer de ma liste à vendre' : 'Mettre à vendre'} : ${esc(b.titre)}, édition ${esc(b.version)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="12" r="7"/><path d="M10 12h12M19 9l3 3-3 3"/></svg><span class="souhait-txt">À vendre</span></button>` : `<button type="button" class="souhait-carte" data-souhait-carte="${esc(b.id)}" aria-pressed="${!poss && !!souh}"${poss ? ' disabled' : ''} title="${poss ? 'Déjà dans ma collection' : souh ? 'Dans ma liste à trouver : retirer' : 'Ajouter à ma liste à trouver'}" aria-label="${poss ? 'Déjà dans ma collection' : souh ? 'Retirer de ma liste à trouver' : 'Ajouter à ma liste à trouver'} : ${esc(b.titre)}, édition ${esc(b.version)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="12" r="7"/><path d="M2 12h9M8 9l3 3-3 3"/></svg><span class="souhait-txt">À trouver</span></button>`}
+      ${incoh ? `<span class="incoh-flag" title="${esc(incoh)}">Prix à vérifier</span>` : ''}
+      ${estNiveau3() && estSansRevision(b) ? '<span class="archive-flag" title="Aucun prix révisé : seulement les archives">Prix d\'archive</span>' : ''}
+      <span class="prix${p == null ? ' nul' : ''}">${p == null ? 'Cote indisponible' : coteTxt(p, e.k, true)}${p == null ? '' : `<small>${e.k === 'tres_bon' ? 'TBE' : esc(e.court.toLowerCase())}${dansColl && poss && poss.qte > 1 ? ` <span title="${poss.qte} exemplaires">×${poss.qte}</span>` : ''}</small>`}</span>
+    </article>`;
+  }
+
   function afficherEtagere(liste) {
     const e = etatDe(S.h);
     const tri = trier(liste);
     const vus = tri.slice(0, limite);
-    const cartes = vus.map((b) => {
-      const p = b.prix[e.k];
-      const masq = cotesMasquees(), poss = masq ? null : COLL[b.id], souh = masq ? null : SOUH[b.id], incoh = estNiveau3() ? incoherence(b) : null;
-      return `<article class="livre-carte${SEL_LOT.has(b.id) && voitAnnonces() ? ' sel-oui' : ''}${poss ? ' possede-oui' : ''}${poss && poss.vendre ? ' vendre-oui' : ''}${!poss && souh ? ' trouver-oui' : ''}">
-        <button type="button" class="ouvrir" data-id="${esc(b.id)}" aria-label="${esc(b.titre)}, édition ${esc(b.version)}${p != null ? ', ' + (cotesMasquees() ? 'niveau de prix ' + niveauCote(p, e.k) + ' sur 5' : fmt(p)) + ' en ' + e.long.toLowerCase() : ''}${poss ? ', dans ma collection en ' + etatDe(poss.etat).long.toLowerCase() : ''}">
-          ${bandeSerie(b.serie)}
-          <span class="couv">${b.couverture
-            ? `<img src="${esc(racine(b.couverture))}" alt="" width="88" height="124" loading="lazy" decoding="async" data-i="${esc((b.serie || '?').trim().charAt(0).toUpperCase())}">`
-            : tuile(b)}</span>
-          <span class="infos"><span class="titre">${esc(b.titre)}</span><span class="meta" style="display:block"><span class="ed"><b class="bv">${esc(b.version)}</b>${[numero(b).trim(), b.annee].filter(Boolean).map((x) => `<span>${esc(String(x))}</span>`).join('')}</span></span></span>
-        </button>
-        ${window.Notes ? window.Notes.pastille(b.livre_id) : ''}
-        ${voitAnnonces() ? `<button type="button" class="sel-case" data-sel-lot="${esc(b.id)}" aria-pressed="${SEL_LOT.has(b.id)}" aria-label="Ajouter au lot : ${esc(b.titre)}, édition ${esc(b.version)}" title="Ajouter au lot pour estimer un achat groupé"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>` : ''}
-        <div class="etats-carte" role="group" aria-label="Ajouter à ma collection : ${esc(b.titre)}, édition ${esc(b.version)}">${ETATS.map((x) =>
-          `<button type="button" data-etat-possede="${esc(b.id)}" data-e="${x.k}" aria-pressed="${!!poss && poss.etat === x.k}" title="${poss && poss.etat === x.k ? 'Dans ma collection en ' + x.long.toLowerCase() + ' : retirer' : 'Ajouter en ' + x.long.toLowerCase()}" aria-label="${poss && poss.etat === x.k ? 'Retirer de ma collection' : 'Ajouter en ' + x.long.toLowerCase()} : ${esc(b.titre)}, édition ${esc(b.version)}">${ABREGE[x.k]}</button>`).join('')}</div>${poss ? `<button type="button" class="souhait-carte" data-vendre-carte="${esc(b.id)}" aria-pressed="${!!poss.vendre}" title="${poss.vendre ? 'Dans ma liste à vendre : retirer' : 'Mettre à vendre'}" aria-label="${poss.vendre ? 'Retirer de ma liste à vendre' : 'Mettre à vendre'} : ${esc(b.titre)}, édition ${esc(b.version)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="12" r="7"/><path d="M10 12h12M19 9l3 3-3 3"/></svg><span class="souhait-txt">À vendre</span></button>` : `<button type="button" class="souhait-carte" data-souhait-carte="${esc(b.id)}" aria-pressed="${!poss && !!souh}"${poss ? ' disabled' : ''} title="${poss ? 'Déjà dans ma collection' : souh ? 'Dans ma liste à trouver : retirer' : 'Ajouter à ma liste à trouver'}" aria-label="${poss ? 'Déjà dans ma collection' : souh ? 'Retirer de ma liste à trouver' : 'Ajouter à ma liste à trouver'} : ${esc(b.titre)}, édition ${esc(b.version)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="12" r="7"/><path d="M2 12h9M8 9l3 3-3 3"/></svg><span class="souhait-txt">À trouver</span></button>`}
-        ${incoh ? `<span class="incoh-flag" title="${esc(incoh)}">Prix à vérifier</span>` : ''}
-        ${estNiveau3() && estSansRevision(b) ? '<span class="archive-flag" title="Aucun prix révisé : seulement les archives">Prix d\'archive</span>' : ''}
-        <span class="prix${p == null ? ' nul' : ''}">${p == null ? 'Cote indisponible' : coteTxt(p, e.k, true)}${p == null ? '' : `<small>${e.k === 'tres_bon' ? 'TBE' : esc(e.court.toLowerCase())}</small>`}</span>
-      </article>`;
-    }).join('');
+    const cartes = vus.map((b) => carteLivre(b, e)).join('');
     const reste = tri.length - vus.length;
     $('#resultats').innerHTML = `<div class="rayon">${cartes}</div>` +
       (reste > 0 ? `<button type="button" class="plus" id="plus">Voir ${Math.min(reste, PAR_PAGE)} livres de plus (${reste} restants)</button>` : '');
@@ -2289,10 +2292,14 @@
     return true;
   }
 
+  const CLE_VUE_COLL = 'cdh-coll-vue';
+  let vueColl = 'liste';
+  try { if (localStorage.getItem(CLE_VUE_COLL) === 'jaquettes') vueColl = 'jaquettes'; } catch (e) { /* sans stockage : liste */ }
+  const choixVueColl = () => `<div class="rc-seg" role="group" aria-label="Affichage de mes livres">${[['jaquettes', 'Jaquettes'], ['liste', 'Liste']].map(([k, nom]) => `<button type="button" data-coll-vue="${k}" aria-pressed="${vueColl === k}">${nom}</button>`).join('')}</div>`;
   function listeExemplaires(bl) {
     const triees = bl.lignes.filter((x) => retenue(x)).sort((TRIS[FC.tri] || TRIS.serie)[1]);
     const vus = triees.slice(0, limiteColl);
-    const html = vus.map(({ b, c }) => {
+    const html = vueColl === 'jaquettes' ? `<div class="rayon rayon-coll">${vus.map(({ b, c }) => carteLivre(b, etatDe(c.etat), true)).join('')}</div>` : `<ul class="ex-liste">${vus.map(({ b, c }) => {
       const v = valeurLigne(b, c);
       const nom = `${esc(b.titre)}, édition ${esc(b.version)}`;
       return `<li class="ex" data-ligne="${esc(b.id)}">
@@ -2304,7 +2311,7 @@
           <div class="ex-qte" role="group" aria-label="Exemplaires : ${nom}"><button type="button" data-ex-qte="${esc(b.id)}" data-delta="-1" aria-label="Un exemplaire de moins : ${nom}"${c.qte <= 1 ? ' disabled' : ''}>−</button><output aria-live="polite">${c.qte}</output><button type="button" data-ex-qte="${esc(b.id)}" data-delta="1" aria-label="Un exemplaire de plus : ${nom}"${c.qte >= 99 ? ' disabled' : ''}>+</button></div>
           <button type="button" class="ex-vendre${c.vendre ? ' actif' : ''}" data-ex-vendre="${esc(b.id)}" aria-pressed="${!!c.vendre}" title="${c.vendre ? 'Dans la liste à vendre : retirer' : 'Mettre dans la liste à vendre'}" aria-label="${c.vendre ? 'Retirer de la liste à vendre' : 'Mettre à vendre'} : ${nom}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="12" r="7"/><path d="M10 12h12M19 9l3 3-3 3"/></svg><span>À vendre</span></button>
         </div></li>`;
-    }).join('');
+    }).join('')}</ul>`;
     return { html, reste: triees.length - vus.length, nb: triees.length, ex: triees.reduce((t, x) => t + x.c.qte, 0), valeur: triees.reduce((t, x) => t + (valeurLigne(x.b, x.c) || 0), 0) };
   }
   const texteFiltre = (lst, bl) => (!lst.nb ? (filtresActifs() ? 'Aucun exemplaire ne correspond à ces filtres.' : 'Tous vos livres sont dans la liste à vendre, plus bas.')
@@ -3422,8 +3429,8 @@
       <div class="coll-pane" id="pane-coll-livres" role="tabpanel" aria-labelledby="onglet-coll-livres"${CTAB === 'livres' ? '' : ' hidden'}>
         <h3 id="titre-exemplaires" class="sr-only">Mes livres</h3>
         ${barreFiltres(bl)}
-        <p class="coll-filtre-compte" id="coll-filtre-compte" role="status" aria-live="polite">${texteFiltre(lst, bl)}</p>
-        <ul class="ex-liste" id="coll-lignes">${lst.html}</ul>
+        <div class="coll-tete-liste"><p class="coll-filtre-compte" id="coll-filtre-compte" role="status" aria-live="polite">${texteFiltre(lst, bl)}</p>${choixVueColl()}</div>
+        <div id="coll-lignes">${lst.html}</div>
         <div id="coll-plus-zone">${boutonPlus(lst.reste)}</div>
       </div>
       <div class="coll-pane" id="pane-coll-analyse" role="tabpanel" aria-labelledby="onglet-coll-analyse"${CTAB === 'analyse' ? '' : ' hidden'}>${analysePane(bl)}</div>
@@ -3475,6 +3482,14 @@
         if (bEtat) COLL[id].etat = bEtat.dataset.e;
         else COLL[id].qte = Math.min(99, Math.max(1, COLL[id].qte + (+bQte.dataset.delta)));
         sauverColl(); afficher();
+        return;
+      }
+      const bVue = t.closest('[data-coll-vue]');
+      if (bVue) {
+        vueColl = bVue.dataset.collVue;
+        try { localStorage.setItem(CLE_VUE_COLL, vueColl); } catch (er) { /* tant pis */ }
+        document.querySelectorAll('[data-coll-vue]').forEach((x) => x.setAttribute('aria-pressed', String(x === bVue)));
+        majListe();
         return;
       }
       const tImp = t.closest('[data-importer-liste]'), tExp = t.closest('[data-exporter]');
