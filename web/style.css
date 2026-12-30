@@ -3941,3 +3941,8 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 .damier-mini .damier-aide { padding: 4px 0 8px; }
 .nouvelle .tete-page .guide-maj { margin: 10px 0 0; font: 700 clamp(1.35rem, 4.6vw, 1.75rem)/1.2 var(--f-display); }
 .menu-date { color: var(--muted); }
+/* Livre à vendre ou à trouver : le bouton actif devient un bandeau plein, avec le ✓ des états choisis */
+:root .rayon .livre-carte:is(.vendre-oui, .trouver-oui) .souhait-carte { justify-content: center; margin: 6px 0; min-height: 36px; background: var(--vert-t); color: var(--bg); font-size: var(--t-base); font-weight: 700; }
+:root .rayon .livre-carte.vendre-oui .souhait-carte { background: var(--rouge-t); }
+:root .rayon .livre-carte:is(.vendre-oui, .trouver-oui) .souhait-carte svg { display: none; }
+.rayon .livre-carte:is(.vendre-oui, .trouver-oui) .souhait-txt::before { content: "✓ "; content: "✓ " / ""; }

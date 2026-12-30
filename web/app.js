@@ -829,8 +829,9 @@
   function carteLivre(b, e, dansColl = false) {
     const p = b.prix[e.k];
     const masq = cotesMasquees(), poss = masq ? null : COLL[b.id], souh = masq ? null : SOUH[b.id], incoh = estNiveau3() ? incoherence(b) : null;
+    const statut = poss && poss.vendre ? 'À vendre' : !poss && souh ? 'À trouver' : '';
     return `<article class="livre-carte${SEL_LOT.has(b.id) && voitAnnonces() && !dansColl ? ' sel-oui' : ''}${poss && !dansColl ? ' possede-oui' : ''}${poss && poss.vendre ? ' vendre-oui' : ''}${!poss && souh ? ' trouver-oui' : ''}">
-      <button type="button" class="ouvrir" data-id="${esc(b.id)}" aria-label="${esc(b.titre)}, édition ${esc(b.version)}${p != null ? ', ' + (cotesMasquees() ? 'niveau de prix ' + niveauCote(p, e.k) + ' sur 5' : fmt(p)) + ' en ' + e.long.toLowerCase() : ''}${poss ? ', dans ma collection en ' + etatDe(poss.etat).long.toLowerCase() : ''}">
+      <button type="button" class="ouvrir" data-id="${esc(b.id)}" aria-label="${esc(b.titre)}, édition ${esc(b.version)}${p != null ? ', ' + (cotesMasquees() ? 'niveau de prix ' + niveauCote(p, e.k) + ' sur 5' : fmt(p)) + ' en ' + e.long.toLowerCase() : ''}${poss ? ', dans ma collection en ' + etatDe(poss.etat).long.toLowerCase() : ''}${statut ? ', ' + statut.toLowerCase() : ''}">
         ${bandeSerie(b.serie)}
         <span class="couv">${b.couverture
           ? `<img src="${esc(racine(b.couverture))}" alt="" width="88" height="124" loading="lazy" decoding="async" data-i="${esc((b.serie || '?').trim().charAt(0).toUpperCase())}">`
