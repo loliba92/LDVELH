@@ -57,15 +57,17 @@ window.Compte = (function () {
   // Niveau minimum pour voir la ligne : Héros (tout compte connecté), niveau 2, niveau 3 (qui voit aussi ce qui est réservé aux niveaux d'en dessous)
 
   // Guide PDF : nom du fichier lu une seule fois dans data/guide.json (sorciers et Zagor)
-  var guideFichier = '', guideDemande = false;
+  var guideFichier = '', guideDate = '', guideDemande = false;
   function lireGuide() {
     if (guideDemande || (role !== 'admin' && role !== 'superadmin')) return;
     guideDemande = true;
     fetch('data/guide.json', { cache: 'no-cache' }).then(function (x) { return x.ok ? x.json() : null; }).then(function (g) {
-      if (g && /^guide-reference-[0-9a-f]{32}\.pdf$/.test(g.fichier || '')) { guideFichier = g.fichier; dessiner(); }
+      if (g && /^guide-reference-[0-9a-f]{32}\.pdf$/.test(g.fichier || '')) { guideFichier = g.fichier; guideDate = /^\d{4}-\d\d-\d\d$/.test(g.date || '') ? g.date : ''; dessiner(); }
     }).catch(function () { /* pas de guide : la ligne reste cachée */ });
   }
 
+  // Date de génération dans le nom du fichier : deux guides téléchargés ne se confondent pas
+  function suffixeDate() { return guideDate ? '-' + guideDate : ''; }
   // Guide PDF personnalisé : le nom de la personne est écrit au pied de chaque page (hors couverture), dans le navigateur ; jamais d'adresse
   var PDFLIB = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
   function nomGuide() {
@@ -94,7 +96,7 @@ window.Compte = (function () {
     var sansNom = role === 'superadmin';          // le Zagor reçoit le guide d'origine, sans nom ni mention en pied de page
     return Promise.all([sansNom ? null : chargerPdfLib(), fetch(brut).then(function (x) { if (!x.ok) throw new Error('guide'); return x.arrayBuffer(); })]).then(function (t) {
       if (sansNom) {
-        enregistrer(new Blob([t[1]], { type: 'application/pdf' }), 'guide-reference.pdf');
+        enregistrer(new Blob([t[1]], { type: 'application/pdf' }), 'guide-reference' + suffixeDate() + '.pdf');
         annoncer('Guide enregistré.');
         return;
       }
@@ -113,14 +115,14 @@ window.Compte = (function () {
           doc.setSubject((doc.getSubject() || '') + ' · Offert à ' + propre);
           return doc.save().then(function (octets) {
             var court = propre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-            enregistrer(new Blob([octets], { type: 'application/pdf' }), 'guide-reference' + (court ? '-' + court : '') + '.pdf');
+            enregistrer(new Blob([octets], { type: 'application/pdf' }), 'guide-reference' + (court ? '-' + court : '') + suffixeDate() + '.pdf');
             annoncer('Guide enregistré.');
           });
         });
       });
     }).catch(function () {          // repli : le guide d'origine, sans le nom
       var a = document.createElement('a');
-      a.href = brut; a.download = ''; document.body.appendChild(a); a.click(); a.remove();
+      a.href = brut; a.download = 'guide-reference' + suffixeDate() + '.pdf'; document.body.appendChild(a); a.click(); a.remove();
       annoncer('Guide téléchargé.');
     });
   }
@@ -142,7 +144,7 @@ window.Compte = (function () {
       (role === 'admin' || role === 'superadmin' ? '<li><a href="butin.html">' + ico('butin') + 'Butins et Annonces</a></li>' : '') +
       (role === 'admin' || role === 'superadmin' ? '<li><a href="ajouter.html">' + ico('demande') + 'Ajouter des livres</a></li>' : '') +
       (role === 'admin' || role === 'superadmin' ? '<li><a href="evolutions.html">' + ico('butin') + 'Évolutions des prix</a></li>' : '') +
-      (guideFichier && (role === 'admin' || role === 'superadmin') ? '<li><a href="' + guideFichier + '" data-compte="guide" target="_blank" rel="noopener">' + ico('livre') + 'Guide de référence (PDF)</a></li>' : '') +
+      (guideFichier && (role === 'admin' || role === 'superadmin') ? '<li><a href="' + guideFichier + '" data-compte="guide" target="_blank" rel="noopener">' + ico('livre') + 'Guide de référence (PDF)' + (guideDate ? '<span class="menu-date"> · ' + new Date(guideDate + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ') + '</span>' : '') + '</a></li>' : '') +
       (role === 'superadmin' ? '<li class="compte-section">Gestion</li><li><a href="revue-prix.html">' + ico('espace') + 'Prix et corrections</a></li>' : '') +
       (role === 'superadmin' && window.Compte.avecEquipe ? '<li><a href="equipe.html">' + ico('equipe') + 'Équipe</a></li>' : '') +
       (e.cle === 'a-jour' ? '<li><button type="button" class="bouton-lien" data-compte="sync">' + ico('sync') + 'Synchroniser maintenant</button></li>' : '') +
