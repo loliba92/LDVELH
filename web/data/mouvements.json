@@ -22,6 +22,21 @@
    "recalibre": false
   },
   {
+   "id": "9782070610402",
+   "isbn13": "9782070610402",
+   "titre": "Le Talisman de la Mort",
+   "serie": "Défis Fantastiques",
+   "numero": "289",
+   "version": "V3",
+   "etat": "bon",
+   "avant": 4.73,
+   "apres": 5.36,
+   "pct": 0.133,
+   "nature": "annonces",
+   "nb": 26,
+   "recalibre": false
+  },
+  {
    "id": "9782070335404",
    "isbn13": "9782070335404",
    "titre": "Les Esclaves de l'Eternité",
@@ -38,12 +53,12 @@
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 2,
+ "nb_grands_mouvements": 3,
  "modele": {
   "actif": false,
   "n_paires": 343,
-  "gain": 0.014,
-  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.001
+  "gain": 0.016,
+  "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
+  "rapport_global": 1.003
  }
 }
