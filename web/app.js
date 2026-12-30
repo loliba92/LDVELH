@@ -547,14 +547,17 @@
   // Deux courbes aux dates des relevés : la principale (trait et points) et le repère (pointillé, facultatif), en échelle logarithmique
   function courbeCote(mine, repere, libelle) {
     const D = HIST.dates, tous = [...mine, ...repere].filter((v) => v != null), maxi = Math.max(...tous), mini = Math.min(...tous);
-    const W = 350, H = 150, gx = 40, gy = 12, gb = 26, dr = 12, lo = Math.log(mini * 0.9), hi = Math.log(maxi * 1.1);
+    const W = 350, H = 150, gx = 40, gy = 12, gb = 26, dr = 12;
+    // Courbe seule : l'échelle va du prix le plus bas au plus haut, avec un écart d'au moins 1 %
+    const milieu = Math.log(mini * maxi) / 2, demi = Math.max(Math.log(maxi / mini) / 2, 0.005) * 1.1;
+    const [lo, hi] = repere.length ? [Math.log(mini * 0.9), Math.log(maxi * 1.1)] : [milieu - demi, milieu + demi];
     const X = (i) => gx + (i / (D.length - 1)) * (W - gx - dr), Y = (v) => gy + (H - gy - gb) * (1 - (Math.log(v) - lo) / (hi - lo));
     const trace = (l) => l.map((v, i) => (v == null ? '' : `${i && l[i - 1] != null ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`)).join('');
     return `<svg class="fp-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(libelle)}">`
       + `<line x1="${gx}" x2="${W - dr}" y1="${H - gb}" y2="${H - gb}" class="fp-gr"/>`
       + `${repere.length ? `<path d="${trace(repere)}" class="fp-l-med"/>` : ''}<path d="${trace(mine)}" class="fp-l-moi"/>`
       + mine.map((v, i) => (v == null ? '' : `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${i === mine.length - 1 ? 4 : 2.2}" class="fp-moi"/>`)).join('')
-      + `<text x="${gx - 6}" y="${(Y(maxi) + 4).toFixed(1)}" text-anchor="end" class="fp-ax">${fmt(maxi)}</text>${maxi / mini > 1.02 ? `<text x="${gx - 6}" y="${(Y(mini) + 4).toFixed(1)}" text-anchor="end" class="fp-ax">${fmt(mini)}</text>` : ''}`
+      + `<text x="${gx - 6}" y="${(Y(maxi) + 4).toFixed(1)}" text-anchor="end" class="fp-ax">${fmt(maxi)}</text>${(repere.length ? maxi / mini > 1.02 : fmt(maxi) !== fmt(mini)) ? `<text x="${gx - 6}" y="${(Y(mini) + 4).toFixed(1)}" text-anchor="end" class="fp-ax">${fmt(mini)}</text>` : ''}`
       + `<text x="${gx}" y="${H - 8}" class="fp-ax">${jourCourt(D[0])}</text><text x="${W - dr}" y="${H - 8}" text-anchor="end" class="fp-ax">${jourCourt(D[D.length - 1])}</text></svg>`;
   }
   // Mêmes livres à toutes les dates : une date sans cote reprend la dernière connue, le dernier point est la cote du jour
