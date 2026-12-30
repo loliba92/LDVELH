@@ -544,7 +544,7 @@
     const pct = v1 / v0 - 1;
     return Math.abs(pct) < 0.005 ? `${nom} stable depuis le ${jourCourt(depuis)} : ${fmt(v1)}.` : `${fmt(v0)} le ${jourCourt(depuis)}, ${fmt(v1)} aujourd'hui (${pct > 0 ? '+' : '−'}${(Math.abs(pct) * 100).toFixed(1).replace('.', ',')}\u00a0%).`;
   }
-  // Deux courbes aux dates des relevés : la principale (trait et points) et le repère (pointillé), en échelle logarithmique
+  // Deux courbes aux dates des relevés : la principale (trait et points) et le repère (pointillé, facultatif), en échelle logarithmique
   function courbeCote(mine, repere, libelle) {
     const D = HIST.dates, tous = [...mine, ...repere].filter((v) => v != null), maxi = Math.max(...tous), mini = Math.min(...tous);
     const W = 350, H = 150, gx = 40, gy = 12, gb = 26, dr = 12, lo = Math.log(mini * 0.9), hi = Math.log(maxi * 1.1);
@@ -552,7 +552,7 @@
     const trace = (l) => l.map((v, i) => (v == null ? '' : `${i && l[i - 1] != null ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`)).join('');
     return `<svg class="fp-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(libelle)}">`
       + `<line x1="${gx}" x2="${W - dr}" y1="${H - gb}" y2="${H - gb}" class="fp-gr"/>`
-      + `<path d="${trace(repere)}" class="fp-l-med"/><path d="${trace(mine)}" class="fp-l-moi"/>`
+      + `${repere.length ? `<path d="${trace(repere)}" class="fp-l-med"/>` : ''}<path d="${trace(mine)}" class="fp-l-moi"/>`
       + mine.map((v, i) => (v == null ? '' : `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${i === mine.length - 1 ? 4 : 2.2}" class="fp-moi"/>`)).join('')
       + `<text x="${gx - 6}" y="${(Y(maxi) + 4).toFixed(1)}" text-anchor="end" class="fp-ax">${fmt(maxi)}</text>${maxi / mini > 1.02 ? `<text x="${gx - 6}" y="${(Y(mini) + 4).toFixed(1)}" text-anchor="end" class="fp-ax">${fmt(mini)}</text>` : ''}`
       + `<text x="${gx}" y="${H - 8}" class="fp-ax">${jourCourt(D[0])}</text><text x="${W - dr}" y="${H - 8}" text-anchor="end" class="fp-ax">${jourCourt(D[D.length - 1])}</text></svg>`;
@@ -572,12 +572,10 @@
       s[n - 1] = b.prix[e.k];
       return s;
     });
-    const jours = D.map((_, i) => stat(series.map((s) => ({ prix: { [e.k]: s[i] } })), e.k));
-    const moy = jours.map((s) => s.avg), med = jours.map((s) => s.med), etat = e.long.toLowerCase();
-    const phrase = phraseCote('Prix moyen', moy[0], moy[n - 1], D[0]).replace(/^(?=\d)/, 'Prix moyen : ');
+    const prix = D.map((_, i) => series.reduce((t, x) => t + x[i], 0) / series.length), etat = e.long.toLowerCase();
+    const phrase = phraseCote('Prix', prix[0], prix[n - 1], D[0]);
     zone.innerHTML = `<h3 id="titre-temps">Le prix dans le temps · ${esc(etat)}</h3><p class="sous">${phrase}</p>
-      <div class="fp-cadre">${courbeCote(moy, med, `Prix moyen en ${etat} du ${jourCourt(D[0])} au ${jourCourt(D[n - 1])} : ${phrase} Médiane : ${fmt(med[n - 1])}.`)}</div>
-      <p class="fp-leg"><span><i class="fp-pastille-moi"></i>Prix moyen</span><span><i class="fp-pastille-med"></i>Médiane : ${fmt(med[n - 1])}</span></p>`;
+      <div class="fp-cadre">${courbeCote(prix, [], `Prix de la sélection en ${etat} du ${jourCourt(D[0])} au ${jourCourt(D[n - 1])} : ${phrase}`)}</div>`;
   }
 
   /* ---------- Histogramme des fréquences ---------- */
