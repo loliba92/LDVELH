@@ -15,10 +15,10 @@
    "version": "V3",
    "etat": "bon",
    "avant": 5.58,
-   "apres": 6.39,
-   "pct": 0.145,
+   "apres": 6.35,
+   "pct": 0.138,
    "nature": "annonces",
-   "nb": 8,
+   "nb": 9,
    "recalibre": false
   },
   {
