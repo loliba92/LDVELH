@@ -1195,7 +1195,8 @@
       }));
       const ligneFiche = (r) => {
         const plusVue = !enLigne(r.origine) && !!(r.vue && ANN.date_ebay && r.vue < ANN.date_ebay);
-        const cPrix = `<td class="ann-prix" data-l="Prix"${r.nu != null && r.nu !== r.prix ? ` title="${esc(`Prix livré, dont ${fmt(Math.round((r.prix - r.nu) * 100) / 100)} de frais`)}"` : ''}>${fmt(r.prix)}</td>`;
+        const [sansPort, livre] = window.prixAnnonce(r.prix, r.nu, fmt);
+        const cPrix = `<td class="ann-prix" data-l="Prix">${sansPort}<span class="an-livre">${livre}</span></td>`;
         const cEtat = `<td class="ann-etat" data-l="État"><span class="ann-badge ann-badge-${r.e.k}" role="img" title="${esc(r.e.long)}" aria-label="${esc(r.e.long)}">${ABREGE[r.e.k]}</span></td>`;
         const cAnnonce = `<td class="ann-annonce">${lienAnn(r.origine, r.lien, r.titre)}${r.origine === 'titre' ? '<span class="ann-titre">trouvée par le titre</span>' : ''}${plusVue ? `<span class="ann-titre" title="Plus vue depuis le ${dateCourte(r.vue)}">plus vue</span>` : ''}</td>`;
         const cEcart = `<td class="ann-ecart" data-l="Écart">${r.v ? `<span class="rc-pastille ${VERDICTS_IMP[r.v][1]}">${VERDICTS_IMP[r.v][0]}</span>` : ''}${r.cote != null ? `<span class="ann-site">site ${fmt(r.cote)} · ${r.ecart > 0 ? '+' : r.ecart < 0 ? '−' : ''}${Math.abs(r.ecart)} %</span>` : ''}</td>`;

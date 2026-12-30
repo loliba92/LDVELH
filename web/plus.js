@@ -8,6 +8,9 @@
   };
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   window.couleurSerie = (s) => COULEUR_SERIE[s] || '';
+  // Prix d'une annonce : [prix sans le port, mention du prix livré] ; `nu` : prix sans frais, vide s'il n'est pas connu
+  window.prixAnnonce = (livre, nu, ecrire) => (nu == null || nu > livre ? [ecrire(livre), '(port non précisé)']
+    : nu === livre ? [ecrire(livre), '(port compris)'] : [ecrire(nu), `(${ecrire(livre)} livré)`]);
   window.bandeSerie = (s) => `<span class="serie-bande"${COULEUR_SERIE[s] ? ` style="--serie:${COULEUR_SERIE[s]}"` : ''}>${esc(s)}</span>`;
 })();
 
