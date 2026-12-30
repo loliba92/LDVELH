@@ -749,7 +749,7 @@
     EDITIONS.forEach((ed) => ETATS.forEach(([cle, lib]) => {
       const l = ed.etats[cle], pub = l && l.publie, liste = ed.isbn && BUT.annonces[ed.isbn] && BUT.annonces[ed.isbn][cle];
       if (!pub || !liste) return;
-      liste.forEach(([prix, titre, lien, origine, vue, suppose]) => {
+      liste.forEach(([prix, titre, lien, origine, vue, suppose, nu]) => {
         if (estVendue({ lien, ed }, corr)) return;
         if (nbLot({ titre }) || (BUT.lots && BUT.lots[lien])) return;                                // annonce de lot : pas de carte au Butin
         if (origine === 'librairie' && cle === 'convenable') return;                                  // exemplaire abîmé en librairie (fiche : « Un peu abîmé ») : pas une pépite
@@ -757,7 +757,7 @@
         if (partie && !plusVueRecente(vue, BUT.date_ebay)) return;
         if (prix > SEUIL_PEPITE * pub || pub - prix < ECONOMIE_MINI) return;
         const raisons = pointsAVerifier(origine, suppose);
-        lignes.push({ ed, cle, lib, prix, pub, titre, lien, origine, raisons, vue, partie, premiere: (BUT.premieres && BUT.premieres[lien]) || vue });
+        lignes.push({ ed, cle, lib, prix, nu, pub, titre, lien, origine, raisons, vue, partie, premiere: (BUT.premieres && BUT.premieres[lien]) || vue });
       });
     }));
     return lignes.sort((x, y) => (y.pub - y.prix) - (x.pub - x.prix));
@@ -1359,6 +1359,7 @@
       const corr = panneauCorrection(a, true);
       const info = INFO_ED[a.ed.id] || {}, fiche = `etagere.html#fiche=${encodeURIComponent(a.ed.id)}`;
       const image = info.mini ? `<img src="${esc(info.mini)}" alt="Jaquette de ${esc(a.ed.titre)}" width="320" height="523" loading="lazy" decoding="async">` : `<span class="jaq-vide pp-sans-jaq"><span>${esc(a.ed.titre)}</span></span>`;
+      const [sansPort, livre] = window.prixAnnonce(a.prix, a.nu, eur);
       const reserve = a.aberrant ? 'exclue du pricing' : a.butin && (a.points || []).length ? 'à vérifier' : '';
       return `<article class="livre-carte an-fiche">
         <a class="ouvrir" href="${fiche}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">
@@ -1368,7 +1369,7 @@
           <span class="infos"><span class="titre">${esc(a.ed.titre)}</span><span class="meta" style="display:block"><span class="ed">${a.ed.version ? `<b class="bv">${esc(a.ed.version)}</b>` : ''}${a.ed.numero && !/^0+$/.test(a.ed.numero) ? `<span>n° ${esc(a.ed.numero)}</span>` : ''}${info.annee ? `<span>${esc(String(info.annee))}</span>` : ''}</span></span></span>
         </a>
         <div class="an-verdict">${a.pub == null ? '<span class="rc-vs">Pas de prix du site</span>' : pastilleVerdict(a.v, VERDICTS[a.v][0], cleRadar(a))}</div>
-        <span class="prix">${eur(a.prix)}${a.pub != null ? `<small>${ecartHtml(a)}</small>` : ''}</span>
+        <span class="prix">${sansPort}${a.pub != null ? `<small>${ecartHtml(a)}</small>` : ''}<span class="an-livre">${livre}</span></span>
         <a class="an-lien" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">Voir l'annonce ↗<span class="sr-only"> (nouvel onglet) : ${esc(a.ed.titre)}</span></a>
         <details class="an-plus"><summary>Détails${reserve ? ` · ${reserve}` : ''}</summary>
           <div class="an-corps">
@@ -1389,7 +1390,7 @@
     // Butin : mêmes cartes que l'onglet Annonces, pour les seules annonces du Butin
     const RADAR_BUTIN = new Map();
     carteButin = (p, groupe) => {
-      const a = { ed: p.ed, trouver: p.trouver, lib: p.lib, cle: p.cle, prix: p.prix, pub: p.pub, v: verdictDe(p.prix, p.pub), titre: p.titre, lien: p.lien, fam: famille(p.origine), vue: p.vue, partie: p.partie, butin: true, points: p.raisons, aberrant: false,
+      const a = { ed: p.ed, trouver: p.trouver, lib: p.lib, cle: p.cle, prix: p.prix, nu: p.nu, pub: p.pub, v: verdictDe(p.prix, p.pub), titre: p.titre, lien: p.lien, fam: famille(p.origine), vue: p.vue, partie: p.partie, butin: true, points: p.raisons, aberrant: false,
         premiere: p.premiere || '', publiee: (BUT.publiees && BUT.publiees[p.lien]) || '' };
       const f = fraicheurDe(a); a.ageJ = f.jours; a.ageEstime = f.estime; a.nouveau = f.jours != null && !f.estime && f.jours <= 2;
       const t = (groupe || [a.prix]).slice().sort((x, y) => x - y); a.tous = t;
@@ -1413,11 +1414,11 @@
       const toutes = [], sw = souhaits(), corr = corrigees();
       Object.keys(ANN.annonces).forEach((isbn) => {
         const ed = parIsbn.get(isbn); if (!ed) return;
-        ETATS.forEach(([cle, lib]) => (ANN.annonces[isbn][cle] || []).forEach(([prix, titre, lien, origine, vue, suppose]) => {
+        ETATS.forEach(([cle, lib]) => (ANN.annonces[isbn][cle] || []).forEach(([prix, titre, lien, origine, vue, suppose, nu]) => {
           if (estVendue({ lien, ed }, corr)) return;
           const partie = !!(vue && dateRef(origine) && vue < dateRef(origine));
           const pub = ed.etats[cle] && ed.etats[cle].publie, butin = !!pub && prix <= SEUIL_PEPITE * pub && pub - prix >= ECONOMIE_MINI && !partie;
-          toutes.push({ ed, trouver: !!sw[ed.id], lib, cle, prix, pub, v: verdictDe(prix, pub), titre, lien, fam: famille(origine), vue, partie, butin, points: pointsAVerifier(origine, suppose), premiere: (ANN.premieres && ANN.premieres[lien]) || '', publiee: (ANN.publiees && ANN.publiees[lien]) || '' });
+          toutes.push({ ed, trouver: !!sw[ed.id], lib, cle, prix, nu, pub, v: verdictDe(prix, pub), titre, lien, fam: famille(origine), vue, partie, butin, points: pointsAVerifier(origine, suppose), premiere: (ANN.premieres && ANN.premieres[lien]) || '', publiee: (ANN.publiees && ANN.publiees[lien]) || '' });
           // une librairie n'est pas une annonce de particulier : sa cote suit sa propre règle
           { const z = toutes[toutes.length - 1]; const tbe = ed.etats.tres_bon && ed.etats.tres_bon.publie; z.aberrant = z.fam !== 'librairie' && !!tbe && prix >= SEUIL_ABERRANT * tbe; z.rech = norm(`${ed.titre} ${ed.serie} ${ed.version} ${titre}`); const f = fraicheurDe(z); z.ageJ = f.jours; z.ageEstime = f.estime; z.nouveau = f.jours != null && !f.estime && f.jours <= 2; }
         }));
@@ -1468,10 +1469,10 @@
       const lbl = $('#rc-aberr-nb'); if (lbl) lbl.textContent = nbAbs ? `(${nbAbs})` : '';
       etat.textContent = `Mis à jour le ${jour(ANN.date)}`;
       const carteListe = (a) => {
-        const corr = panneauCorrection(a, true);
+        const corr = panneauCorrection(a, true), [sansPort, livre] = window.prixAnnonce(a.prix, a.nu, eur);
         return `<article class="rc-ligne${a.butin ? ' rc-butin' : ''}" style="--serie:${window.couleurSerie(a.ed.serie) || '#dededa'}">
         <a class="rc-titre" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">${esc(a.ed.titre)}<span class="sr-only"> : ouvrir l'annonce (nouvel onglet)</span></a>
-        <b class="rc-prix">${eur(a.prix)}</b>
+        <b class="rc-prix">${sansPort}<span class="an-livre">${livre}</span></b>
         <span class="rc-ligne2">${a.nouveau ? '<span class="an-new an-new-ligne">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${nbLot(a) ? `<span class="an-lot-ligne" title="Annonce de lot : le prix est la part de ce livre">Lot de ${nbLot(a)} livres${totalLot(a) ? ' · ' + eurLot(totalLot(a)) : ''}</span>` : ''}${datesHtml(a, true)}${a.trouver ?'<span class="pp-trouver rc-trouver">★ À trouver</span>' : ''}${comparaison(a.prix, a.pub, a.v, a.lot, cleRadar(a))}${thermometre(a)}<span class="rc-src">${NOM[a.fam]}</span><span class="rc-meta">${esc(a.ed.serie)} ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]}${a.partie ? ' · plus vue' : ''}</span><span class="rc-actions">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}<a class="rc-fiche" href="etagere.html#fiche=${encodeURIComponent(a.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">Fiche ↗</a></span></span>
         ${corr}
       </article>`;

@@ -388,26 +388,37 @@ def etapes_validation(dossier, jours=30):
 
 
 def frais_par_lien(dossier):
-    """Prix nu et frais de chaque annonce, même règle que annonces_cumulees : {lien: (prix nu, frais)}."""
+    """Prix nu et frais de chaque annonce : {lien: (prix nu, frais)}. Une annonce dont le port n'est pas connu n'y figure pas."""
     sortie = {}
-    for f in sorted(dossier.glob("annonces-*-20*.csv")) + sorted(dossier.glob("incertaines-*-20*.csv")):
+    for f in sorted(dossier.glob("annonces-*.csv")) + sorted(dossier.glob("incertaines-*.csv")):
         with open(f, encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh):
                 prix = float(r["prix"])
-                brut_fdp = (r.get("fdp") or "").strip()
+                brut_fdp, port = (r.get("fdp") or "").strip(), (r.get("port") or "").strip()
                 if brut_fdp and not (r["trouvee_par"] == "leboncoin" and float(brut_fdp) == 0):
                     fdp = float(brut_fdp)
                 elif r["trouvee_par"] in ("vinted", "leboncoin"):
                     fdp = prix_livre_vinted(prix) - prix
+                elif port:          # eBay : le prix relevé contient déjà le port
+                    fdp = float(port)
+                    prix -= fdp
                 else:
-                    fdp = 0.0
+                    sortie.pop(r["lien"], None)
+                    continue
                 sortie[r["lien"]] = (round(prix, 2), round(fdp, 2))
     return sortie
 
 
 def avec_frais(par_isbn, frais):
-    """Chaque annonce garde son prix affiché (colonne 1) et ajoute son prix nu et ses frais (colonnes 7 et 8). Les calculs n'en tiennent pas compte."""
-    return {isbn: {e: [ligne + list(frais[ligne[2]]) if ligne[2] in frais else ligne for ligne in liste] for e, liste in par.items()} for isbn, par in par_isbn.items()}
+    """Chaque annonce garde son prix livré (colonne 1) et ajoute son prix nu et ses frais (colonnes 7 et 8). Les calculs n'en tiennent pas compte.
+    Un livre d'un lot porte sa part du prix nu et des frais."""
+    def ligne_avec(a):
+        nu, fdp = (a[0] - FRAIS_LIBRAIRIE, FRAIS_LIBRAIRIE) if a[3] == "librairie" else frais.get(a[2], (0, 0))
+        if nu <= 0:
+            return a
+        part = round(a[0] * nu / (nu + fdp), 2)
+        return a + [part, round(a[0] - part, 2)]
+    return {isbn: {e: [ligne_avec(a) for a in liste] for e, liste in par.items()} for isbn, par in par_isbn.items()}
 
 
 def annonces_cumulees(fichiers, jours=JOURS_ANNONCES, publiees=None, corrections=None):

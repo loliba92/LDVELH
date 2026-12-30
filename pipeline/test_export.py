@@ -2,7 +2,7 @@ import sys, tempfile, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from datetime import date
-from export_site import duree_en_ligne, mettre_a_jour_disparues, aligner, annonces_cumulees, annonces_incertaines, extraire_butin, totaux_lots, liens_vendus_le, calculer_offre, premieres_vues, fabriquer_minis, source_de_ligne, rapprocher_etat
+from export_site import avec_frais, frais_par_lien, duree_en_ligne, mettre_a_jour_disparues, aligner, annonces_cumulees, annonces_incertaines, extraire_butin, totaux_lots, liens_vendus_le, calculer_offre, premieres_vues, fabriquer_minis, source_de_ligne, rapprocher_etat
 
 
 def e(prix):
@@ -161,6 +161,17 @@ class TestAnnoncesFdp(unittest.TestCase):
             liste = annonces_cumulees([f])["111"]["bon"]
         self.assertEqual({a[2]: a[0] for a in liste}, {"https://www.vinted.fr/items/1-a": 14.2, "https://www.leboncoin.fr/ad/livres/2": 16.3,
                                                        "https://www.vinted.fr/items/3-c": 14.2})            # Leboncoin sans fdp : même prix livré que Vinted
+
+    def test_prix_nu_et_frais_de_chaque_annonce(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "annonces-2026-12-30.csv").write_text("isbn13,etat,prix,titre,lien,age_jours,trouvee_par,etat_suppose,port\n"
+                                                          "111,bon,15.50,A,ebay-port,1,titre,0,3.50\n111,bon,9.00,B,ebay-compris,1,isbn,0,0.00\n111,bon,8.00,C,ebay-inconnu,1,isbn,0,\n", encoding="utf-8")
+            Path(d, "annonces-vinted-2026-12-30.csv").write_text("isbn13,etat,prix,titre,lien,age_jours,trouvee_par,fdp\n111,bon,40.00,D,lot,1,vinted,10.00\n", encoding="utf-8")
+            frais = frais_par_lien(Path(d))
+        lignes = [[15.5, "A", "ebay-port", "titre", None, 0], [9.0, "B", "ebay-compris", "isbn", None, 0], [8.0, "C", "ebay-inconnu", "isbn", None, 0],
+                  [5.0, "D", "lot", "vinted", None, 0], [8.3, "E", "librairie", "librairie", None, 1]]
+        liste = avec_frais({"111": {"bon": lignes}}, frais)["111"]["bon"]
+        self.assertEqual([a[6:] for a in liste], [[12.0, 3.5], [9.0, 0.0], [], [4.0, 1.0], [3.8, 4.5]])          # lot : la part du livre, pas le lot entier
 
 
 class TestCaptures(unittest.TestCase):
