@@ -3939,3 +3939,5 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 .dm-grille { color: var(--text); text-decoration: none; }
 .damier-mini small { display: block; }
 .damier-mini .damier-aide { padding: 4px 0 8px; }
+.nouvelle .tete-page .guide-maj { margin: 10px 0 0; font: 700 clamp(1.35rem, 4.6vw, 1.75rem)/1.2 var(--f-display); }
+.menu-date { color: var(--muted); }

@@ -27,6 +27,14 @@
     if (!a.classList.contains('bouton')) a.textContent = adresse;
     a.setAttribute('aria-label', a.classList.contains('bouton') ? 'Écrire à ' + adresse : 'Écrire à ' + adresse + ' (ouvre votre messagerie)');
   });
+  // Page du guide PDF : date du dernier guide publié ; sans réponse, « Mis à jour chaque jour » reste affiché
+  var dateGuide = document.querySelector('[data-guide-date]');
+  if (dateGuide) {
+    fetch('data/guide.json', { cache: 'no-cache' }).then(function (x) { return x.ok ? x.json() : null; }).then(function (g) {
+      if (!g || !/^\d{4}-\d\d-\d\d$/.test(g.date || '')) return;
+      dateGuide.textContent = 'Mis à jour le ' + new Date(g.date + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 /, '1er ');
+    }).catch(function () { /* la phrase d'origine reste */ });
+  }
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }

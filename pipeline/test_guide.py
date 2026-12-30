@@ -137,6 +137,8 @@ class TestGuide(unittest.TestCase):
             texte = subprocess.run(["pdftotext", "-f", "1", "-l", "1", str(sortie), "-"], capture_output=True, text=True).stdout.upper()
             for attendu in ("COTE", "HÉROS", "OLIVIER BERTRAND", "LACOTEDUHEROS.FR", "19 NOVEMBRE 2026"):
                 self.assertIn(attendu, texte, f"style {style}")
+            if style == "b":
+                self.assertIn("MIS À JOUR LE 19 NOVEMBRE 2026", texte)
         g.COUVERTURE_STYLE = "b"
 
 

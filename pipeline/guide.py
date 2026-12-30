@@ -856,13 +856,16 @@ def construire(versions, sortie, date_cotes, series=None, web=WEB, genere_le=Non
         c.saveState(); c.setStrokeColor(HexColor("#2a1a05")); c.setLineWidth(1.0); texte(1); c.restoreState()
         c.setFillColor(HexColor("#f4ecd8"))
         c.setFont(f_texte, 12)
-        c.drawCentredString(L_PAGE / 2, 120, "La cote d'occasion de tous les livres dont vous êtes le héros")
+        c.drawCentredString(L_PAGE / 2, 128, "La cote d'occasion de tous les livres dont vous êtes le héros")
+        c.setFillColor(HexColor("#f0cf6e"))
+        c.setFont(f_titre_gras, 25)
+        c.drawCentredString(L_PAGE / 2, 88, f"Mis à jour le {date_longue(genere_le)}")
         c.setFillColor(HexColor("#f4ecd8"))
         lettres(c, L_PAGE / 2, 50, "Par Olivier Bertrand", f_texte, 10, 3, centre=True)
         c.setFillColor(HexColor("#bfb59a"))
         c.setFont(f_texte, 8.5)
-        c.drawCentredString(L_PAGE / 2, 36, f"{SITE} · {date_longue(genere_le)}")
-        c.linkURL(LIEN_SITE, (L_PAGE / 2 - 60, 33, L_PAGE / 2 - 8, 45), relative=0)
+        c.drawCentredString(L_PAGE / 2, 36, SITE)
+        c.linkURL(LIEN_SITE, (L_PAGE / 2 - 40, 33, L_PAGE / 2 + 40, 45), relative=0)
 
     def couverture_c(c):
         """Piste C : ouvrage de référence. Fond ivoire, illustration en fenêtre, titre foncé, deux lignes d'accroche."""
