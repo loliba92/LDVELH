@@ -481,6 +481,7 @@
     majHorsLot(liste);
     majIncohLot(liste);
     afficherCote(liste);
+    afficherTemps(liste);
     afficherHisto();
     afficherCollection();
     $('#bloc-tri').hidden = S.vue === 'groupe';
@@ -535,6 +536,48 @@
       const s = stat(liste, x.k);
       return `<span class="nowrap">${x.k === 'tres_bon' ? '<abbr title="Très bon état">TBE</abbr>' : x.court} <b>${s.n ? fmt(s.avg) : '—'}</b></span>`;
     }).join(' · ');
+  }
+
+  /* ---------- Cote dans le temps : fiche d'un livre et sélection de l'étagère ---------- */
+  const jourCourt = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  function phraseCote(nom, v0, v1, depuis) {
+    const pct = v1 / v0 - 1;
+    return Math.abs(pct) < 0.005 ? `${nom} stable depuis le ${jourCourt(depuis)} : ${fmt(v1)}.` : `${fmt(v0)} le ${jourCourt(depuis)}, ${fmt(v1)} aujourd'hui (${pct > 0 ? '+' : '−'}${(Math.abs(pct) * 100).toFixed(1).replace('.', ',')}\u00a0%).`;
+  }
+  // Deux courbes aux dates des relevés : la principale (trait et points) et le repère (pointillé), en échelle logarithmique
+  function courbeCote(mine, repere, libelle) {
+    const D = HIST.dates, tous = [...mine, ...repere].filter((v) => v != null), maxi = Math.max(...tous), mini = Math.min(...tous);
+    const W = 350, H = 150, gx = 40, gy = 12, gb = 26, dr = 12, lo = Math.log(mini * 0.9), hi = Math.log(maxi * 1.1);
+    const X = (i) => gx + (i / (D.length - 1)) * (W - gx - dr), Y = (v) => gy + (H - gy - gb) * (1 - (Math.log(v) - lo) / (hi - lo));
+    const trace = (l) => l.map((v, i) => (v == null ? '' : `${i && l[i - 1] != null ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`)).join('');
+    return `<svg class="fp-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(libelle)}">`
+      + `<line x1="${gx}" x2="${W - dr}" y1="${H - gb}" y2="${H - gb}" class="fp-gr"/>`
+      + `<path d="${trace(repere)}" class="fp-l-med"/><path d="${trace(mine)}" class="fp-l-moi"/>`
+      + mine.map((v, i) => (v == null ? '' : `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${i === mine.length - 1 ? 4 : 2.2}" class="fp-moi"/>`)).join('')
+      + `<text x="${gx - 6}" y="${(Y(maxi) + 4).toFixed(1)}" text-anchor="end" class="fp-ax">${fmt(maxi)}</text>${maxi / mini > 1.02 ? `<text x="${gx - 6}" y="${(Y(mini) + 4).toFixed(1)}" text-anchor="end" class="fp-ax">${fmt(mini)}</text>` : ''}`
+      + `<text x="${gx}" y="${H - 8}" class="fp-ax">${jourCourt(D[0])}</text><text x="${W - dr}" y="${H - 8}" text-anchor="end" class="fp-ax">${jourCourt(D[D.length - 1])}</text></svg>`;
+  }
+  // Mêmes livres à toutes les dates : une date sans cote reprend la dernière connue, le dernier point est la cote du jour
+  function afficherTemps(liste) {
+    const zone = $('#cote-temps');
+    if (!zone) return;
+    const e = etatDe(S.h), livres = liste.filter((b) => b.prix[e.k] != null);
+    zone.hidden = cotesMasquees() || !HIST || !HIST.dates || HIST.dates.length < 2 || !livres.length;
+    if (zone.hidden) { zone.innerHTML = ''; return; }
+    const D = HIST.dates, n = D.length;
+    const series = livres.map((b) => {
+      const a = HIST.cotes[`${b.id}|${e.k}`] || [];
+      let der = a.find((v) => v > 0) || b.prix[e.k];
+      const s = D.map((_, i) => { if (a[i] > 0) der = a[i]; return der; });
+      s[n - 1] = b.prix[e.k];
+      return s;
+    });
+    const jours = D.map((_, i) => stat(series.map((s) => ({ prix: { [e.k]: s[i] } })), e.k));
+    const moy = jours.map((s) => s.avg), med = jours.map((s) => s.med), etat = e.long.toLowerCase();
+    const phrase = phraseCote('Prix moyen', moy[0], moy[n - 1], D[0]).replace(/^(?=\d)/, 'Prix moyen : ');
+    zone.innerHTML = `<h3 id="titre-temps">Le prix dans le temps · ${esc(etat)}</h3><p class="sous">${phrase}</p>
+      <div class="fp-cadre">${courbeCote(moy, med, `Prix moyen en ${etat} du ${jourCourt(D[0])} au ${jourCourt(D[n - 1])} : ${phrase} Médiane : ${fmt(med[n - 1])}.`)}</div>
+      <p class="fp-leg"><span><i class="fp-pastille-moi"></i>Prix moyen</span><span><i class="fp-pastille-med"></i>Médiane : ${fmt(med[n - 1])}</span></p>`;
   }
 
   /* ---------- Histogramme des fréquences ---------- */
@@ -1477,20 +1520,11 @@
         const guide = D.map((_, i) => { const l = base.map((x) => val(x, i)).filter((v) => v != null).sort((u, v) => u - v); return l.length ? l[Math.floor(l.length / 2)] : null; });
         const reels = mine.filter((v) => v != null);
         if (reels.length < 2) return '';
-        const tous = [...reels, ...guide.filter((v) => v != null)], W = 350, H = 150, gx = 40, gy = 12, gb = 26, dr = 12;
-        const lo = Math.log(Math.min(...tous) * 0.9), hi = Math.log(Math.max(...tous) * 1.1);
-        const X = (i) => gx + (i / (D.length - 1)) * (W - gx - dr), Y = (v) => gy + (H - gy - gb) * (1 - (Math.log(v) - lo) / (hi - lo));
-        const trace = (l) => l.map((v, i) => (v == null ? '' : `${i && l[i - 1] != null ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`)).join('');
-        const dernier = (l) => l.reduce((r, v) => (v != null ? v : r), null), dJ = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
-        const i1 = mine.findIndex((v) => v != null), v0 = mine[i1], v1 = dernier(mine), pct = v1 / v0 - 1;
-        const phrase = Math.abs(pct) < 0.005 ? `Cote stable depuis le ${dJ(D[i1])} : ${fmt(v1)}.` : `${fmt(v0)} le ${dJ(D[i1])}, ${fmt(v1)} aujourd'hui (${pct > 0 ? '+' : '−'}${(Math.abs(pct) * 100).toFixed(1).replace('.', ',')}\u00a0%).`;
+        const dernier = (l) => l.reduce((r, v) => (v != null ? v : r), null), dJ = jourCourt;
+        const i1 = mine.findIndex((v) => v != null), v0 = mine[i1], v1 = dernier(mine);
+        const phrase = phraseCote('Cote', v0, v1, D[i1]);
         const gM = dernier(guide), etat = b.prix.tres_bon ? 'très bon' : 'bon';
-        const svg = `<svg class="fp-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(`Cote en ${etat} état du ${dJ(D[0])} au ${dJ(D[D.length - 1])} : ${phrase} ${libMed} : ${gM != null ? fmt(gM) : 'inconnue'}.`)}">`
-          + `<line x1="${gx}" x2="${W - dr}" y1="${H - gb}" y2="${H - gb}" class="fp-gr"/>`
-          + `<path d="${trace(guide)}" class="fp-l-med"/><path d="${trace(mine)}" class="fp-l-moi"/>`
-          + mine.map((v, i) => (v == null ? '' : `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${i === mine.length - 1 ? 4 : 2.2}" class="fp-moi"/>`)).join('')
-          + `<text x="${gx - 6}" y="${(Y(Math.max(...tous)) + 4).toFixed(1)}" text-anchor="end" class="fp-ax">${fmt(Math.max(...tous))}</text><text x="${gx - 6}" y="${(Y(Math.min(...tous)) + 4).toFixed(1)}" text-anchor="end" class="fp-ax">${fmt(Math.min(...tous))}</text>`
-          + `<text x="${gx}" y="${H - 8}" class="fp-ax">${dJ(D[0])}</text><text x="${W - dr}" y="${H - 8}" text-anchor="end" class="fp-ax">${dJ(D[D.length - 1])}</text></svg>`;
+        const svg = courbeCote(mine, guide, `Cote en ${etat} état du ${dJ(D[0])} au ${dJ(D[D.length - 1])} : ${phrase} ${libMed} : ${gM != null ? fmt(gM) : 'inconnue'}.`);
         return `<h4 class="fp-sous">La cote dans le temps</h4><p class="sous">${phrase}</p><div class="fp-cadre">${svg}</div>
           <p class="fp-leg"><span><i class="fp-pastille-moi"></i>Ce livre (${etat} état)</span><span><i class="fp-pastille-med"></i>${esc(libMed)}${gM != null ? ` : ${fmt(gM)}` : ''}</span></p>`;
       };
