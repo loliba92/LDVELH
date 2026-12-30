@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-29",
+  "genere_le": "2026-12-30",
   "nb_versions": 539,
   "nb_livres": 296,
   "nb_series": 47,
@@ -21,7 +21,7 @@
     "n_paires": 343,
     "gain": 0.014,
     "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-    "calcule_le": "2026-12-29",
+    "calcule_le": "2026-12-30",
     "rapport_global": 1.001,
     "nb_recalibres": 0
   }
