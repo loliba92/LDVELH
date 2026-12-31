@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "precedent": "2026-12-30",
  "nb_comparees": 1557,
- "nb_modifiees": 1151,
+ "nb_modifiees": 1150,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -65,6 +65,21 @@
    "nature": "annonces",
    "nb": 34,
    "recalibre": false
+  },
+  {
+   "id": "9782070334247",
+   "isbn13": "9782070334247",
+   "titre": "L'Homme au Cheval de Brume",
+   "serie": "Les Messagers du Temps",
+   "numero": "424",
+   "version": "V1",
+   "etat": "bon",
+   "avant": 10.14,
+   "apres": 11.22,
+   "pct": 0.107,
+   "nature": "annonces",
+   "nb": 45,
+   "recalibre": false
   }
  ],
  "baisses": [
@@ -84,12 +99,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 5,
+ "nb_grands_mouvements": 6,
  "modele": {
   "actif": false,
   "n_paires": 345,
-  "gain": 0.018,
+  "gain": 0.017,
   "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
-  "rapport_global": 1.003
+  "rapport_global": 1.013
  }
 }
