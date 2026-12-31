@@ -1109,7 +1109,7 @@
     const verdictDe = window.verdictPrix;
     // La pastille du verdict ouvre le radar de l'annonce : un seul déclencheur par carte, rien de plus à l'écran
     const pastilleVerdict = (v, libelle, cleRadar) => (cleRadar
-      ? `<button type="button" class="rc-pastille ${VERDICTS[v][1]} rc-pastille-radar" data-radar="${esc(cleRadar)}" aria-haspopup="dialog" aria-label="${esc(libelle)} : voir le radar de cette annonce">${libelle} ›</button>`
+      ? `<button type="button" class="rc-pastille ${VERDICTS[v][1]} rc-pastille-radar" data-radar="${esc(cleRadar)}" aria-haspopup="dialog" aria-label="${esc(libelle)} : voir l'analyse et les annonces de ce livre">${libelle} ›</button>`
       : `<span class="rc-pastille ${VERDICTS[v][1]}">${libelle}</span>`);
     const comparaison = (prix, pub, v, lot, cleRadar) => {
       if (pub == null) return '<span class="rc-vs">pas de prix sur le site</span>';
@@ -1146,48 +1146,89 @@
       const txt = `${p.length} annonce${p.length > 1 ? 's' : ''} de ce livre dans le même état, de ${eur(Math.min(...p))} à ${eur(Math.max(...p))}. Cette annonce : ${eur(a.prix)}.${site != null ? ` Prix du site : ${eur(site)}.` : ''}`;
       return `<div class="an-barre" role="img" aria-label="${esc(txt)}" title="${esc(txt)}"><div class="an-barre-piste">${p.map((x) => `<i class="an-tick" style="left:${pos(x)}%"></i>`).join('')}${site != null ? `<i class="an-reperesite" style="left:${pos(site)}%"></i>` : ''}<i class="an-moi" style="left:${pos(a.prix)}%"></i></div><div class="an-barre-bornes"><span>${eur(bas)}</span><span>${eur(haut)}</span></div></div>`;
     };
-    // Radar de l'annonce : son prix comparé à la cote du livre, puis aux autres annonces du même livre et du même état. S'ouvre à la demande.
+    // Fenêtre d'une annonce : son prix comparé à la cote, puis toutes les annonces du livre, de la moins chère à la plus chère
     const RADAR = new Map();
-    const cleRadar = (a) => (a.pub == null ? '' : `${a.lien}|${a.ed.isbn}|${a.cle}`);
+    const cleRadar = (a) => `${a.lien}|${a.ed.isbn}|${a.cle}`;
     const ZONES_RADAR = [['Pépite', 'rd-z1'], ['Pas cher', 'rd-z2'], ['Dans les prix', 'rd-z3'], ['Trop cher', 'rd-z4'], ['Très cher', 'rd-z5']];
     const positionRadar = (r) => (r <= 0.5 ? (r / 0.5) * 20 : r < 0.9 ? 20 + ((r - 0.5) / 0.4) * 20 : r <= 1.1 ? 40 + ((r - 0.9) / 0.2) * 20 : r <= 1.5 ? 60 + ((r - 1.1) / 0.4) * 20 : 80 + Math.min(1, (r - 1.5) / 1.5) * 20);
+    const EN_ETAT = { convenable: 'en état convenable', bon: 'en bon état', tres_bon: 'en très bon état' };
+    // Annonces d'un livre, tous états, prix croissant. Sorcier : seulement celles du Butin. Vidé à chaque dessin de la page.
+    const annLivre = new Map(); let corrLivre = null;
+    const oublierLivres = () => { annLivre.clear(); corrLivre = null; };
+    const toutConnu = () => !!(ANN && ANN.annonces);
+    const annoncesLivre = (ed) => {
+      if (annLivre.has(ed.isbn)) return annLivre.get(ed.isbn);
+      const src = toutConnu() ? ANN : BUT, par = (src && src.annonces && src.annonces[ed.isbn]) || {}, l = [];
+      corrLivre = corrLivre || corrigees();
+      ETATS.forEach(([cle]) => (par[cle] || []).forEach(([livre, titre, lien, origine, vue, , nu]) => {
+        if (estVendue({ lien, ed }, corrLivre)) return;
+        const prix = window.prixNu(livre, nu), pub = (ed.etats[cle] && ed.etats[cle].publie) || null;
+        l.push({ prix, livre, nu, titre, lien, cle, pub, v: window.verdictPrix(prix, pub), fam: famille(origine), partie: !enLigne(origine) && !!vue && !!src.date_ebay && vue < src.date_ebay,
+          date: (src.publiees && src.publiees[lien]) || (src.premieres && src.premieres[lien]) || vue || '' });
+      }));
+      l.sort((x, y) => x.prix - y.prix || x.livre - y.livre);
+      annLivre.set(ed.isbn, l);
+      return l;
+    };
+    const titreLivre = (n) => (toutConnu() ? (n > 1 ? `Les ${n} annonces` : 'Seule annonce') : n > 1 ? `Les ${n} bonnes affaires` : 'Bonne affaire');
+    // Accès à la fenêtre depuis une carte : rien pour un Sorcier quand le Butin n'a que cette annonce
+    const boutonLivre = (a, classe) => {
+      const n = annoncesLivre(a.ed).length;
+      return n > 1 ? `<button type="button" class="${classe} rd-tout" data-radar="${esc(cleRadar(a))}" aria-haspopup="dialog">${titreLivre(n)} ›</button>` : toutConnu() ? `<span class="${classe} rd-seule">Seule annonce</span>` : '';
+    };
+    const rangAnnonce = (a, l) => {
+      if (a.partie || nbLot(a)) return '';
+      const memes = l.filter((x) => x.cle === a.cle && !x.partie && !nbLot(x)), n = memes.length, moins = memes.filter((x) => x.prix < a.prix).length, plus = memes.filter((x) => x.prix > a.prix).length;
+      if (n < 2) return `Seule annonce en ligne ${EN_ETAT[a.cle]}.`;
+      return !moins && plus ? `La moins chère des ${n} annonces ${EN_ETAT[a.cle]}.` : !plus && moins ? `La plus chère des ${n} annonces ${EN_ETAT[a.cle]}.` : !moins ? `Au même prix que les autres annonces ${EN_ETAT[a.cle]}.` : `${moins + 1}e moins chère sur ${n} ${EN_ETAT[a.cle]}.`;
+    };
+    const ligneLivre = (x, ici) => {
+      const [sansPort, livre] = window.prixAnnonce(x.livre, x.nu, eur), e = x.pub ? Math.round((x.prix / x.pub - 1) * 100) : 0;
+      return `<tr class="${ici ? 'rd-ici' : ''}${x.partie ? ' rd-partie' : ''}"><td class="ann-annonce">${ici ? '<span class="ann-titre rd-celle">Celle-ci</span>' : ''}<a class="ann-lien-titre" href="${esc(x.lien)}" target="_blank" rel="noopener noreferrer">${esc(x.titre)} ↗<span class="sr-only"> (nouvel onglet)</span></a>${nbLot(x) ? '<span class="ann-titre">prix : la part de ce livre</span>' : ''}${x.partie ? '<span class="ann-titre">plus vue</span>' : ''}</td>
+        <td class="ann-etat"><span class="ann-badge ann-badge-${x.cle}">${ABR_ETAT[x.cle]}</span></td><td class="ann-nom">${NOM[x.fam]}</td><td class="ann-date">${x.date ? esc(jourRelatif(x.date)) : '—'}</td>
+        <td class="ann-prix">${sansPort}<span class="an-livre">${livre}</span></td>
+        <td class="ann-ecart">${x.v ? `<span class="rc-pastille ${VERDICTS[x.v][1]}">${VERDICTS[x.v][0]}</span><span class="ann-site">cote ${eur(x.pub)} · ${e > 0 ? '+' : e < 0 ? '−' : ''}${Math.abs(e)} %</span>` : '<span class="ann-site">pas de cote</span>'}</td></tr>`;
+    };
     function ouvrirRadar(a) {
-      if (!a || a.pub == null) return;
+      if (!a) return;
       let dlg = $('#radar-dialog');
       if (!dlg) {
         dlg = document.createElement('dialog');
         dlg.id = 'radar-dialog'; dlg.className = 'an-dialog'; dlg.setAttribute('aria-labelledby', 'rd-titre');
-        dlg.innerHTML = '<div class="an-cadre"><div class="an-tete"><p class="surtitre" id="rd-titre">Radar de cette annonce</p><button type="button" class="bouton bouton-clair" id="rd-fermer">Fermer</button></div><div id="rd-corps" class="rd-corps"></div></div>';
+        dlg.innerHTML = '<div class="an-cadre"><div class="an-tete"><h2 class="rd-titre" id="rd-titre"></h2><button type="button" class="bouton bouton-clair" id="rd-fermer">Fermer</button></div><div id="rd-corps" class="rd-corps"></div></div>';
         document.body.appendChild(dlg);
         dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.id === 'rd-fermer') dlg.close(); });
       }
-      const e = Math.round((a.prix / a.pub - 1) * 100), r = a.prix / a.pub, abs = Math.abs(e);
-      const phrase = e > 0 ? `Cette annonce coûte ${abs} % de plus que la cote du livre (${eur(a.prix)} contre ${eur(a.pub)}).`
-        : e < 0 ? `Cette annonce coûte ${abs} % de moins que la cote du livre (${eur(a.prix)} contre ${eur(a.pub)}).` : `Cette annonce est au prix de la cote du livre (${eur(a.prix)}).`;
-      const p = a.tous || [a.prix], n = p.length, plusCheres = p.filter((x) => x > a.prix).length, moinsCheres = p.filter((x) => x < a.prix).length;
-      const med = a.lot ? a.lot.med : a.prix;
-      const rang = n < 2 ? "C'est la seule annonce de ce livre dans cet état."
-        : plusCheres === 0 && moinsCheres > 0 ? `C'est la plus chère des ${n} annonces de ce livre dans cet état.` : moinsCheres === 0 && plusCheres > 0 ? `C'est la moins chère des ${n} annonces de ce livre dans cet état.`
-        : `Moins chère que ${plusCheres} des ${n - 1} autres annonces de ce livre dans cet état.`;
-      const bas = Math.min(...p, a.pub), haut = Math.max(...p, a.pub), pos = (x) => (haut > bas ? ((x - bas) / (haut - bas)) * 100 : 50).toFixed(1);
+      oublierLivres();
+      const l = annoncesLivre(a.ed), estIci = (x) => x.lien === a.lien && x.cle === a.cle;
+      let analyse = '';
+      if (a.pub != null) {
+        const e = Math.round((a.prix / a.pub - 1) * 100), r = a.prix / a.pub, abs = Math.abs(e);
+        const phrase = e > 0 ? `Cette annonce coûte ${abs} % de plus que la cote du livre (${eur(a.prix)} contre ${eur(a.pub)}).`
+          : e < 0 ? `Cette annonce coûte ${abs} % de moins que la cote du livre (${eur(a.prix)} contre ${eur(a.pub)}).` : `Cette annonce est au prix de la cote du livre (${eur(a.prix)}).`;
+        analyse = `<div class="fp-verdict"><b>${esc(VERDICTS[a.v][0])}</b>${esc(phrase)}</div>
+          <div class="rd-zones" role="img" aria-label="${esc(`${VERDICTS[a.v][0]} : ${phrase}`)}">${ZONES_RADAR.map(([, c]) => `<span class="${c}"></span>`).join('')}<i class="fp-tick"></i><i class="fp-rep" style="left:${Math.min(97, Math.max(3, positionRadar(r))).toFixed(1)}%"></i></div>
+          <div class="rd-noms">${ZONES_RADAR.map(([nom]) => `<span>${nom}</span>`).join('')}</div>`;
+      }
       const notes = [];
-      if (nbLot(a)) notes.push(`Annonce de lot : le prix est la part de ce livre dans un lot de ${nbLot(a)} livres.`);
       if (a.points && a.points.length) notes.push(`À vérifier : ${a.points.join(' ; ')}.`);
       if (a.prix <= 2) notes.push('2 € ou moins, sans le port : toujours une pépite, quelle que soit la cote.');
       if (a.partie) notes.push("Plus vue au dernier relevé : elle n'est peut-être plus en ligne.");
       if (a.aberrant) notes.push('Prix de 2 fois le très bon état ou plus : annonce écartée du calcul de la cote.');
-      $('#rd-corps').innerHTML = `<p class="rd-livre"><b>${esc(a.ed.titre)}</b>${a.ed.version ? ` (${esc(a.ed.version)})` : ''} · ${esc((ETATS.find(([k]) => k === a.cle) || [])[1] || '')} · ${esc(NOM[a.fam])}</p>
-        <div class="fp-verdict"><b>${esc(VERDICTS[a.v][0])}</b>${esc(phrase)}</div>
-        <div class="fp-jauge"><div class="fp-jt"><span>Prix, comparé à la cote du livre</span></div>
-          <div class="rd-zones" role="img" aria-label="${esc(`${VERDICTS[a.v][0]} : ${phrase}`)}">${ZONES_RADAR.map(([, c]) => `<span class="${c}"></span>`).join('')}<i class="fp-tick"></i><i class="fp-rep" style="left:${Math.min(97, Math.max(3, positionRadar(r))).toFixed(1)}%"></i></div>
-          <div class="rd-noms">${ZONES_RADAR.map(([nom]) => `<span>${nom}</span>`).join('')}</div>
-          <p class="fp-phrase">Annonce : <b>${eur(a.prix)}</b> · cote du livre : <b>${eur(a.pub)}</b> (au milieu de «\u00a0Dans les prix\u00a0»).</p></div>
-        <div class="fp-jauge"><div class="fp-jt"><span>Parmi les annonces de ce livre</span><span>${n} annonce${n > 1 ? 's' : ''}</span></div>
-          <div class="fp-piste rd-nuage" role="img" aria-label="${esc(rang)}">${p.map((x) => `<i class="rd-tick" style="left:${pos(x)}%"></i>`).join('')}<i class="rd-cote" style="left:${pos(a.pub)}%"></i><i class="fp-rep" style="left:${pos(a.prix)}%"></i></div>
-          <div class="fp-ext"><span>${eur(Math.min(...p))}</span><span class="fp-med-t">médiane : ${eur(med)}</span><span>${eur(Math.max(...p))}</span></div>
-          <p class="fp-phrase">${esc(rang)} Le trait clair marque la cote du livre.</p></div>
-        ${notes.length ? `<ul class="rd-notes">${notes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-        <p class="rd-lien"><a class="bouton" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">Ouvrir l'annonce ↗<span class="sr-only"> (nouvel onglet)</span></a></p>`;
+      const o = (BUT && BUT.offre && BUT.offre[a.ed.isbn]) || null, total = o ? (o.ebay || 0) + (o.lbc || 0) + (o.vin || 0) + (o.lib || 0) + (o.rev || 0) : 0;
+      const situation = toutConnu() ? rangAnnonce(a, l) : `${total > l.length ? `${total} annonces en ligne pour ce livre : seules` : 'Seules'} les bonnes affaires sont affichées.`;
+      $('#rd-titre').textContent = titreLivre(l.length);
+      const dessiner = (toutes) => {
+        const vues = toutes ? l : l.slice(0, 10), ici = l.find(estIci);
+        if (ici && !vues.includes(ici)) vues.push(ici);
+        const reste = l.length - vues.length;
+        $('#rd-corps').innerHTML = `<p class="rd-livre"><b>${esc(a.ed.titre)}</b>${a.ed.version ? ` (${esc(a.ed.version)})` : ''} · ${esc(EN_ETAT[a.cle])}</p>${analyse}
+          ${situation ? `<p class="rd-rang">${esc(situation)}</p>` : ''}${notes.length ? `<ul class="rd-notes">${notes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+          <table class="ann-tab rd-tab"><caption class="sr-only">Annonces de ce livre, de la moins chère à la plus chère</caption><thead><tr><th scope="col">Annonce</th><th scope="col">État</th><th scope="col">Site</th><th scope="col">Date</th><th scope="col" class="ann-th-prix">Prix</th><th scope="col">Verdict</th></tr></thead><tbody>${vues.map((x) => ligneLivre(x, estIci(x))).join('')}</tbody></table>
+          ${reste > 0 ? `<p class="ann-plus"><button type="button" class="bouton bouton-clair" id="rd-suite">Voir ${reste > 1 ? `les ${reste} autres` : "l'autre"}</button></p>` : ''}`;
+        const suite = $('#rd-suite'); if (suite) suite.addEventListener('click', () => dessiner(true));
+      };
+      dessiner(false);
       dlg.showModal();
     }
     const jourCourt = (iso) => (iso ? new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '');
@@ -1357,6 +1398,7 @@
         <div class="an-verdict">${a.pub == null ? '<span class="rc-vs">Pas de prix du site</span>' : pastilleVerdict(a.v, VERDICTS[a.v][0], cleRadar(a))}</div>
         <span class="prix">${sansPort}${a.pub != null ? `<small>${ecartHtml(a)}</small>` : ''}<span class="an-livre">${livre}</span></span>
         <a class="an-lien" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">Voir l'annonce ↗<span class="sr-only"> (nouvel onglet) : ${esc(a.ed.titre)}</span></a>
+        ${boutonLivre(a, 'an-lien')}
         <details class="an-plus"><summary>Détails${reserve ? ` · ${reserve}` : ''}</summary>
           <div class="an-corps">
             ${a.pub != null ? `<span class="an-site">Prix du site : ${eur(a.pub)}</span>` : ''}
@@ -1379,19 +1421,21 @@
       const a = { ed: p.ed, trouver: p.trouver, lib: p.lib, cle: p.cle, prix: p.prix, livre: p.livre, nu: p.nu, pub: p.pub, v: verdictDe(p.prix, p.pub), titre: p.titre, lien: p.lien, fam: famille(p.origine), vue: p.vue, partie: p.partie, butin: true, points: p.raisons, aberrant: false,
         premiere: p.premiere || '', publiee: (BUT.publiees && BUT.publiees[p.lien]) || '' };
       const f = fraicheurDe(a); a.ageJ = f.jours; a.ageEstime = f.estime; a.nouveau = f.jours != null && !f.estime && f.jours <= 2;
-      const t = (groupe || [a.prix]).slice().sort((x, y) => x - y); a.tous = t;
+      const memes = toutConnu() ? annoncesLivre(a.ed).filter((x) => x.cle === a.cle && !nbLot(x)).map((x) => x.prix) : groupe;
+      const t = (memes && memes.length ? memes : [a.prix]).slice().sort((x, y) => x - y); a.tous = t;
       if (t.length > 1) { const m = t.length >> 1; a.lot = { min: t[0], max: t[t.length - 1], med: t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2, n: t.length }; }
       const k = cleRadar(a); if (k) RADAR_BUTIN.set(k, a);
       return carteGrilleBase(a, `${p.raisons.length ? `<span class="an-points">À vérifier : ${p.raisons.map(esc).join(' · ')}</span>` : ''}`, `${estNiveau3() ? `<button type="button" class="bouton-lien pp-offrir" data-offrir="${esc(p.ed.id)}|${esc(p.cle)}|${esc(p.lien)}">Offrir</button>` : ''}`);
     };
     const listeButin = $('#pp-liste');
     if (listeButin) listeButin.addEventListener('click', (e) => {
-      const rd = e.target.closest && e.target.closest('.rc-pastille-radar');
+      const rd = e.target.closest && e.target.closest('.rc-pastille-radar, .rd-tout');
       if (rd) { ouvrirRadar(RADAR_BUTIN.get(rd.dataset.radar)); return; }
       const corr = e.target.closest && e.target.closest('.corr-bouton');
       if (corr) { const d = corr.closest('article').querySelector(':scope > .corr-lite'); if (d) { d.open = !d.open; corr.setAttribute('aria-expanded', String(d.open)); } }
     });
     dessinerRecues = () => {
+      oublierLivres();
       if (!ANN) { etatAnnonces(etat); liste.innerHTML = ''; return; }
       const cle = cleRc();
       if (!cacheRc || cacheRc.cle !== cle) {
@@ -1460,7 +1504,7 @@
         return `<article class="rc-ligne${a.butin ? ' rc-butin' : ''}" style="--serie:${window.couleurSerie(a.ed.serie) || '#dededa'}">
         <a class="rc-titre" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">${esc(a.ed.titre)}<span class="sr-only"> : ouvrir l'annonce (nouvel onglet)</span></a>
         <b class="rc-prix">${sansPort}<span class="an-livre">${livre}</span></b>
-        <span class="rc-ligne2">${a.nouveau ? '<span class="an-new an-new-ligne">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${nbLot(a) ? `<span class="an-lot-ligne" title="Annonce de lot : le prix est la part de ce livre">Lot de ${nbLot(a)} livres${totalLot(a) ? ' · ' + eurLot(totalLot(a)) : ''}</span>` : ''}${datesHtml(a, true)}${a.trouver ?'<span class="pp-trouver rc-trouver">★ À trouver</span>' : ''}${comparaison(a.prix, a.pub, a.v, a.lot, cleRadar(a))}${thermometre(a)}<span class="rc-src">${NOM[a.fam]}</span><span class="rc-meta">${esc(a.ed.serie)} ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]}${a.partie ? ' · plus vue' : ''}</span><span class="rc-actions">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}<a class="rc-fiche" href="etagere.html#fiche=${encodeURIComponent(a.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">Fiche ↗</a></span></span>
+        <span class="rc-ligne2">${a.nouveau ? '<span class="an-new an-new-ligne">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${nbLot(a) ? `<span class="an-lot-ligne" title="Annonce de lot : le prix est la part de ce livre">Lot de ${nbLot(a)} livres${totalLot(a) ? ' · ' + eurLot(totalLot(a)) : ''}</span>` : ''}${datesHtml(a, true)}${a.trouver ?'<span class="pp-trouver rc-trouver">★ À trouver</span>' : ''}${comparaison(a.prix, a.pub, a.v, a.lot, cleRadar(a))}${thermometre(a)}<span class="rc-src">${NOM[a.fam]}</span><span class="rc-meta">${esc(a.ed.serie)} ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]}${a.partie ? ' · plus vue' : ''}</span><span class="rc-actions">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}<a class="rc-fiche" href="etagere.html#fiche=${encodeURIComponent(a.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">Fiche ↗</a>${boutonLivre(a, 'rc-fiche')}</span></span>
         ${corr}
       </article>`;
       };
@@ -1471,7 +1515,7 @@
       appliquerDefilement();
     };
     liste.addEventListener('click', (e) => {
-      const rd = e.target.closest && e.target.closest('.rc-pastille-radar');
+      const rd = e.target.closest && e.target.closest('.rc-pastille-radar, .rd-tout');
       if (rd) { ouvrirRadar(RADAR.get(rd.dataset.radar)); return; }
       const corr = e.target.closest && e.target.closest('.corr-bouton');
       if (corr) { const d = corr.closest('article').querySelector(':scope > .corr-lite'); if (d) { d.open = !d.open; corr.setAttribute('aria-expanded', String(d.open)); } return; }
@@ -1809,7 +1853,7 @@
     if (niveau2 && (location.hash || '') === '#pepites' && !pepitesOuvertes) { pepitesOuvertes = true; ouvrirOnglet('pepites'); }   // lien direct du menu du compte : le rôle arrive après le chargement
     restaurerOnglet();
     if (niveau2) chargerButin().then(() => dessinerPepites());
-    if (niveau2) chargerAnnonces().then(() => { if (ANN && EDITIONS.length) afficher(); dessinerRecues(); });
+    if (niveau2) chargerAnnonces().then(() => { if (ANN && EDITIONS.length) afficher(); if (ANN && BUT) dessinerPepites(); dessinerRecues(); });
     else if (EDITIONS.length) afficher();
   }
   document.addEventListener('cdh-compte', majAnnonces);
