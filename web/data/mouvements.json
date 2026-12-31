@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "precedent": "2026-12-30",
  "nb_comparees": 1557,
- "nb_modifiees": 1147,
+ "nb_modifiees": 1148,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
@@ -50,6 +50,21 @@
    "nature": "annonces",
    "nb": 6,
    "recalibre": false
+  },
+  {
+   "id": "9782070333929",
+   "isbn13": "9782070333929",
+   "titre": "L'Œil du Dragon",
+   "serie": "Dragon d'Or",
+   "numero": "392",
+   "version": "V1",
+   "etat": "bon",
+   "avant": 12.62,
+   "apres": 14.05,
+   "pct": 0.113,
+   "nature": "annonces",
+   "nb": 34,
+   "recalibre": false
   }
  ],
  "baisses": [
@@ -69,12 +84,12 @@
    "recalibre": false
   }
  ],
- "nb_grands_mouvements": 4,
+ "nb_grands_mouvements": 5,
  "modele": {
   "actif": false,
   "n_paires": 345,
   "gain": 0.015,
-  "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 1.0
+  "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
+  "rapport_global": 1.001
  }
 }
