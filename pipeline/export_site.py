@@ -194,8 +194,9 @@ def totaux_lots(annonces, butin):
     return totaux
 
 
-def extraire_butin(annonces, revue, seuil=0.5, economie_mini=3):
-    """Le Butin seul : les annonces à 50 % du prix du site ou moins (3 € d'économie au moins), même édition, même état.
+def extraire_butin(annonces, revue, seuil=0.5, economie_mini=3, toujours=2):
+    """Le Butin seul : les annonces à 50 % du prix du site ou moins (3 € d'économie au moins), même édition, même état, et toutes celles à 2 € ou moins.
+    Le prix comparé est le prix sans le port (colonne 7), ou le prix relevé quand le port n'est pas connu.
     Les sorciers ne reçoivent que ce sous-ensemble ; la liste complète des annonces est réservée au Zagor."""
     publie = {(r["isbn"], r["etat"]): r["publie"] for r in revue if r.get("publie")}
     butin = {}
@@ -204,7 +205,8 @@ def extraire_butin(annonces, revue, seuil=0.5, economie_mini=3):
             prix_site = publie.get((isbn, etat))
             if not prix_site:
                 continue
-            gardees = [a for a in liste if a[0] <= seuil * prix_site and prix_site - a[0] >= economie_mini]
+            nu = lambda a: a[6] if len(a) > 6 else a[0]
+            gardees = [a for a in liste if nu(a) <= toujours or nu(a) <= seuil * prix_site and prix_site - nu(a) >= economie_mini]
             if gardees:
                 butin.setdefault(isbn, {})[etat] = gardees
     return butin
@@ -877,7 +879,7 @@ def main():
                         pass
         # Butin : seulement les bonnes affaires, pour les niveaux 2 et 3 (le relais ne leur sert pas le fichier complet)
         (DB.parent.parent / "processed" / "butin.json").write_text(json.dumps({"date": date_ann, "date_ebay": fichiers_ann[-1].stem[-10:] if fichiers_ann else None,
-                                                          "date_lbc": fichiers_lbc[-1].stem[-10:] if fichiers_lbc else None, "annonces": (butin := avec_frais(extraire_butin(annonces, revue), frais)),
+                                                          "date_lbc": fichiers_lbc[-1].stem[-10:] if fichiers_lbc else None, "annonces": (butin := extraire_butin(avec_frais(annonces, frais), revue)),
                                                           "premieres": {a_[2]: premieres[a_[2]] for par_ in butin.values() for l_ in par_.values() for a_ in l_ if a_[2] in premieres},
                                                           "publiees": {a_[2]: publiees[a_[2]] for par_ in butin.values() for l_ in par_.values() for a_ in l_ if a_[2] in publiees},
                                                           "lots": totaux_lots(annonces, butin),

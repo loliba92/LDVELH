@@ -160,7 +160,7 @@
     const disp = med > 0 ? ecart / med : null;
     const niveau = n >= 10 && disp !== null && disp <= 0.3 ? 'solide' : (n >= 3 && (disp === null || disp <= 0.6)) ? 'confirmer' : 'faible';
     const liste = [];
-    ETATS.forEach(([cle, lib]) => (ANN.annonces[ed.isbn] && ANN.annonces[ed.isbn][cle] || []).forEach((x) => liste.push({ prix: x[0], titre: x[1], lien: x[2], origine: x[3], lib, cle })));
+    ETATS.forEach(([cle, lib]) => (ANN.annonces[ed.isbn] && ANN.annonces[ed.isbn][cle] || []).forEach((x) => liste.push({ prix: x[0], nu: x[6], titre: x[1], lien: x[2], origine: x[3], lib, cle })));
     return { n, med, disp, niveau, liste: liste.sort((a, b) => a.prix - b.prix) };
   }
   function fiabiliteHtml(ed) {
@@ -182,27 +182,19 @@
     if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'fiab-dialog'; dlg.className = 'fiab-dialog'; document.body.appendChild(dlg); }
     const ORIGINE = { ebay: 'eBay', leboncoin: 'Leboncoin', vinted: 'Vinted', librairie: 'Librairie', ...REVENDEURS };
     // Verdict comme sur la page Annonces : prix comparé au prix du site pour le même état
-    const verdict = (prix, pub) => {
-      if (pub == null) return null;
-      if (prix <= 0.2 * pub) return ['Super pépite', 'rc-v-super'];
-      if (prix <= 0.5 * pub) return ['Pépite', 'rc-v-pepite'];
-      if (prix < 0.9 * pub) return ['Pas cher', 'rc-v-dessous'];
-      if (prix <= 1.1 * pub) return ['Dans les prix', 'rc-v-dans'];
-      if (prix <= 1.5 * pub) return ['Trop cher', 'rc-v-dessus'];
-      return ['Très cher', 'rc-v-cher'];
-    };
+    const NOMS = { super: ['Super pépite', 'rc-v-super'], pepite: ['Pépite', 'rc-v-pepite'], dessous: ['Pas cher', 'rc-v-dessous'], dans: ['Dans les prix', 'rc-v-dans'], dessus: ['Trop cher', 'rc-v-dessus'], cher: ['Très cher', 'rc-v-cher'] };
     const lignes = f.liste.map((x) => {
       const pub = ed.etats[x.cle] ? ed.etats[x.cle].publie : null;
-      const v = verdict(x.prix, pub);
-      const ecart = pub ? Math.round((x.prix / pub - 1) * 100) : null;
-      const meta = `${x.lib}${x.frais ? ` · dont ${eur(x.frais)} de frais` : ''}${pub ? ` · site ${eur(pub)} · ${ecart > 0 ? '+' : ecart < 0 ? '−' : ''}${Math.abs(ecart)} %` : ''}`;
+      const prix = window.prixNu(x.prix, x.nu), v = NOMS[window.verdictPrix(prix, pub)], [sansPort, livre] = window.prixAnnonce(x.prix, x.nu, eur);
+      const ecart = pub ? Math.round((prix / pub - 1) * 100) : null;
+      const meta = `${x.lib}${pub ? ` · site ${eur(pub)} · ${ecart > 0 ? '+' : ecart < 0 ? '−' : ''}${Math.abs(ecart)} %` : ''}`;
       return `<li class="fiab-ligne">
-        <div class="fiab-haut"><a class="fiab-titre-ann" href="${esc(x.lien)}" target="_blank" rel="noopener noreferrer">${esc(x.titre)}<span class="sr-only"> (nouvel onglet)</span></a><b class="fiab-prix">${eur(x.prix)}</b></div>
+        <div class="fiab-haut"><a class="fiab-titre-ann" href="${esc(x.lien)}" target="_blank" rel="noopener noreferrer">${esc(x.titre)}<span class="sr-only"> (nouvel onglet)</span></a><b class="fiab-prix">${sansPort}<span class="an-livre">${livre}</span></b></div>
         <div class="fiab-bas"><span class="fiab-origine">${esc(ORIGINE[x.origine] || 'eBay')}</span>${v ? `<span class="rc-pastille ${v[1]}">${v[0]}</span>` : ''}<span class="fiab-meta">${esc(meta)}</span></div>
       </li>`;
     }).join('');
     dlg.innerHTML = `<div class="fiab-cadre">
-      <div class="fiab-tete"><div><p class="fiab-surtitre">Annonces comptées pour la fiabilité</p><p class="fiab-resume"><b>${f.n} annonce${f.n > 1 ? 's' : ''}</b> · ${esc(ed.titre)} ${esc(ed.version)} · médiane ${eur(f.med)}</p></div><button type="button" class="bouton-lien" data-fiab-fermer>Fermer</button></div>
+      <div class="fiab-tete"><div><p class="fiab-surtitre">Annonces comptées pour la fiabilité</p><p class="fiab-resume"><b>${f.n} annonce${f.n > 1 ? 's' : ''}</b> · ${esc(ed.titre)} ${esc(ed.version)} · médiane ${eur(f.med)} livré</p></div><button type="button" class="bouton-lien" data-fiab-fermer>Fermer</button></div>
       <ul class="fiab-liste">${lignes}</ul></div>`;
     dlg.querySelector('[data-fiab-fermer]').addEventListener('click', () => dlg.close());
     dlg.showModal();
@@ -643,7 +635,7 @@
   const SEUIL_ABERRANT = 2;          // une annonce à 2 fois le prix du très bon état ou plus : prix fou ou annonce trompeuse, affichée mais exclue de la cote (décision du propriétaire ; même seuil dans pipeline/prix_aberrants.py)
   const JOURS_PLUS_VUE = 7;          // une annonce eBay « plus vue » reste dans les pépites (Butin et Annonces) ce nombre de jours après sa dernière observation
   const plusVueRecente = (vue, dateEbay) => !!vue && !!dateEbay && Math.round((Date.parse(dateEbay) - Date.parse(vue)) / 86400000) <= JOURS_PLUS_VUE;
-  const SEUIL_PEPITE = 0.5, ECONOMIE_MINI = 3, ECONOMIE_FORTE = 30, ABR_ETAT = { convenable: 'C', bon: 'BE', tres_bon: 'TBE' };
+  const ECONOMIE_FORTE = 30, ABR_ETAT = { convenable: 'C', bon: 'BE', tres_bon: 'TBE' };
   // Corrections du propriétaire (édition confirmée, rattachée à une autre édition, ou annonce exclue) : {lien: {statut, isbn13, le, par, note}}
   const corrigees = () => Object.assign({}, BUT && BUT.corrigees, ANN && ANN.corrigees);          // le Butin porte les annonces vendues de ses cartes, même sans le fichier complet
   // Vendue : marquée par vous (correction « vendue »), ou signalée vendue par le robot de relevé ; elle n'apparaît ni au Butin, ni dans Annonces, ni dans Analyse
@@ -749,15 +741,16 @@
     EDITIONS.forEach((ed) => ETATS.forEach(([cle, lib]) => {
       const l = ed.etats[cle], pub = l && l.publie, liste = ed.isbn && BUT.annonces[ed.isbn] && BUT.annonces[ed.isbn][cle];
       if (!pub || !liste) return;
-      liste.forEach(([prix, titre, lien, origine, vue, suppose, nu]) => {
+      liste.forEach(([livre, titre, lien, origine, vue, suppose, nu]) => {
+        const prix = window.prixNu(livre, nu);
         if (estVendue({ lien, ed }, corr)) return;
         if (nbLot({ titre }) || (BUT.lots && BUT.lots[lien])) return;                                // annonce de lot : pas de carte au Butin
         if (origine === 'librairie' && cle === 'convenable') return;                                  // exemplaire abîmé en librairie (fiche : « Un peu abîmé ») : pas une pépite
         const partie = !enLigne(origine) && !!vue && !!BUT.date_ebay && vue < BUT.date_ebay;          // eBay non revue au dernier relevé : gardée sept jours, signalée « plus vue »
         if (partie && !plusVueRecente(vue, BUT.date_ebay)) return;
-        if (prix > SEUIL_PEPITE * pub || pub - prix < ECONOMIE_MINI) return;
+        if (!window.bonneAffaire(prix, pub)) return;
         const raisons = pointsAVerifier(origine, suppose);
-        lignes.push({ ed, cle, lib, prix, nu, pub, titre, lien, origine, raisons, vue, partie, premiere: (BUT.premieres && BUT.premieres[lien]) || vue });
+        lignes.push({ ed, cle, lib, prix, livre, nu, pub, titre, lien, origine, raisons, vue, partie, premiere: (BUT.premieres && BUT.premieres[lien]) || vue });
       });
     }));
     return lignes.sort((x, y) => (y.pub - y.prix) - (x.pub - x.prix));
@@ -1061,8 +1054,8 @@
       if (!p) return dire('Annonce introuvable : rechargez la page.');
       if (!window.Relais) return dire("Échec : le service technique n'est pas chargé. Rechargez la page.");
       b.disabled = true; dire('Envoi de la pépite du jour…');
-      const pct = Math.round((1 - p.prix / p.pub) * 100), ABR = { convenable: 'C', bon: 'BE', tres_bon: 'TBE' };
-      window.Relais.appeler('pepite_offrir', { isbn13: p.ed.isbn, prix: p.prix, pub: p.pub, pct, etat: ABR[p.cle], origine: p.origine === 'leboncoin' ? 'leboncoin' : p.origine === 'vinted' ? 'vinted' : (p.origine === 'librairie' || REVENDEURS[p.origine]) ? 'librairie' : p.origine === 'titre' ? 'titre' : p.origine === 'isbn' ? 'isbn' : 'ebay', lien: p.lien, solide: !p.raisons.length })
+      const pct = p.livre < p.pub ? Math.round((1 - p.livre / p.pub) * 100) : null, ABR = { convenable: 'C', bon: 'BE', tres_bon: 'TBE' };
+      window.Relais.appeler('pepite_offrir', { isbn13: p.ed.isbn, prix: p.livre, pub: p.pub, pct, etat: ABR[p.cle], origine: p.origine === 'leboncoin' ? 'leboncoin' : p.origine === 'vinted' ? 'vinted' : (p.origine === 'librairie' || REVENDEURS[p.origine]) ? 'librairie' : p.origine === 'titre' ? 'titre' : p.origine === 'isbn' ? 'isbn' : 'ebay', lien: p.lien, solide: !p.raisons.length })
         .then((r) => { dire(r && r.ok ? `✓ Offerte aux Héros aujourd'hui (visible d'ici quelques minutes).` : `Échec : ${(r && r.erreur) || 'réponse inattendue'}.`); })
         .catch(() => { dire('Échec : service injoignable. Vérifiez la connexion, puis réessayez.'); }).then(() => { b.disabled = false; });
     });
@@ -1113,15 +1106,7 @@
     // Position du prix de l'annonce par rapport au prix actuel du site (même état) : mêmes mots que le bot Leboncoin.
     // Pépite : la moitié du prix du site ou moins (règle du Butin) ; dans les prix : à 10 % près ; très cher : plus de 1,5 fois le prix du site.
     const VERDICTS = { super: ['🔥 Super pépite', 'rc-v-super'], pepite: ['Pépite', 'rc-v-pepite'], dessous: ['Pas cher', 'rc-v-dessous'], dans: ['Dans les prix', 'rc-v-dans'], dessus: ['Trop cher', 'rc-v-dessus'], cher: ['Très cher', 'rc-v-cher'] };
-    const verdictDe = (prix, pub) => {
-      if (pub == null) return null;
-      if (prix <= 0.2 * pub && pub - prix >= ECONOMIE_MINI) return 'super';          // 20 % du prix du site ou moins
-      if (prix <= SEUIL_PEPITE * pub && pub - prix >= ECONOMIE_MINI) return 'pepite';
-      if (prix < 0.9 * pub) return 'dessous';
-      if (prix <= 1.1 * pub) return 'dans';
-      if (prix <= 1.5 * pub) return 'dessus';
-      return 'cher';
-    };
+    const verdictDe = window.verdictPrix;
     // La pastille du verdict ouvre le radar de l'annonce : un seul déclencheur par carte, rien de plus à l'écran
     const pastilleVerdict = (v, libelle, cleRadar) => (cleRadar
       ? `<button type="button" class="rc-pastille ${VERDICTS[v][1]} rc-pastille-radar" data-radar="${esc(cleRadar)}" aria-haspopup="dialog" aria-label="${esc(libelle)} : voir le radar de cette annonce">${libelle} ›</button>`
@@ -1188,6 +1173,7 @@
       const notes = [];
       if (nbLot(a)) notes.push(`Annonce de lot : le prix est la part de ce livre dans un lot de ${nbLot(a)} livres.`);
       if (a.points && a.points.length) notes.push(`À vérifier : ${a.points.join(' ; ')}.`);
+      if (a.prix <= 2) notes.push('2 € ou moins, sans le port : toujours une pépite, quelle que soit la cote.');
       if (a.partie) notes.push("Plus vue au dernier relevé : elle n'est peut-être plus en ligne.");
       if (a.aberrant) notes.push('Prix de 2 fois le très bon état ou plus : annonce écartée du calcul de la cote.');
       $('#rd-corps').innerHTML = `<p class="rd-livre"><b>${esc(a.ed.titre)}</b>${a.ed.version ? ` (${esc(a.ed.version)})` : ''} · ${esc((ETATS.find(([k]) => k === a.cle) || [])[1] || '')} · ${esc(NOM[a.fam])}</p>
@@ -1253,8 +1239,8 @@
     const marcheOpp = (a, groupes) => {
       const memes = groupes.get(a.ed.isbn + '|' + a.cle) || [], mediane = (l) => { const t = l.slice().sort((x, y) => x - y), m = t.length >> 1; return t.length ? (t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2) : null; };
       const enLigne = memes.filter((x) => !x.partie && !x.aberrant), disparues = memes.filter((x) => x.partie && !x.aberrant);
-      return { n: enLigne.length, bas: Math.min(...enLigne.map((x) => x.prix)), haut: Math.max(...enLigne.map((x) => x.prix)),
-        proches: enLigne.filter((x) => x.lien !== a.lien && x.prix >= 0.7 * a.pub).length, disparues: disparues.map((x) => x.prix), medDisparues: mediane(disparues.map((x) => x.prix)) };
+      return { n: enLigne.length, bas: Math.min(...enLigne.map((x) => x.livre)), haut: Math.max(...enLigne.map((x) => x.livre)),
+        proches: enLigne.filter((x) => x.lien !== a.lien && x.livre >= 0.7 * a.pub).length, disparues: disparues.map((x) => x.livre), medDisparues: mediane(disparues.map((x) => x.livre)) };
     };
     const fiabiliteOpp = (a, m) => {
       const cote = (a.ed.etats[a.cle] || {}).confiance;
@@ -1274,7 +1260,7 @@
       const vente = paramsOpp.vente / 100, frais = paramsOpp.frais;
       const groupes = new Map(); dernieresToutes.forEach((x) => { const k = x.ed.isbn + '|' + x.cle; if (!groupes.has(k)) groupes.set(k, []); groupes.get(k).push(x); });
       const liste = dernieresToutes.filter((a) => a.pub && !a.aberrant && !a.partie && a.fam !== 'librairie' && !/^Lot de /.test(a.titre || ''))
-        .map((a) => { const marge = vente * a.pub - frais - a.prix, m = marcheOpp(a, groupes), f = fiabiliteOpp(a, m), fiab = f.niveau; return { a, marge, roi: marge / a.prix, fiab, raison: f.raison, m, score: marge * POIDS_FIAB[fiab] }; })
+        .map((a) => { const marge = vente * a.pub - frais - a.livre, m = marcheOpp(a, groupes), f = fiabiliteOpp(a, m), fiab = f.niveau; return { a, marge, roi: marge / a.livre, fiab, raison: f.raison, m, score: marge * POIDS_FIAB[fiab] }; })
         .filter((o) => o.marge >= 5 && o.roi >= 0.25).sort((x, y) => y.score - x.score);
       const hautes = liste.filter((o) => o.fiab === 'haute').length;
       const cartes = liste.slice(0, nbOppAffichees).map((o) => {
@@ -1283,7 +1269,7 @@
         return `<article class="opp-carte opp-${o.fiab}">
           <div class="opp-tete"><a class="opp-titre" href="${fiche}">${esc(a.ed.titre)}</a><span class="opp-fiab opp-f-${o.fiab}" title="${o.fiab === 'faible' ? esc(o.raison) : o.fiab === 'moyenne' ? 'Cote correcte, mais date de publication inconnue ou ancienne' : 'Cote confirmée par le marché, état précisé, annonce publiée il y a 30 jours ou moins'}">${LIB_FIAB[o.fiab]}</span></div>
           <p class="opp-meta">${esc(a.ed.serie)}${num} · ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]} · ${n} annonce${n > 1 ? 's' : ''} de ce livre dans cet état</p>
-          <div class="opp-chiffres"><span>Achat <b>${eur(a.prix)}</b> <small>${esc(NOM[a.fam])}</small></span><span>Prix du site <b>${eur(a.pub)}</b></span><span class="opp-marge">Marge <b>+${eur(o.marge)}</b> <small>(+${Math.round(o.roi * 100)} %)</small></span></div>
+          <div class="opp-chiffres"><span>Achat <b>${eur(a.livre)}</b> <small>${esc(NOM[a.fam])}</small></span><span>Prix du site <b>${eur(a.pub)}</b></span><span class="opp-marge">Marge <b>+${eur(o.marge)}</b> <small>(+${Math.round(o.roi * 100)} %)</small></span></div>
           <p class="opp-marche">En ligne : ${o.m.n} annonce${o.m.n > 1 ? 's' : ''}${o.m.n > 1 ? ` de ${eur(o.m.bas)} à ${eur(o.m.haut)}` : ''}${o.m.disparues.length ? ` · disparues (vendues ?) : ${o.m.disparues.slice(0, 4).map((x) => eur(x)).join(', ')}` : ''}</p>
           ${o.raison ? `<p class="opp-raison">${esc(o.raison)}</p>` : ''}
           ${panneauCorrection(a)}
@@ -1359,7 +1345,7 @@
       const corr = panneauCorrection(a, true);
       const info = INFO_ED[a.ed.id] || {}, fiche = `etagere.html#fiche=${encodeURIComponent(a.ed.id)}`;
       const image = info.mini ? `<img src="${esc(info.mini)}" alt="Jaquette de ${esc(a.ed.titre)}" width="320" height="523" loading="lazy" decoding="async">` : `<span class="jaq-vide pp-sans-jaq"><span>${esc(a.ed.titre)}</span></span>`;
-      const [sansPort, livre] = window.prixAnnonce(a.prix, a.nu, eur);
+      const [sansPort, livre] = window.prixAnnonce(a.livre, a.nu, eur);
       const reserve = a.aberrant ? 'exclue du pricing' : a.butin && (a.points || []).length ? 'à vérifier' : '';
       return `<article class="livre-carte an-fiche">
         <a class="ouvrir" href="${fiche}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">
@@ -1390,7 +1376,7 @@
     // Butin : mêmes cartes que l'onglet Annonces, pour les seules annonces du Butin
     const RADAR_BUTIN = new Map();
     carteButin = (p, groupe) => {
-      const a = { ed: p.ed, trouver: p.trouver, lib: p.lib, cle: p.cle, prix: p.prix, nu: p.nu, pub: p.pub, v: verdictDe(p.prix, p.pub), titre: p.titre, lien: p.lien, fam: famille(p.origine), vue: p.vue, partie: p.partie, butin: true, points: p.raisons, aberrant: false,
+      const a = { ed: p.ed, trouver: p.trouver, lib: p.lib, cle: p.cle, prix: p.prix, livre: p.livre, nu: p.nu, pub: p.pub, v: verdictDe(p.prix, p.pub), titre: p.titre, lien: p.lien, fam: famille(p.origine), vue: p.vue, partie: p.partie, butin: true, points: p.raisons, aberrant: false,
         premiere: p.premiere || '', publiee: (BUT.publiees && BUT.publiees[p.lien]) || '' };
       const f = fraicheurDe(a); a.ageJ = f.jours; a.ageEstime = f.estime; a.nouveau = f.jours != null && !f.estime && f.jours <= 2;
       const t = (groupe || [a.prix]).slice().sort((x, y) => x - y); a.tous = t;
@@ -1414,13 +1400,14 @@
       const toutes = [], sw = souhaits(), corr = corrigees();
       Object.keys(ANN.annonces).forEach((isbn) => {
         const ed = parIsbn.get(isbn); if (!ed) return;
-        ETATS.forEach(([cle, lib]) => (ANN.annonces[isbn][cle] || []).forEach(([prix, titre, lien, origine, vue, suppose, nu]) => {
+        ETATS.forEach(([cle, lib]) => (ANN.annonces[isbn][cle] || []).forEach(([livre, titre, lien, origine, vue, suppose, nu]) => {
+          const prix = window.prixNu(livre, nu);
           if (estVendue({ lien, ed }, corr)) return;
           const partie = !!(vue && dateRef(origine) && vue < dateRef(origine));
-          const pub = ed.etats[cle] && ed.etats[cle].publie, butin = !!pub && prix <= SEUIL_PEPITE * pub && pub - prix >= ECONOMIE_MINI && !partie;
-          toutes.push({ ed, trouver: !!sw[ed.id], lib, cle, prix, nu, pub, v: verdictDe(prix, pub), titre, lien, fam: famille(origine), vue, partie, butin, points: pointsAVerifier(origine, suppose), premiere: (ANN.premieres && ANN.premieres[lien]) || '', publiee: (ANN.publiees && ANN.publiees[lien]) || '' });
+          const pub = ed.etats[cle] && ed.etats[cle].publie, butin = !!pub && window.bonneAffaire(prix, pub) && !partie;
+          toutes.push({ ed, trouver: !!sw[ed.id], lib, cle, prix, livre, nu, pub, v: verdictDe(prix, pub), titre, lien, fam: famille(origine), vue, partie, butin, points: pointsAVerifier(origine, suppose), premiere: (ANN.premieres && ANN.premieres[lien]) || '', publiee: (ANN.publiees && ANN.publiees[lien]) || '' });
           // une librairie n'est pas une annonce de particulier : sa cote suit sa propre règle
-          { const z = toutes[toutes.length - 1]; const tbe = ed.etats.tres_bon && ed.etats.tres_bon.publie; z.aberrant = z.fam !== 'librairie' && !!tbe && prix >= SEUIL_ABERRANT * tbe; z.rech = norm(`${ed.titre} ${ed.serie} ${ed.version} ${titre}`); const f = fraicheurDe(z); z.ageJ = f.jours; z.ageEstime = f.estime; z.nouveau = f.jours != null && !f.estime && f.jours <= 2; }
+          { const z = toutes[toutes.length - 1]; const tbe = ed.etats.tres_bon && ed.etats.tres_bon.publie; z.aberrant = z.fam !== 'librairie' && !!tbe && livre >= SEUIL_ABERRANT * tbe; z.rech = norm(`${ed.titre} ${ed.serie} ${ed.version} ${titre}`); const f = fraicheurDe(z); z.ageJ = f.jours; z.ageEstime = f.estime; z.nouveau = f.jours != null && !f.estime && f.jours <= 2; }
         }));
       });
       TOUTES_RC = toutes.filter((a) => !a.aberrant); TOUTES_RC.nbAberrantes = toutes.length - TOUTES_RC.length; redessinerCapt();
@@ -1469,7 +1456,7 @@
       const lbl = $('#rc-aberr-nb'); if (lbl) lbl.textContent = nbAbs ? `(${nbAbs})` : '';
       etat.textContent = `Mis à jour le ${jour(ANN.date)}`;
       const carteListe = (a) => {
-        const corr = panneauCorrection(a, true), [sansPort, livre] = window.prixAnnonce(a.prix, a.nu, eur);
+        const corr = panneauCorrection(a, true), [sansPort, livre] = window.prixAnnonce(a.livre, a.nu, eur);
         return `<article class="rc-ligne${a.butin ? ' rc-butin' : ''}" style="--serie:${window.couleurSerie(a.ed.serie) || '#dededa'}">
         <a class="rc-titre" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">${esc(a.ed.titre)}<span class="sr-only"> : ouvrir l'annonce (nouvel onglet)</span></a>
         <b class="rc-prix">${sansPort}<span class="an-livre">${livre}</span></b>
