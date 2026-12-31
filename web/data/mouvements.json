@@ -73,7 +73,7 @@
  "modele": {
   "actif": false,
   "n_paires": 345,
-  "gain": 0.016,
+  "gain": 0.015,
   "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
   "rapport_global": 1.001
  }
