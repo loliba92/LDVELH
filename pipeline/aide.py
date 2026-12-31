@@ -138,7 +138,7 @@ THEMES = [
          "<p>Ouvrez <strong>Annonces</strong> (en bas sur téléphone) ou <strong>Butins et Annonces</strong> (dans le menu). La page a trois onglets : <strong>Butin</strong>, <strong>Annonces</strong> et <strong>Analyse</strong>.</p>"
          + fig("aide/onglets.webp", "Les onglets Butin, Annonces et Analyse, avec la période, l'affichage, la recherche et les préréglages", "Le haut de l'onglet Annonces.")),
         ("butin", "Qu'est-ce que le Butin ?", S,
-         "<p>La liste des annonces <strong>à moitié prix de la cote ou moins</strong>, encore en ligne. C'est le plus rapide pour dénicher un livre pas cher. Rangez-les par plus grosse économie ou plus forte réduction, et cochez <strong>Mes « à trouver » seulement</strong> pour ne voir que vos livres recherchés.</p>"),
+         "<p>La liste des annonces <strong>à moitié prix de la cote ou moins</strong>, sans compter le port, et toutes celles à 2 € ou moins, encore en ligne. C'est le plus rapide pour dénicher un livre pas cher. Rangez-les par plus grosse économie ou plus forte réduction, et cochez <strong>Mes « à trouver » seulement</strong> pour ne voir que vos livres recherchés.</p>"),
         ("annonces", "Que montre l'onglet Annonces ?", S,
          "<p>Toutes les annonces repérées par le site, d'où qu'elles viennent. Choisissez la période (<strong>Aujourd'hui</strong>, <strong>Cette semaine</strong>, <strong>Toutes</strong>), l'affichage (<strong>Jaquettes</strong> ou <strong>Liste</strong>), ou tapez un mot du titre dans <strong>Chercher un livre</strong>.</p>"),
         ("chasse-veille", "À quoi servent les boutons Chasse, Veille et À trouver ?", S,
@@ -147,8 +147,8 @@ THEMES = [
          "<p>Touchez <strong>Filtres et tri</strong> : vos livres à trouver, les pépites, les annonces moins chères que la cote, celles sans point à vérifier, puis le site de vente, la série, l'édition, l'état ou une fourchette de prix. <strong>Tout effacer</strong> remet tout à zéro.</p>"),
         ("lire-carte", "Comment lire une carte d'annonce ?", S,
          '<div class="faq-carte">' + fig("aide/carte.webp", "Une carte d'annonce avec six repères numérotés", "Une carte d'annonce.", etroite=True) +
-         "<ol class=\"faq-reperes\"><li><strong>L'étiquette</strong> compare le prix à la cote. Touchez-la pour voir le détail.</li>"
-         "<li><strong>Le prix</strong> demandé, et <strong>Voir l'annonce</strong> pour l'ouvrir sur son site.</li>"
+         "<ol class=\"faq-reperes\"><li><strong>L'étiquette</strong> compare le prix sans le port à la cote. Touchez-la pour voir le détail.</li>"
+         "<li><strong>Le prix</strong> sans le port, le prix livré entre parenthèses, et <strong>Voir l'annonce</strong> pour l'ouvrir sur son site.</li>"
          "<li><strong>La cote du site</strong> et l'écart : en rouge plus cher, en vert moins cher.</li>"
          "<li><strong>La barre</strong> : chaque trait est une annonce du même livre dans le même état. Le rond doré, c'est celle-ci ; le trait clair, la cote. À gauche les moins chères, à droite les plus chères.</li>"
          "<li><strong>L'état</strong> du livre et le site de vente.</li>"
@@ -156,7 +156,7 @@ THEMES = [
         ("etiquettes", "Que veulent dire Pépite, Pas cher, Trop cher… ?", S,
          '<ul class="faq-etiquettes">'
          '<li><span class="rc-pastille rc-v-super">🔥 Super pépite</span> un cinquième de la cote ou moins</li>'
-         '<li><span class="rc-pastille rc-v-pepite">Pépite</span> à moitié prix ou moins</li>'
+         '<li><span class="rc-pastille rc-v-pepite">Pépite</span> à moitié prix ou moins, ou 2 € ou moins</li>'
          '<li><span class="rc-pastille rc-v-dessous">Pas cher</span> un peu moins cher que la cote</li>'
          '<li><span class="rc-pastille rc-v-dans">Dans les prix</span> à peu près la cote</li>'
          '<li><span class="rc-pastille rc-v-dessus">Trop cher</span> plus cher que la cote</li>'

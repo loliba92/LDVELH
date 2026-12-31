@@ -559,7 +559,7 @@ REVUE = '''<h1>Prix et corrections</h1>
   <div id="pp-liste"></div>
     </div>
   </div>
-  <p class="note-bas">Les bonnes affaires : <strong>50 % du prix du site ou moins</strong>, même édition, même état, 3 € d'économie au moins. Ouvrez l'annonce pour vérifier le livre, l'état et les frais de port.</p>
+  <p class="note-bas">Les bonnes affaires : <strong>50 % du prix du site ou moins</strong>, sans le port, même édition, même état, 3 € d'économie au moins. À 2 € ou moins, c'est toujours une bonne affaire. Ouvrez l'annonce pour vérifier le livre, l'état et les frais de port.</p>
 </div>
 <div class="rv-pane" id="pane-ajout" role="tabpanel" hidden>
 <section class="rv-ajout" aria-labelledby="aj-titre">

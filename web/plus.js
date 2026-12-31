@@ -8,6 +8,16 @@
   };
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   window.couleurSerie = (s) => COULEUR_SERIE[s] || '';
+  // Verdict d'une annonce, le même partout : prix sans le port comparé à la cote ; 2 € ou moins : toujours une pépite
+  window.prixNu = (livre, nu) => (nu == null || nu > livre ? livre : nu);
+  window.verdictPrix = (prix, cote) => {
+    if (cote == null || !(prix > 0)) return null;
+    const affaire = cote - prix >= 3;
+    if (prix <= 0.2 * cote && affaire) return 'super';
+    if (prix <= 2 || (prix <= 0.5 * cote && affaire)) return 'pepite';
+    return prix < 0.9 * cote ? 'dessous' : prix <= 1.1 * cote ? 'dans' : prix <= 1.5 * cote ? 'dessus' : 'cher';
+  };
+  window.bonneAffaire = (prix, cote) => ['super', 'pepite'].includes(window.verdictPrix(prix, cote));
   // Prix d'une annonce : [prix sans le port, mention du prix livré] ; `nu` : prix sans frais, vide s'il n'est pas connu
   window.prixAnnonce = (livre, nu, ecrire) => (nu == null || nu > livre ? [ecrire(livre), '(port non précisé)']
     : nu === livre ? [ecrire(livre), '(port compris)'] : [ecrire(nu), `(${ecrire(livre)} livré)`]);

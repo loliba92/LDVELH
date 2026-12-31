@@ -1190,12 +1190,12 @@
       // Une annonce par ligne : prix, état, site, titre (lien), date, verdict face à la cote de son état ; le Zagor peut l'exclure
       const lignesTab = [];
       ETATS.forEach((e, ie) => ((par && par[e.k]) || []).forEach((a) => {
-        const [prix, titre, lien, origine, vue, , , nu] = a, cote = b.prix[e.k];
-        lignesTab.push({ ie, e, a, cote, prix, titre, lien, origine, vue, nu, v: verdictImport(prix, cote), ecart: cote != null ? Math.round((prix / cote - 1) * 100) : null, date: dateAnn(lien, vue)[0], site: nomOrigine(origine) });
+        const [livre, titre, lien, origine, vue, , , nu] = a, prix = window.prixNu(livre, nu), cote = b.prix[e.k];
+        lignesTab.push({ ie, e, a, cote, prix, livre, titre, lien, origine, vue, nu, v: verdictImport(prix, cote), ecart: cote != null ? Math.round((prix / cote - 1) * 100) : null, date: dateAnn(lien, vue)[0], site: nomOrigine(origine) });
       }));
       const ligneFiche = (r) => {
         const plusVue = !enLigne(r.origine) && !!(r.vue && ANN.date_ebay && r.vue < ANN.date_ebay);
-        const [sansPort, livre] = window.prixAnnonce(r.prix, r.nu, fmt);
+        const [sansPort, livre] = window.prixAnnonce(r.livre, r.nu, fmt);
         const cPrix = `<td class="ann-prix" data-l="Prix">${sansPort}<span class="an-livre">${livre}</span></td>`;
         const cEtat = `<td class="ann-etat" data-l="État"><span class="ann-badge ann-badge-${r.e.k}" role="img" title="${esc(r.e.long)}" aria-label="${esc(r.e.long)}">${ABREGE[r.e.k]}</span></td>`;
         const cAnnonce = `<td class="ann-annonce">${lienAnn(r.origine, r.lien, r.titre)}${r.origine === 'titre' ? '<span class="ann-titre">trouvée par le titre</span>' : ''}${plusVue ? `<span class="ann-titre" title="Plus vue depuis le ${dateCourte(r.vue)}">plus vue</span>` : ''}</td>`;
@@ -1845,15 +1845,7 @@
   }
   // Position du prix d'une annonce par rapport au prix du site (même état) : mêmes seuils que « Annonces reçues » et le Butin
   const VERDICTS_IMP = { super: ['🔥 Super pépite', 'rc-v-super'], pepite: ['Pépite', 'rc-v-pepite'], dessous: ['Pas cher', 'rc-v-dessous'], dans: ['Dans les prix', 'rc-v-dans'], dessus: ['Trop cher', 'rc-v-dessus'], cher: ['Très cher', 'rc-v-cher'] };
-  const verdictImport = (prix, pub) => {
-    if (pub == null || !(prix > 0)) return null;
-    if (prix <= 0.2 * pub && pub - prix >= 3) return 'super';          // 20 % du prix du site ou moins
-    if (prix <= 0.5 * pub && pub - prix >= 3) return 'pepite';
-    if (prix < 0.9 * pub) return 'dessous';
-    if (prix <= 1.1 * pub) return 'dans';
-    if (prix <= 1.5 * pub) return 'dessus';
-    return 'cher';
-  };
+  const verdictImport = window.verdictPrix;
   // Un lot : une ligne par livre, au prix de sa part (prix livré réparti au prorata du prix du très bon état, comme le site)
   const etalerImport = (a) => {
     if (!(a.lot && a.lot.length > 1)) return [a];
@@ -1861,21 +1853,22 @@
     const isbns = Object.keys(quantite), tbe = isbns.map((i) => { const e = DATA.find((b) => b.isbn13 === i); return e && e.prix ? e.prix.tres_bon : null; });
     const connus = tbe.filter((x) => x > 0), moyen = connus.length ? connus.reduce((s, x) => s + x, 0) / connus.length : 1;
     const poids = tbe.map((x) => (x > 0 ? x : moyen)), total = isbns.reduce((s, i, k) => s + poids[k] * quantite[i], 0);
-    return isbns.map((i, k) => ({ ...a, isbn: i, prix: Math.round(a.prix * poids[k] / total * 100) / 100, fdp: 0, lotDe: { n: a.lot.length, prix: a.prix, fdp: a.fdp }, lot: [] }));
+    return isbns.map((i, k) => ({ ...a, isbn: i, prix: Math.round(a.prix * poids[k] / total * 100) / 100, fdp: Math.round(a.fdp * poids[k] / total * 100) / 100, lotDe: { n: a.lot.length, prix: a.prix, fdp: a.fdp }, lot: [] }));
   };
   const RANG_IMPORT = { super: -1, pepite: 0, dessous: 1, dans: 2, dessus: 3, cher: 4 };
   const infosImport = (a) => {
     const ed = DATA.find((b) => b.isbn13 === a.isbn), pub = ed && ed.prix ? ed.prix[etatDe(a.etat).k] : null, vendu = a.statut === 'vendu';
-    return { ed, pub, vendu, v: vendu || a.verif ? null : verdictImport(a.prix, pub) };          // une édition à vérifier n'a pas d'étiquette « pépite » : la décote n'est pas fiable
+    return { ed, pub, vendu, v: vendu || a.verif ? null : verdictImport(a.prix - a.fdp, pub) };          // une édition à vérifier n'a pas d'étiquette « pépite » : la décote n'est pas fiable
   };
   // Une annonce : le titre et le prix sur la première ligne, le verdict et le détail sur la seconde ; toute la ligne ouvre l'annonce
   const ligneImport = (a) => {
     const { ed, pub, vendu, v } = infosImport(a);
     const nom = ed ? (a.verif ? ed.titre : `${ed.titre} (${ed.version})`) : a.isbn;          // une édition à vérifier s'affiche sans numéro de version
     const src = /(^|\.)vinted\./i.test((a.lien || '').split('/')[2] || '') ? 'Vinted' : 'Leboncoin';
-    const ecart = pub ? Math.round((a.prix / pub - 1) * 100) : 0;
-    const detail = [a.verif ? 'édition à vérifier' : '', etatDe(a.etat).long, a.fdp > 0 ? `dont ${fmt(a.fdp)} de frais` : '', a.lotDe ? `lot de ${a.lotDe.n} livres${a.confirmation ? ` (${a.confirmation})` : ''} · annonce à ${fmt(a.lotDe.prix)}${a.lotDe.fdp > 0 ? ` dont ${fmt(a.lotDe.fdp)} de frais` : ''}` : '', vendu ? 'vendu' : pub != null ? `site ${fmt(pub)} · ${ecart > 0 ? '+' : ecart < 0 ? '−' : ''}${Math.abs(ecart)} %` : 'pas de prix sur le site'].filter(Boolean).join(' · ');
-    return `<li class="imp-li${vendu ? ' imp-vendu' : ''}"><a class="imp-titre" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir l'annonce ${src} (nouvel onglet) : ${esc(nom)}">${esc(nom)}</a><b class="imp-prix">${fmt(a.prix)}</b>
+    const [sansPort, livre] = window.prixAnnonce(a.prix, a.fdp > 0 ? Math.round((a.prix - a.fdp) * 100) / 100 : null, fmt);
+    const ecart = pub ? Math.round(((a.prix - a.fdp) / pub - 1) * 100) : 0;
+    const detail = [a.verif ? 'édition à vérifier' : '', etatDe(a.etat).long, a.lotDe ? `lot de ${a.lotDe.n} livres${a.confirmation ? ` (${a.confirmation})` : ''} · annonce à ${fmt(a.lotDe.prix)}${a.lotDe.fdp > 0 ? ` dont ${fmt(a.lotDe.fdp)} de frais` : ''}` : '', vendu ? 'vendu' : pub != null ? `site ${fmt(pub)} · ${ecart > 0 ? '+' : ecart < 0 ? '−' : ''}${Math.abs(ecart)} %` : 'pas de prix sur le site'].filter(Boolean).join(' · ');
+    return `<li class="imp-li${vendu ? ' imp-vendu' : ''}"><a class="imp-titre" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir l'annonce ${src} (nouvel onglet) : ${esc(nom)}">${esc(nom)}</a><b class="imp-prix">${sansPort}<span class="an-livre">${livre}</span></b>
       <span class="imp-ligne2"><span class="imp-src imp-src-${src === 'Vinted' ? 'v' : 'l'}">${src}</span>${a.lotDe ? `<span class="an-lot-ligne">Lot de ${a.lotDe.n}</span>` : ''}${v ? `<span class="rc-pastille ${VERDICTS_IMP[v][1]}">${VERDICTS_IMP[v][0]}</span>` : ''}<span>${esc(detail)}</span></span></li>`;
   };
   async function ouvrirImports(filtre_source = null) {
@@ -2448,11 +2441,12 @@
     const par = OFFRE.annonces[b.isbn13];
     if (!par) return [];
     const lignes = [];
-    ETATS.forEach((e) => (par[e.k] || []).forEach(([prix, titre, lien, origine, vue]) => {
+    ETATS.forEach((e) => (par[e.k] || []).forEach(([livre, titre, lien, origine, vue, , nu]) => {
+      const prix = window.prixNu(livre, nu);
       if (estVendue(OFFRE, lien, b.isbn13)) return;      // vendue : plus en ligne
       if (!enLigne(origine) && vue && OFFRE.date_ebay && vue < OFFRE.date_ebay) return;      // eBay non revue au dernier relevé : plus retenue
       const pub = b.prix[e.k];
-      lignes.push({ prix, lien, origine, etat: ABREGE[e.k], pub, pct: pub ? Math.round((1 - prix / pub) * 100) : null });
+      lignes.push({ prix, lien, origine, etat: ABREGE[e.k], pub, pct: pub && prix < pub ? Math.round((1 - prix / pub) * 100) : null });
     }));
     return lignes.sort((x, y) => x.prix - y.prix);
   };
@@ -2620,7 +2614,7 @@
     return Object.entries(OFFRE.premieres).filter(([lien, t]) => !estVendue(OFFRE, lien) && typeof t === 'string' && t.length > 10 && Date.parse(t) > depuis).length;          // une annonce signalée vendue n'est plus une nouveauté
   };
   // Totaux de l'accueil (sorciers et Zagor) : annonces du Butin (niveaux 2 et 3), annonces reçues (niveau 3), chacun avec le lien vers son détail.
-  // Le Butin se compte comme sur sa page : annonces à 50 % du prix du site ou moins (3 € d'économie au moins), eBay « plus vue » gardée sept jours.
+  // Le Butin se compte comme sur sa page : mêmes bonnes affaires, eBay « plus vue » gardée sept jours.
   function nbButinTotal() {
     if (!OFFRE || !OFFRE.annonces) return null;
     let n = 0;
@@ -2630,12 +2624,12 @@
       Object.entries(parEtat).forEach(([cle, liste]) => {
         const pub = b.prix[cle];
         if (!pub) return;
-        (liste || []).forEach(([prix, titre, lien, origine, vue]) => {
+        (liste || []).forEach(([livre, titre, lien, origine, vue, , nu]) => {
           if (estVendue(OFFRE, lien, isbn)) return;          // vendue : pas de carte au Butin, donc pas comptée
           if (/^Lot de \d+ livres/.test(titre || '') || (OFFRE.lots && OFFRE.lots[lien])) return;          // annonce de lot : pas de carte au Butin, donc pas comptée
           if (origine === 'librairie' && cle === 'convenable') return;
           if (!enLigne(origine) && vue && OFFRE.date_ebay && vue < OFFRE.date_ebay && Math.round((Date.parse(OFFRE.date_ebay) - Date.parse(vue)) / 86400000) > 7) return;          // eBay « plus vue » : gardée sept jours, comme au Butin
-          if (prix <= 0.5 * pub && pub - prix >= 3) n += 1;
+          if (window.bonneAffaire(window.prixNu(livre, nu), pub)) n += 1;
         });
       });
     });
@@ -2669,10 +2663,10 @@
     Object.entries(ANN.annonces).forEach(([isbn, parEtat]) => {
       const b = DATA.find((x) => x.isbn13 === isbn);
       if (!b || !b.prix) return;
-      Object.entries(parEtat).forEach(([cle, liste]) => (liste || []).forEach(([prix, titre, lien, origine, vue]) => {
+      Object.entries(parEtat).forEach(([cle, liste]) => (liste || []).forEach(([livre, titre, lien, origine, vue, , nu]) => {
         const pub = b.prix[cle];
         const partie = !!(vue && !enLigne(origine) && ANN.date_ebay && vue < ANN.date_ebay);
-        if (pub && !partie && !horsCompteur(titre, lien, isbn) && prix < pub) n += 1;
+        if (pub && !partie && !horsCompteur(titre, lien, isbn) && window.prixNu(livre, nu) < pub) n += 1;
       }));
     });
     return n;
@@ -2685,9 +2679,9 @@
     Object.entries(ANN.annonces).forEach(([isbn, parEtat]) => {
       const b = DATA.find((x) => x.isbn13 === isbn);
       if (!b || !b.prix) return;
-      Object.entries(parEtat).forEach(([cle, liste]) => (liste || []).forEach(([prix, titre, lien, origine, vue]) => {
+      Object.entries(parEtat).forEach(([cle, liste]) => (liste || []).forEach(([livre, titre, lien, origine, vue, , nu]) => {
         const partie = !!(vue && !enLigne(origine) && ANN.date_ebay && vue < ANN.date_ebay);
-        const k = verdictImport(prix, b.prix[cle]);
+        const k = verdictImport(window.prixNu(livre, nu), b.prix[cle]);
         if (!k || partie || horsCompteur(titre, lien, isbn)) return;
         v[k === 'super' ? 'pepite' : k] += 1; v.total += 1;
       }));
@@ -2714,7 +2708,7 @@
       const n = v[k] || 0, w = n ? Math.max(2, (100 * n) / max) : 0;
       return `<li><span>${lib}</span><em><i style="width:${w.toFixed(1)}%;background:${c}"></i></em><b>${f(n)}</b></li>`;
     }).join('');
-    return `<ul class="tb-barres" aria-label="Annonces en ligne par verdict">${lignes}<li class="tb-note">Prix livré (frais compris) comparé à la cote sans\u00a0frais.</li></ul>`;
+    return `<ul class="tb-barres" aria-label="Annonces en ligne par verdict">${lignes}<li class="tb-note">Prix sans le port, comparé à la cote. 2\u00a0€ ou moins : pépite.</li></ul>`;
   };
   // Les totaux restent affichés : gardés sur l'appareil (derniers chiffres connus), « … » tant qu'on n'en a aucun, jamais une carte qui disparaît
   const CLE_COMPTEURS = 'cdh-compteurs-accueil';

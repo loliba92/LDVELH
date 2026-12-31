@@ -145,7 +145,11 @@ class TestButin(unittest.TestCase):
         revue = [{"isbn": "111", "etat": "bon", "publie": 40.0}, {"isbn": "111", "etat": "tres_bon", "publie": 4.0}, {"isbn": "222", "etat": "bon", "publie": None}]
         b = extraire_butin(ann, revue)
         self.assertEqual([x[2] for x in b["111"]["bon"]], ["u1"])      # 10 € ≤ 50 % de 40 € ; 28 € et 30 € ne sont pas des bonnes affaires
-        self.assertNotIn("tres_bon", b["111"])                          # 2 € sur 4 € : moins de 3 € d'économie
+        self.assertEqual([x[2] for x in b["111"]["tres_bon"]], ["u4"])      # 2 € ou moins : toujours retenue
+        port = {"111": {"bon": [[22.0, "t", "p1", "vinted", None, None, 18.0, 4.0], [26.0, "t", "p2", "vinted", None, None, 22.0, 4.0]],
+                        "tres_bon": [[6.0, "t", "p3", "vinted", None, None, 2.0, 4.0], [6.1, "t", "p4", "vinted", None, None, 2.1, 4.0]]}}
+        b2 = extraire_butin(port, revue)["111"]
+        self.assertEqual([x[2] for par in b2.values() for x in par], ["p1", "p3"])          # c'est le prix sans le port qui compte
         self.assertNotIn("222", b)                                      # pas de prix publié : pas de repère
 
 
