@@ -5,16 +5,42 @@
     <link>https://lacoteduheros.fr/communaute.html</link>
     <description>Les nouvelles de La Cote du Héros, le guide de cote des livres dont vous êtes le héros.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Mon, 07 Dec 2026 08:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 08:00:00 +0100</lastBuildDate>
     <atom:link href="https://lacoteduheros.fr/nouvelles.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Fatum : des livres-jeux à jouer dans le navigateur</title>
-      <link>https://lacoteduheros.fr/fatum-jdr-ninja.html</link>
-      <guid isPermaLink="true">https://lacoteduheros.fr/fatum-jdr-ninja.html</guid>
-      <pubDate>Mon, 07 Dec 2026 08:00:00 +0100</pubDate>
-      <description>Un nouveau site rejoint la Communauté : Fatum, de JDR Ninja. Des aventures dont on est le héros à jouer dans le navigateur, et des outils pour écrire les siennes. https://jdr.ninja/jdr-solo</description>
-      <enclosure url="https://lacoteduheros.fr/data/communaute/fatum-jdr-ninja-partage.jpg" length="100865" type="image/jpeg"/>
-      <media:content url="https://lacoteduheros.fr/data/communaute/fatum-jdr-ninja-partage.jpg" medium="image" type="image/jpeg"/>
+      <title>La lettre du héros : janvier 2027</title>
+      <link>https://lacoteduheros.fr/lettre-du-heros-2027-01.html</link>
+      <guid isPermaLink="true">https://lacoteduheros.fr/lettre-du-heros-2027-01.html</guid>
+      <pubDate>Fri, 01 Jan 2027 08:00:00 +0100</pubDate>
+      <description>La lettre du héros de janvier 2027 est en ligne ! Les V1 Gallimard les plus chers, les prix qui bougent et le nuage de points du marché. Gratuite, à télécharger et à partager.
+
+Le marché en bref : cote médiane des V1 Gallimard à 20 € ou plus, 32 € en bon état (0 % en un mois).</description>
+      <enclosure url="https://lacoteduheros.fr/data/communaute/lettre-du-heros-2027-01-partage.jpg" length="127211" type="image/jpeg"/>
+      <media:content url="https://lacoteduheros.fr/data/communaute/lettre-du-heros-2027-01-partage.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Guide de référence : édition de janvier 2027</title>
+      <link>https://lacoteduheros.fr/guide-reference.html#guide-2027-01</link>
+      <guid isPermaLink="true">https://lacoteduheros.fr/guide-reference.html#guide-2027-01</guid>
+      <pubDate>Fri, 01 Jan 2027 08:00:00 +0100</pubDate>
+      <description>Le guide de référence de janvier 2027 est prêt.
+
+C'est un PDF qui réunit plus de 500 éditions des livres dont vous êtes le héros : il sert à reconnaître son édition, à tenir sa collection à jour et à compléter ses séries. Il est refait chaque jour.
+
+Le marché de janvier : les V1 Gallimard à 20 € ou plus
+
+Cote médiane aujourd'hui : 32 €, contre 32 € il y a un mois (0 %).
+
+Par série :
+- Défis Fantastiques : -9 %
+- L'Œil Noir : -4 %
+- Loup Solitaire : +12 %
+
+Avant d'acheter, vérifiez toujours l'édition, l'état et les frais de port.
+
+Pour l'avoir : créez votre compte gratuit avec Google.</description>
+      <enclosure url="https://lacoteduheros.fr/data/communaute/guide-2027-01-partage.jpg" length="143066" type="image/jpeg"/>
+      <media:content url="https://lacoteduheros.fr/data/communaute/guide-2027-01-partage.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>La lettre du héros : décembre 2026</title>
@@ -134,19 +160,6 @@ Pour l'avoir : créez votre compte gratuit avec Google. Vous profitez de 3 mois 
 Nous ne conservons jamais votre adresse e-mail.</description>
       <enclosure url="https://lacoteduheros.fr/data/communaute/guide-reference-partage.jpg" length="140073" type="image/jpeg"/>
       <media:content url="https://lacoteduheros.fr/data/communaute/guide-reference-partage.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Trois mois de Sorcier offerts</title>
-      <link>https://lacoteduheros.fr/essai-sorcier.html</link>
-      <guid isPermaLink="true">https://lacoteduheros.fr/essai-sorcier.html</guid>
-      <pubDate>Sat, 21 Nov 2026 08:00:00 +0100</pubDate>
-      <description>Trois mois de Sorcier offerts.
-
-Vous créez votre compte Héros ? Dès votre première connexion, vous profitez aussi de tous les outils du Sorcier pendant 3 mois, sans rien faire : l'accès aux annonces, le Butin (les annonces à 50 % du prix du site ou moins), toutes les pépites, l'évolution des prix, le lot d'achat et de vente, l'ajout de livres par ISBN et le guide de référence en PDF.
-
-Le compte est gratuit, passe par Google, et votre collection reste dans votre propre Google Drive.</description>
-      <enclosure url="https://lacoteduheros.fr/data/communaute/essai-sorcier-partage.jpg" length="123482" type="image/jpeg"/>
-      <media:content url="https://lacoteduheros.fr/data/communaute/essai-sorcier-partage.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>Le profil Sorcier arrive</title>

@@ -1,5 +1,23 @@
 [
   {
+    "nom": "La lettre du héros : janvier 2027",
+    "adresse": "https://lacoteduheros.fr/lettre-du-heros-2027-01.html",
+    "description": "Les V1 Gallimard les plus chers, les prix qui bougent et le nuage de points du marché.",
+    "texte_flux": "La lettre du héros de janvier 2027 est en ligne ! Les V1 Gallimard les plus chers, les prix qui bougent et le nuage de points du marché. Gratuite, à télécharger et à partager.\n\nLe marché en bref : cote médiane des V1 Gallimard à 20 € ou plus, 32 € en bon état (0 % en un mois).",
+    "image": "data/communaute/lettre-du-heros-2027-01.jpg",
+    "image_flux": "data/communaute/lettre-du-heros-2027-01-partage.jpg",
+    "date": "2027-01-01"
+  },
+  {
+    "nom": "Guide de référence : édition de janvier 2027",
+    "adresse": "https://lacoteduheros.fr/guide-reference.html#guide-2027-01",
+    "description": "Le guide PDF de janvier 2027 est prêt : toutes les éditions des livres dont vous êtes le héros, pour reconnaître la vôtre et compléter vos séries.",
+    "texte_flux": "Le guide de référence de janvier 2027 est prêt.\n\nC'est un PDF qui réunit plus de 500 éditions des livres dont vous êtes le héros : il sert à reconnaître son édition, à tenir sa collection à jour et à compléter ses séries. Il est refait chaque jour.\n\nLe marché de janvier : les V1 Gallimard à 20 € ou plus\n\nCote médiane aujourd'hui : 32 €, contre 32 € il y a un mois (0 %).\n\nPar série :\n- Défis Fantastiques : -9 %\n- L'Œil Noir : -4 %\n- Loup Solitaire : +12 %\n\nAvant d'acheter, vérifiez toujours l'édition, l'état et les frais de port.\n\nPour l'avoir : créez votre compte gratuit avec Google.",
+    "image": "data/communaute/guide-2027-01.jpg",
+    "image_flux": "data/communaute/guide-2027-01-partage.jpg",
+    "date": "2027-01-01"
+  },
+  {
     "nom": "Fatum, par JDR Ninja",
     "adresse": "https://jdr.ninja/jdr-solo",
     "description": "Des aventures dont vous êtes le héros à lire gratuitement dans le navigateur, avec fiche de personnage, combats et sauvegarde de la partie. Les auteurs peuvent aussi y écrire et publier leurs propres livres-jeux.",
