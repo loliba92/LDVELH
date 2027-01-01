@@ -35,30 +35,15 @@
    "nature": "annonces",
    "nb": 8,
    "recalibre": false
-  },
-  {
-   "id": "9782070649495",
-   "isbn13": "9782070649495",
-   "titre": "La Métropole de la peur",
-   "serie": "Loup Solitaire",
-   "numero": "472",
-   "version": "V4",
-   "etat": "bon",
-   "avant": 9.83,
-   "apres": 11.0,
-   "pct": 0.119,
-   "nature": "annonces",
-   "nb": 1,
-   "recalibre": false
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 3,
+ "nb_grands_mouvements": 2,
  "modele": {
   "actif": false,
   "n_paires": 346,
-  "gain": 0.019,
+  "gain": 0.017,
   "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
-  "rapport_global": 1.003
+  "rapport_global": 1.012
  }
 }
