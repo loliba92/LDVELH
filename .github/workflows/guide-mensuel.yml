@@ -14,6 +14,7 @@ permissions:
 concurrency:
   group: ecriture-donnees
   cancel-in-progress: false
+  queue: max          # garde tous les envois en attente, pas seulement le dernier
 
 jobs:
   flux:

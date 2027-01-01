@@ -3036,7 +3036,6 @@ dialog { border-top: 1px solid var(--line-strong); border-radius: 0; }
 .an-etat .corr-bouton, .an-etat .vendu-bouton { min-height: 22px; line-height: 1.4; }
 /* Bouton « Vendu » (Zagor) */
 .an-boutons { display: inline-flex; gap: 6px; }
-.an-vendue { opacity: .55; }
 .vendu-bouton:disabled { cursor: default; }
 /* Butin : cartes des Annonces */
 .an-carte .pp-offrir { align-self: flex-start; min-height: 22px; padding: 0 9px; border: 1px solid var(--gold); border-radius: 0; background: none; color: var(--gold); font: 600 var(--t-xs)/1.4 var(--f-ui); text-decoration: none; cursor: pointer; }
@@ -3968,3 +3967,9 @@ button.rc-fiche { min-height: 40px; font-family: inherit; padding: 0; border: 0;
 .rd-tab .rd-celle { border-color: var(--text); color: var(--text); font-weight: 700; }
 .rd-tab .rd-partie > td { opacity: .65; }
 @media (max-width: 700px) { .rd-tab thead { display: none; } .rd-tab .rd-ici { margin: 0 -10px; padding-left: 10px !important; padding-right: 10px !important; } .rd-tab .rd-ici > td { background: none; } }
+
+/* Pancarte « Vendu » : deux jours sur la carte d'une annonce vendue */
+.an-vendu .couv :is(img, .jaq-vide) { opacity: .4; }
+.an-pancarte { position: absolute; top: 50%; left: 50%; z-index: 1; padding: 6px 16px; border: 2px solid #fff; background: #b01c2a; color: #fff; font: 700 1.35rem/1.2 var(--f-ui); white-space: nowrap; transform: translate(-50%, -50%) rotate(-10deg); }
+.an-pancarte-ligne { padding: 1px 10px; background: #b01c2a; color: #fff; font: 700 var(--t-xs)/1.7 var(--f-ui); }
+.an-vendu :is(.prix, .rc-prix, .an-etats, .infos) { opacity: .6; }
