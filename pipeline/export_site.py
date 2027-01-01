@@ -884,7 +884,7 @@ def main():
                                                           "publiees": {a_[2]: publiees[a_[2]] for par_ in butin.values() for l_ in par_.values() for a_ in l_ if a_[2] in publiees},
                                                           "lots": totaux_lots(annonces, butin),
                                                           "vendues": {a_[2]: vendues_recentes[a_[2]] for par_ in butin.values() for l_ in par_.values() for a_ in l_ if a_[2] in vendues_recentes},
-                                                          "corrigees": {a_[2]: {"statut": corrections[a_[2]]["statut"]} for par_ in butin.values() for l_ in par_.values() for a_ in l_ if a_[2] in corrections},
+                                                          "corrigees": {a_[2]: {c: corrections[a_[2]][c] for c in ("statut", "le")} for par_ in butin.values() for l_ in par_.values() for a_ in l_ if a_[2] in corrections},
                                                           "captures": {"jours": dict(list(captures["jours"].items())[-30:]), "depuis": captures.get("depuis"), "heures": captures["heures"], "heures_src": captures["heures_src"], "heures_src_depuis": captures["heures_src_depuis"], "maj": maintenant},
                                                           "offre": calculer_offre(annonces, ages_ebay, fichiers_ann[-1].stem[-10:] if fichiers_ann else None, fichiers_lbc[-1].stem[-10:] if fichiers_lbc else None, vendues_recentes, premieres, args.aujourdhui.isoformat())},
                                                          ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

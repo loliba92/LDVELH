@@ -6,7 +6,7 @@ Une annonce est reconnue à son lien. Le fichier `data/manual/annonces_corrigees
   devient certaine et entre dans les annonces et la cote ;
 - reaffectee : l'annonce va à une autre édition (isbn13) ; ses prix et sa place dans la cote suivent ;
 - exclue : l'annonce n'est pas ce livre (autre livre, lot, hors sujet) ; elle sort des annonces et de la cote ;
-- vendue : l'annonce reste affichée avec la mention « Vendu » ; son édition (isbn13) suit le même traitement que confirmee.
+- vendue : l'annonce reste affichée deux jours avec la pancarte « Vendu » ; son édition (isbn13) suit le même traitement que confirmee.
 Une annonce de lot se corrige livre par livre : la clé est alors « <lien>|<ISBN d'origine du livre dans le lot> ». Une clé sans ISBN vaut pour l'annonce entière.
 La correction s'applique aux relevés à chaque reconstruction (annonces, cote eBay, agrégats Leboncoin et Vinted) : elle tient pour les relevés
 passés et futurs, et un nouveau relevé ne la défait pas. Elle se saisit par le lot « Corriger des cotes » (lignes « annonce ; lien ; édition ; note »).

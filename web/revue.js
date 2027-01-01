@@ -638,7 +638,7 @@
   const ECONOMIE_FORTE = 30, ABR_ETAT = { convenable: 'C', bon: 'BE', tres_bon: 'TBE' };
   // Corrections du propriétaire (édition confirmée, rattachée à une autre édition, ou annonce exclue) : {lien: {statut, isbn13, le, par, note}}
   const corrigees = () => Object.assign({}, BUT && BUT.corrigees, ANN && ANN.corrigees);          // le Butin porte les annonces vendues de ses cartes, même sans le fichier complet
-  // Vendue : marquée par vous (correction « vendue »), ou signalée vendue par le robot de relevé ; elle n'apparaît ni au Butin, ni dans Annonces, ni dans Analyse
+  // Vendue : marquée par vous (correction « vendue »), ou signalée vendue par le robot de relevé ; elle garde deux jours sa place au Butin et dans Annonces, avec une pancarte, sans compter nulle part
   // Correction d'une carte : celle de son livre dans un lot (clé « lien|ISBN d'origine »), sinon celle de l'annonce entière ; `origine` : l'ISBN d'origine du livre dans le lot
   const corrCarte = (a, t = corrigees()) => {
     const pre = a.lien + '|';
@@ -648,7 +648,26 @@
     const entiere = t[a.lien] || null;          // correction de l'annonce entière : pour un lot, une édition choisie ne vaut pas pour les autres livres
     return { c: entiere && nbLot(a) && (entiere.statut === 'reaffectee' || entiere.statut === 'confirmee') ? null : entiere, origine: '' };
   };
-  const estVendue = (a, t) => { const c = corrCarte(a, t).c; return !!((c && c.statut === 'vendue') || (ANN && ANN.vendues && ANN.vendues[a.lien]) || (BUT && BUT.vendues && BUT.vendues[a.lien])); };
+  const JOURS_PANCARTE = 2;          // une annonce vendue reste affichée avec la pancarte « Vendu » le jour même et le lendemain
+  const jourVente = (k = 0) => new Date(Date.now() - k * 86400000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+  // Ventes signalées depuis cet appareil : gardées une heure, le temps que le site les enregistre
+  const VENTES_ICI = 'cdh-vendues-ici';
+  const ventesIci = () => { try { const v = JSON.parse(localStorage.getItem(VENTES_ICI) || '{}'); return Object.fromEntries(Object.entries(v).filter(([, t]) => Date.now() - t < 3600000)); } catch (e) { return {}; } };
+  const noterVente = (lien, isbn, oui) => {
+    const v = ventesIci(), k = `${lien}|${isbn}`;
+    if (oui) v[k] = Date.now(); else delete v[k];
+    try { localStorage.setItem(VENTES_ICI, JSON.stringify(v)); } catch (e) { /* sans stockage */ }
+  };
+  // Vente d'une annonce : null, ou son jour (vide s'il n'est pas connu)
+  const vente = (a, t, ici = ventesIci()) => {
+    if (ici[`${a.lien}|${a.ed.isbn}`]) return jourVente();
+    const c = corrCarte(a, t).c;
+    if (c && c.statut === 'vendue') return c.le || '';
+    return (ANN && ANN.vendues && ANN.vendues[a.lien]) || (BUT && BUT.vendues && BUT.vendues[a.lien]) || null;
+  };
+  const estVendue = (a, t, ici) => vente(a, t, ici) !== null;
+  const avecPancarte = (jour) => !!jour && jour >= jourVente(JOURS_PANCARTE - 1);
+  const venduLe = (jour) => `Vendu le ${new Date(jour + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}`;
   let NB_CORR = 0;
   // Panneau « Corriger l'édition » d'une annonce : les jaquettes des éditions du livre à comparer avec la photo de l'annonce, puis un choix
   // En mode lite (liste Annonces), le panneau reste replié : le bouton « Corriger » de la ligne l'ouvre
@@ -677,6 +696,7 @@
     go.disabled = true; dire('Envoi en cours…');
     try {
       const r = await lancer('corriger-prix.yml', { corrections: `annonce ; ${bloc.dataset.lien} ; ${statut} ; ${statut === 'exclue' ? '' : choix.value} ; ${note}${bloc.dataset.origine ? ` ; ${bloc.dataset.origine}` : ''}` });
+      if (r.status === 204) noterVente(bloc.dataset.lien, bloc.dataset.isbn, statut === 'vendue');
       if (r.status === 204) dire('Envoyé. Le site sera à jour dans environ 2 minutes : rechargez la page ensuite.');
       else if (r.status === 401 || r.status === 403) dire('Ce compte n\'a pas accès à cette fonction, ou la connexion Google a expiré : reconnectez-vous.');
       else dire(`Échec de l'envoi : ${r.erreur || 'code ' + r.status}.`);
@@ -694,7 +714,7 @@
     bt.disabled = true; bt.textContent = 'Envoi…';
     try {
       const r = await lancer('corriger-prix.yml', { corrections: `annonce ; ${bloc.dataset.lien} ; vendue ; ${bloc.dataset.isbn} ; ${bloc.dataset.origine ? ` ; ${bloc.dataset.origine}` : ''}` });
-      if (r.status === 204) { bt.textContent = 'Vendue ✓'; bt.closest('article').classList.add('an-vendue'); return; }
+      if (r.status === 204) { noterVente(bloc.dataset.lien, bloc.dataset.isbn, true); dessinerPepites(); dessinerRecues(); return; }
       bt.title = r.status === 401 || r.status === 403 ? 'Accès refusé ou connexion expirée' : `Échec : ${r.erreur || 'code ' + r.status}`;
       bt.textContent = 'Échec';
     } catch (err) { bt.title = 'Envoi impossible : vérifiez votre connexion'; bt.textContent = 'Échec'; }
@@ -734,23 +754,24 @@
   }
   const statsHtml = () => (TOUTES_RC && TOUTES_RC.length ? statsRecues(TOUTES_RC) + (TOUTES_RC.nbAberrantes ? `<p class="sous">Sans les ${TOUTES_RC.nbAberrantes} annonces hors de prix.</p>` : '') : '');
   let dessinerPepites = () => {}, carteButin = null;          // carteButin : même carte que l'onglet Annonces, posée par initRecues
-  function pepites() {
+  function pepites(vendues = false) {          // vendues : seulement celles qui gardent la pancarte
     const lignes = [];
     if (!BUT) return lignes;
-    const corr = corrigees();
+    const corr = corrigees(), ici = ventesIci();
     EDITIONS.forEach((ed) => ETATS.forEach(([cle, lib]) => {
       const l = ed.etats[cle], pub = l && l.publie, liste = ed.isbn && BUT.annonces[ed.isbn] && BUT.annonces[ed.isbn][cle];
       if (!pub || !liste) return;
       liste.forEach(([livre, titre, lien, origine, vue, suppose, nu]) => {
         const prix = window.prixNu(livre, nu);
-        if (estVendue({ lien, ed }, corr)) return;
+        const vendu = vente({ lien, ed }, corr, ici);
+        if (vendues ? !avecPancarte(vendu) : vendu !== null) return;
         if (nbLot({ titre }) || (BUT.lots && BUT.lots[lien])) return;                                // annonce de lot : pas de carte au Butin
         if (origine === 'librairie' && cle === 'convenable') return;                                  // exemplaire abîmé en librairie (fiche : « Un peu abîmé ») : pas une pépite
         const partie = !enLigne(origine) && !!vue && !!BUT.date_ebay && vue < BUT.date_ebay;          // eBay non revue au dernier relevé : gardée sept jours, signalée « plus vue »
         if (partie && !plusVueRecente(vue, BUT.date_ebay)) return;
         if (!window.bonneAffaire(prix, pub)) return;
         const raisons = pointsAVerifier(origine, suppose);
-        lignes.push({ ed, cle, lib, prix, livre, nu, pub, titre, lien, origine, raisons, vue, partie, premiere: (BUT.premieres && BUT.premieres[lien]) || vue });
+        lignes.push({ ed, cle, lib, prix, livre, nu, pub, titre, lien, origine, raisons, vue, partie, vendu, premiere: (BUT.premieres && BUT.premieres[lien]) || vue });
       });
     }));
     return lignes.sort((x, y) => (y.pub - y.prix) - (x.pub - x.prix));
@@ -1038,7 +1059,10 @@
         solides.checked = !!o.sol; trouver.checked = !!o.tr; defilementEnAttente = o.y;
       }
       const brutes = pepites(), groupes = new Map(); brutes.forEach((p) => { const k = p.ed.isbn + '|' + p.cle; if (!groupes.has(k)) groupes.set(k, []); groupes.get(k).push(p.prix); });
-      const sw = souhaits(), toutes = brutes.map((p) => Object.assign(p, { trouver: !!sw[p.ed.id] })).filter((p) => !trouver.checked || p.trouver), sures = toutes.filter((p) => !p.raisons.length), vues = ordonner(solides.checked ? sures : sures.concat(toutes.filter((p) => p.raisons.length)), tri.value);   // solides d'abord, puis à vérifier (chacun trié par économie)
+      const sw = souhaits(), avecTrouver = (l) => l.map((p) => Object.assign(p, { trouver: !!sw[p.ed.id] })).filter((p) => !trouver.checked || p.trouver), toutes = avecTrouver(brutes);
+      // Solides d'abord, puis à vérifier, chacun trié par économie ; une annonce vendue garde sa place
+      const rang = (p) => (p.raisons.length ? 1 : 0), affichees = toutes.concat(avecTrouver(pepites(true))).filter((p) => !solides.checked || !p.raisons.length);
+      const vues = ordonner(affichees.sort((x, y) => rang(x) - rang(y) || (y.pub - y.prix) - (x.pub - x.prix)), tri.value);
       etat.textContent = `${toutes.length} bonne${toutes.length > 1 ? 's' : ''} affaire${toutes.length > 1 ? 's' : ''} · mis à jour le ${jour(BUT.date)}`;
       try { localStorage.setItem('cdh-butin-vu', String(Date.now())); } catch (e) { /* tant pis */ }          // les nouveautés comptées sur l'accueil repartent de zéro
       liste.innerHTML = vues.length ? (carteButin ? '<div class="rayon an-rayon">' + vues.map((p) => carteButin(p, groupes.get(p.ed.isbn + '|' + p.cle))).join('') + '</div>' : '<div class="rayon pp-rayon">' + vues.map(cartePepite).join('') + '</div>') : '<p>Aucune bonne affaire pour ce filtre.</p>';
@@ -1372,7 +1396,7 @@
     // La liste complète des annonces n'est reconstruite que si les données changent ; un filtre ne fait que trier et filtrer cette liste
     const reperes = new WeakMap(); let nbReperes = 0, cacheRc = null, dernieresVues = null;
     const reperer = (o) => { if (!o) return 0; if (!reperes.has(o)) reperes.set(o, ++nbReperes); return reperes.get(o); };
-    const cleRc = () => { let sw = ''; try { sw = localStorage.getItem('cote-souhaits-v1') || ''; } catch (e) { /* sans stockage */ } return [reperer(ANN), reperer(BUT), reperer(EDITIONS), Object.keys(INFO_ED).length, sw].join('|'); };
+    const cleRc = () => { let sw = ''; try { sw = localStorage.getItem('cote-souhaits-v1') || ''; } catch (e) { /* sans stockage */ } return [reperer(ANN), reperer(BUT), reperer(EDITIONS), Object.keys(INFO_ED).length, sw, Object.keys(ventesIci()).join(), jourVente()].join('|'); };
     const libelleSuite = (n, total) => `Afficher plus (${n.toLocaleString('fr-FR')} sur ${total.toLocaleString('fr-FR')})`;
     // « Afficher plus » ajoute les cartes suivantes sans redessiner celles déjà à l'écran
     const ajouterPage = () => {
@@ -1388,17 +1412,17 @@
       const image = info.mini ? `<img src="${esc(info.mini)}" alt="Jaquette de ${esc(a.ed.titre)}" width="320" height="523" loading="lazy" decoding="async">` : `<span class="jaq-vide pp-sans-jaq"><span>${esc(a.ed.titre)}</span></span>`;
       const [sansPort, livre] = window.prixAnnonce(a.livre, a.nu, eur);
       const reserve = a.aberrant ? 'exclue du pricing' : a.butin && (a.points || []).length ? 'à vérifier' : '';
-      return `<article class="livre-carte an-fiche">
+      return `<article class="livre-carte an-fiche${a.vendu ? ' an-vendu' : ''}">
         <a class="ouvrir" href="${fiche}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">
           ${window.bandeSerie(a.ed.serie)}
-          <span class="couv">${image}${lotBadge(a)}${a.nouveau ? '<span class="an-new">Nouveau</span>' : ''}${a.trouver ? '<span class="an-trouver" title="À trouver">★</span>' : ''}</span>
+          <span class="couv">${image}${a.vendu ? '<span class="an-pancarte">Vendu</span>' : ''}${lotBadge(a)}${a.nouveau && !a.vendu ? '<span class="an-new">Nouveau</span>' : ''}${a.trouver ? '<span class="an-trouver" title="À trouver">★</span>' : ''}</span>
           <span class="an-etats" role="img" aria-label="État annoncé : ${esc(a.lib || ABR_ETAT[a.cle])}">${['convenable', 'bon', 'tres_bon'].map((e) => `<span${e === a.cle ? ' class="oui"' : ''}>${ABR_ETAT[e]}</span>`).join('')}</span>
           <span class="infos"><span class="titre">${esc(a.ed.titre)}</span><span class="meta" style="display:block"><span class="ed">${a.ed.version ? `<b class="bv">${esc(a.ed.version)}</b>` : ''}${a.ed.numero && !/^0+$/.test(a.ed.numero) ? `<span>n° ${esc(a.ed.numero)}</span>` : ''}${info.annee ? `<span>${esc(String(info.annee))}</span>` : ''}</span></span></span>
         </a>
-        <div class="an-verdict">${a.pub == null ? '<span class="rc-vs">Pas de prix du site</span>' : pastilleVerdict(a.v, VERDICTS[a.v][0], cleRadar(a))}</div>
+        <div class="an-verdict">${a.vendu ? `<span class="rc-vs">${venduLe(a.vendu)}</span>` : a.pub == null ? '<span class="rc-vs">Pas de prix du site</span>' : pastilleVerdict(a.v, VERDICTS[a.v][0], cleRadar(a))}</div>
         <span class="prix">${sansPort}${a.pub != null ? `<small>${ecartHtml(a)}</small>` : ''}<span class="an-livre">${livre}</span></span>
         <a class="an-lien" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">Voir l'annonce ↗<span class="sr-only"> (nouvel onglet) : ${esc(a.ed.titre)}</span></a>
-        ${boutonLivre(a, 'an-lien')}
+        ${a.vendu ? (toutConnu() ? '<span class="an-lien rd-seule">Plus disponible</span>' : '') : boutonLivre(a, 'an-lien')}
         <details class="an-plus"><summary>Détails${reserve ? ` · ${reserve}` : ''}</summary>
           <div class="an-corps">
             ${a.pub != null ? `<span class="an-site">Prix du site : ${eur(a.pub)}</span>` : ''}
@@ -1409,7 +1433,7 @@
             ${datesHtml(a)}
             ${extra}
           </div>
-          ${corr || offrir ? `<div class="an-boutons">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}${offrir}</div>` : ''}
+          ${corr || offrir ? `<div class="an-boutons">${corr ? (a.vendu ? '' : '<button type="button" class="vendu-bouton">Vendu</button>') + '<button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}${offrir}</div>` : ''}
         </details>
         ${corr}
       </article>`;
@@ -1418,14 +1442,14 @@
     // Butin : mêmes cartes que l'onglet Annonces, pour les seules annonces du Butin
     const RADAR_BUTIN = new Map();
     carteButin = (p, groupe) => {
-      const a = { ed: p.ed, trouver: p.trouver, lib: p.lib, cle: p.cle, prix: p.prix, livre: p.livre, nu: p.nu, pub: p.pub, v: verdictDe(p.prix, p.pub), titre: p.titre, lien: p.lien, fam: famille(p.origine), vue: p.vue, partie: p.partie, butin: true, points: p.raisons, aberrant: false,
+      const a = { ed: p.ed, trouver: p.trouver, lib: p.lib, cle: p.cle, prix: p.prix, livre: p.livre, nu: p.nu, pub: p.pub, v: verdictDe(p.prix, p.pub), titre: p.titre, lien: p.lien, fam: famille(p.origine), vue: p.vue, partie: p.partie, vendu: p.vendu, butin: true, points: p.raisons, aberrant: false,
         premiere: p.premiere || '', publiee: (BUT.publiees && BUT.publiees[p.lien]) || '' };
       const f = fraicheurDe(a); a.ageJ = f.jours; a.ageEstime = f.estime; a.nouveau = f.jours != null && !f.estime && f.jours <= 2;
       const memes = toutConnu() ? annoncesLivre(a.ed).filter((x) => x.cle === a.cle && !nbLot(x)).map((x) => x.prix) : groupe;
       const t = (memes && memes.length ? memes : [a.prix]).slice().sort((x, y) => x - y); a.tous = t;
       if (t.length > 1) { const m = t.length >> 1; a.lot = { min: t[0], max: t[t.length - 1], med: t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2, n: t.length }; }
       const k = cleRadar(a); if (k) RADAR_BUTIN.set(k, a);
-      return carteGrilleBase(a, `${p.raisons.length ? `<span class="an-points">À vérifier : ${p.raisons.map(esc).join(' · ')}</span>` : ''}`, `${estNiveau3() ? `<button type="button" class="bouton-lien pp-offrir" data-offrir="${esc(p.ed.id)}|${esc(p.cle)}|${esc(p.lien)}">Offrir</button>` : ''}`);
+      return carteGrilleBase(a, `${p.raisons.length ? `<span class="an-points">À vérifier : ${p.raisons.map(esc).join(' · ')}</span>` : ''}`, `${estNiveau3() && !p.vendu ? `<button type="button" class="bouton-lien pp-offrir" data-offrir="${esc(p.ed.id)}|${esc(p.cle)}|${esc(p.lien)}">Offrir</button>` : ''}`);
     };
     const listeButin = $('#pp-liste');
     if (listeButin) listeButin.addEventListener('click', (e) => {
@@ -1441,17 +1465,19 @@
       if (!cacheRc || cacheRc.cle !== cle) {
       const parIsbn = new Map(); EDITIONS.forEach((ed) => { if (ed.isbn && !parIsbn.has(ed.isbn)) parIsbn.set(ed.isbn, ed); });
       const dateRef = (o) => (enLigne(o) ? null : ANN.date_ebay);
-      const toutes = [], sw = souhaits(), corr = corrigees();
+      const toutes = [], vendues = [], sw = souhaits(), corr = corrigees(), ici = ventesIci();
       Object.keys(ANN.annonces).forEach((isbn) => {
         const ed = parIsbn.get(isbn); if (!ed) return;
         ETATS.forEach(([cle, lib]) => (ANN.annonces[isbn][cle] || []).forEach(([livre, titre, lien, origine, vue, suppose, nu]) => {
           const prix = window.prixNu(livre, nu);
-          if (estVendue({ lien, ed }, corr)) return;
+          const vendu = vente({ lien, ed }, corr, ici);
+          if (vendu !== null && !avecPancarte(vendu)) return;
           const partie = !!(vue && dateRef(origine) && vue < dateRef(origine));
           const pub = ed.etats[cle] && ed.etats[cle].publie, butin = !!pub && window.bonneAffaire(prix, pub) && !partie;
-          toutes.push({ ed, trouver: !!sw[ed.id], lib, cle, prix, livre, nu, pub, v: verdictDe(prix, pub), titre, lien, fam: famille(origine), vue, partie, butin, points: pointsAVerifier(origine, suppose), premiere: (ANN.premieres && ANN.premieres[lien]) || '', publiee: (ANN.publiees && ANN.publiees[lien]) || '' });
+          const z = { ed, trouver: !!sw[ed.id], lib, cle, prix, livre, nu, pub, v: verdictDe(prix, pub), titre, lien, fam: famille(origine), vue, partie, butin, points: pointsAVerifier(origine, suppose), premiere: (ANN.premieres && ANN.premieres[lien]) || '', publiee: (ANN.publiees && ANN.publiees[lien]) || '', vendu };
+          (vendu ? vendues : toutes).push(z);
           // une librairie n'est pas une annonce de particulier : sa cote suit sa propre règle
-          { const z = toutes[toutes.length - 1]; const tbe = ed.etats.tres_bon && ed.etats.tres_bon.publie; z.aberrant = z.fam !== 'librairie' && !!tbe && livre >= SEUIL_ABERRANT * tbe; z.rech = norm(`${ed.titre} ${ed.serie} ${ed.version} ${titre}`); const f = fraicheurDe(z); z.ageJ = f.jours; z.ageEstime = f.estime; z.nouveau = f.jours != null && !f.estime && f.jours <= 2; }
+          { const tbe = ed.etats.tres_bon && ed.etats.tres_bon.publie; z.aberrant = z.fam !== 'librairie' && !!tbe && livre >= SEUIL_ABERRANT * tbe; z.rech = norm(`${ed.titre} ${ed.serie} ${ed.version} ${titre}`); const f = fraicheurDe(z); z.ageJ = f.jours; z.ageEstime = f.estime; z.nouveau = f.jours != null && !f.estime && f.jours <= 2; }
         }));
       });
       TOUTES_RC = toutes.filter((a) => !a.aberrant); TOUTES_RC.nbAberrantes = toutes.length - TOUTES_RC.length; redessinerCapt();
@@ -1477,14 +1503,14 @@
         periode = o.per || 'tout'; boutonsQuand.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.quand === periode)));
         limite = o.lim || 60; defilementEnAttente = o.y;
       }
-      cacheRc = { cle, toutes };
+      cacheRc = { cle, toutes, vendues };
       }
       const toutes = cacheRc.toutes;
       // Recherche tolérante : chaque mot doit se trouver dans le titre, la série ou l'édition (sans accents ni majuscules),
       // ou à une lettre près pour les mots de 4 lettres et plus (« sorcir » trouve « sorcier »)
       const mots = norm(rechercheRc ? rechercheRc.value : '').split(/\s+/).filter(Boolean);
       const proche = (mot, a) => a.rech.includes(mot) || (mot.length >= 4 && (a.rechMots || (a.rechMots = a.rech.split(/[^a-z0-9]+/))).some((x) => Math.abs(x.length - mot.length) <= 1 && distance(mot, x) <= 1));
-      const vues = toutes.filter((a) => !/^Lot de /.test(a.titre) && (!mots.length || mots.every((m) => proche(m, a))) && (source.value === 'tout' || a.fam === source.value) && (verdict.value === 'tout' || a.v === verdict.value || (verdict.value === 'pepite' && a.v === 'super')) && (!trouverRc.checked || a.trouver) && (!sansRc || !sansRc.checked || !a.points.length) && (!verifRc || !verifRc.checked || a.points.length > 0) && dansPeriode(a) && !(enligne.checked && a.partie) && !(aberrRc && aberrRc.checked && a.aberrant)
+      const vues = toutes.concat(cacheRc.vendues).filter((a) => !/^Lot de /.test(a.titre) && (!mots.length || mots.every((m) => proche(m, a))) && (source.value === 'tout' || a.fam === source.value) && (verdict.value === 'tout' || a.v === verdict.value || (verdict.value === 'pepite' && a.v === 'super')) && (!trouverRc.checked || a.trouver) && (!sansRc || !sansRc.checked || !a.points.length) && (!verifRc || !verifRc.checked || a.points.length > 0) && dansPeriode(a) && !(enligne.checked && a.partie) && !(aberrRc && aberrRc.checked && a.aberrant)
         && (!pepRc || !pepRc.checked || ((a.v === 'pepite' || a.v === 'super') && !(a.fam === 'librairie' && a.cle === 'convenable') && (!a.partie || plusVueRecente(a.vue, ANN.date_ebay)))) && (!bonRc || !bonRc.checked || ['dessous', 'pepite', 'super'].includes(a.v))
         && (!serieRc || !serieRc.value || a.ed.serie === serieRc.value) && (!editionRc || !editionRc.value || a.ed.version === editionRc.value)
         && (!editeurRc || !editeurRc.value || (INFO_ED[a.ed.id] || {}).editeur === editeurRc.value) && (!etatfRc || !etatfRc.value || a.cle === etatfRc.value)
@@ -1494,17 +1520,17 @@
       const dansPlus = [source.value !== 'tout', verdict.value !== 'tout', serieRc && serieRc.value, editionRc && editionRc.value, editeurRc && editeurRc.value, etatfRc && etatfRc.value, pminRc && pminRc.value !== '', pmaxRc && pmaxRc.value !== ''].filter(Boolean).length;
       const actifs = dansPlus + [aberrRc && aberrRc.checked, verifRc && verifRc.checked, periode !== 'tout', trouverRc.checked, pepRc && pepRc.checked, bonRc && bonRc.checked, sansRc && sansRc.checked].filter(Boolean).length;
       if (nbPlus) nbPlus.textContent = actifs ? `(${actifs} actif${actifs > 1 ? 's' : ''})` : '';
-      const nbSel = $('#rc-nb-sel'); if (nbSel) nbSel.textContent = `· ${vues.length.toLocaleString('fr-FR')} annonce${vues.length > 1 ? 's' : ''}`;
+      const nbSel = $('#rc-nb-sel'); if (nbSel) { const n = vues.filter((a) => !a.vendu).length; nbSel.textContent = `· ${n.toLocaleString('fr-FR')} annonce${n > 1 ? 's' : ''}`; }
       if (effacerRc) effacerRc.hidden = !(dansPlus || (aberrRc && aberrRc.checked) || (verifRc && verifRc.checked) || periode !== 'tout' || trouverRc.checked || (pepRc && pepRc.checked) || (bonRc && bonRc.checked) || (sansRc && sansRc.checked));
       const nbAbs = toutes.filter((a) => a.aberrant).length;
       const lbl = $('#rc-aberr-nb'); if (lbl) lbl.textContent = nbAbs ? `(${nbAbs})` : '';
       etat.textContent = `Mis à jour le ${jour(ANN.date)}`;
       const carteListe = (a) => {
         const corr = panneauCorrection(a, true), [sansPort, livre] = window.prixAnnonce(a.livre, a.nu, eur);
-        return `<article class="rc-ligne${a.butin ? ' rc-butin' : ''}" style="--serie:${window.couleurSerie(a.ed.serie) || '#dededa'}">
+        return `<article class="rc-ligne${a.butin ? ' rc-butin' : ''}${a.vendu ? ' an-vendu' : ''}" style="--serie:${window.couleurSerie(a.ed.serie) || '#dededa'}">
         <a class="rc-titre" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">${esc(a.ed.titre)}<span class="sr-only"> : ouvrir l'annonce (nouvel onglet)</span></a>
         <b class="rc-prix">${sansPort}<span class="an-livre">${livre}</span></b>
-        <span class="rc-ligne2">${a.nouveau ? '<span class="an-new an-new-ligne">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${nbLot(a) ? `<span class="an-lot-ligne" title="Annonce de lot : le prix est la part de ce livre">Lot de ${nbLot(a)} livres${totalLot(a) ? ' · ' + eurLot(totalLot(a)) : ''}</span>` : ''}${datesHtml(a, true)}${a.trouver ?'<span class="pp-trouver rc-trouver">★ À trouver</span>' : ''}${comparaison(a.prix, a.pub, a.v, a.lot, cleRadar(a))}${thermometre(a)}<span class="rc-src">${NOM[a.fam]}</span><span class="rc-meta">${esc(a.ed.serie)} ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]}${a.partie ? ' · plus vue' : ''}</span><span class="rc-actions">${corr ? '<button type="button" class="vendu-bouton">Vendu</button><button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}<a class="rc-fiche" href="etagere.html#fiche=${encodeURIComponent(a.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">Fiche ↗</a>${boutonLivre(a, 'rc-fiche')}</span></span>
+        <span class="rc-ligne2">${a.vendu ? '<span class="an-pancarte-ligne">Vendu</span>' : ''}${a.nouveau && !a.vendu ? '<span class="an-new an-new-ligne">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${nbLot(a) ? `<span class="an-lot-ligne" title="Annonce de lot : le prix est la part de ce livre">Lot de ${nbLot(a)} livres${totalLot(a) ? ' · ' + eurLot(totalLot(a)) : ''}</span>` : ''}${datesHtml(a, true)}${a.trouver ?'<span class="pp-trouver rc-trouver">★ À trouver</span>' : ''}${a.vendu ? `<span class="rc-vs">${venduLe(a.vendu)}</span>` : comparaison(a.prix, a.pub, a.v, a.lot, cleRadar(a)) + thermometre(a)}<span class="rc-src">${NOM[a.fam]}</span><span class="rc-meta">${esc(a.ed.serie)} ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]}${a.partie ? ' · plus vue' : ''}</span><span class="rc-actions">${corr ? (a.vendu ? '' : '<button type="button" class="vendu-bouton">Vendu</button>') + '<button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}<a class="rc-fiche" href="etagere.html#fiche=${encodeURIComponent(a.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">Fiche ↗</a>${a.vendu ? '' : boutonLivre(a, 'rc-fiche')}</span></span>
         ${corr}
       </article>`;
       };
