@@ -30,8 +30,8 @@
    "version": "V4",
    "etat": "bon",
    "avant": 9.83,
-   "apres": 10.98,
-   "pct": 0.117,
+   "apres": 10.99,
+   "pct": 0.118,
    "nature": "annonces",
    "nb": 1,
    "recalibre": false
@@ -42,8 +42,8 @@
  "modele": {
   "actif": false,
   "n_paires": 346,
-  "gain": 0.013,
+  "gain": 0.011,
   "raison": "le modèle ne bat pas assez les archives (gain 1%, 15% exigés)",
-  "rapport_global": 0.999
+  "rapport_global": 1.0
  }
 }
