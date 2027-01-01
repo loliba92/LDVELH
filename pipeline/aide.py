@@ -147,7 +147,7 @@ THEMES = [
          "<p>Touchez <strong>Filtres et tri</strong> : vos livres à trouver, les pépites, les annonces moins chères que la cote, celles sans point à vérifier, puis le site de vente, la série, l'édition, l'état ou une fourchette de prix. <strong>Tout effacer</strong> remet tout à zéro.</p>"),
         ("lire-carte", "Comment lire une carte d'annonce ?", S,
          '<div class="faq-carte">' + fig("aide/carte.webp", "Une carte d'annonce avec six repères numérotés", "Une carte d'annonce.", etroite=True) +
-         "<ol class=\"faq-reperes\"><li><strong>L'étiquette</strong> compare le prix sans le port à la cote. Touchez-la pour voir le détail.</li>"
+         "<ol class=\"faq-reperes\"><li><strong>L'étiquette</strong> compare le prix sans le port à la cote. Touchez-la, ou touchez <strong>Les annonces</strong>, pour voir toutes les annonces du livre, de la moins chère à la plus chère.</li>"
          "<li><strong>Le prix</strong> sans le port, le prix livré entre parenthèses, et <strong>Voir l'annonce</strong> pour l'ouvrir sur son site.</li>"
          "<li><strong>La cote du site</strong> et l'écart : en rouge plus cher, en vert moins cher.</li>"
          "<li><strong>La barre</strong> : chaque trait est une annonce du même livre dans le même état. Le rond doré, c'est celle-ci ; le trait clair, la cote. À gauche les moins chères, à droite les plus chères.</li>"
