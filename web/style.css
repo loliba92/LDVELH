@@ -3924,6 +3924,11 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 .dm-grille { flex: none; display: grid; grid-template-columns: 44px 44px; }
 .dm-grille b { display: grid; place-items: center; height: 30px; margin: 0 -1px -1px 0; border: 1px solid var(--line-strong); font: 700 .95rem/1 var(--f-ui); }
 .damier-mini small { color: var(--muted); font: 400 .85rem/1.45 var(--f-ui); }
+/* Petite matrice d'une annonce : un point dans la case du livre */
+.mz { flex: none; display: inline-grid; grid-template-columns: 14px 14px; margin: -5px 0; vertical-align: middle; }
+.mz i { display: grid; place-items: center; width: 15px; height: 11px; margin: 0 -1px -1px 0; border: 1px solid var(--line-strong); }
+.mz .ici::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--text); }
+.rc-prix .mz { margin-right: 4px; }
 
 /* Ma collection : jaquettes ou liste, mêmes cartes que l'étagère */
 .coll-tete-liste { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 14px 0; }
@@ -3947,7 +3952,7 @@ a.bouton[href$="#analyse"] { --i: var(--i-barres); }
 .rayon .livre-carte:is(.vendre-oui, .trouver-oui) .souhait-txt::before { content: "✓ "; content: "✓ " / ""; }
 /* Annonces : le prix livré, entre parenthèses sous le prix sans le port */
 .an-livre { display: block; margin-top: 4px; color: var(--muted); font: 400 var(--t-xs)/1.3 var(--f-ui); }
-.an-fiche .prix .an-livre { flex-basis: 100%; }
+.an-fiche .prix .an-livre { flex-basis: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 /* Fenêtre des annonces d'un livre, et sa ligne sur les cartes */
 .an-fiche button.an-lien, .an-fiche span.an-lien { box-sizing: border-box; width: 100%; margin: 0; padding: 0; border-width: 1px 0 0; background: none; }
 .an-fiche button.an-lien { color: var(--text); cursor: pointer; }

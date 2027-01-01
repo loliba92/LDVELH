@@ -753,6 +753,15 @@
     return `<div class="stats-rc">${resume}<h4 class="stats-titre">Par plateforme</h4><div class="captures-defile">${tabPlat}</div><h4 class="stats-titre">Par tranche de prix</h4><div class="captures-defile">${tabTr}</div></div>`;
   }
   const statsHtml = () => (TOUTES_RC && TOUTES_RC.length ? statsRecues(TOUTES_RC) + (TOUTES_RC.nbAberrantes ? `<p class="sous">Sans les ${TOUTES_RC.nbAberrantes} annonces hors de prix.</p>` : '') : '');
+  // Case du livre dans la matrice prix / annonces, calculée une fois par relevé
+  let zonesCalc = null;
+  const zoneLivre = (ed) => {
+    const offre = BUT && BUT.offre;
+    if (!offre || !EDITIONS.length) return null;
+    const cote = (x) => ['tres_bon', 'bon'].map((e) => x.etats[e] && x.etats[e].publie).find(Boolean) || 0;
+    if (!zonesCalc || zonesCalc.offre !== offre || zonesCalc.eds !== EDITIONS) zonesCalc = { offre, eds: EDITIONS, f: window.classeurZones(offre, EDITIONS.map((x) => ({ isbn: x.isbn, cote: cote(x) }))) };
+    return zonesCalc.f ? zonesCalc.f(ed.isbn, cote(ed)) : null;
+  };
   let dessinerPepites = () => {}, carteButin = null;          // carteButin : même carte que l'onglet Annonces, posée par initRecues
   function pepites(vendues = false) {          // vendues : seulement celles qui gardent la pancarte
     const lignes = [];
@@ -1433,7 +1442,7 @@
           <span class="infos"><span class="titre">${esc(a.ed.titre)}</span><span class="meta" style="display:block"><span class="ed">${a.ed.version ? `<b class="bv">${esc(a.ed.version)}</b>` : ''}${a.ed.numero && !/^0+$/.test(a.ed.numero) ? `<span>n° ${esc(a.ed.numero)}</span>` : ''}${info.annee ? `<span>${esc(String(info.annee))}</span>` : ''}</span></span></span>
         </a>
         <div class="an-verdict">${a.vendu ? `<span class="rc-vs">${venduLe(a.vendu)}</span>` : a.pub == null ? '<span class="rc-vs">Pas de prix du site</span>' : pastilleVerdict(a.v, VERDICTS[a.v][0], cleRadar(a))}</div>
-        <span class="prix">${sansPort}${a.pub != null ? `<small>${ecartHtml(a)}</small>` : ''}<span class="an-livre">${livre}</span></span>
+        <span class="prix">${sansPort}${a.pub != null ? `<small>${ecartHtml(a)}</small>` : ''}<span class="an-livre"><span>${livre}</span>${window.iconeZone(zoneLivre(a.ed))}</span></span>
         <a class="an-lien" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">Voir l'annonce ↗<span class="sr-only"> (nouvel onglet) : ${esc(a.ed.titre)}</span></a>
         ${a.vendu ? (toutConnu() ? '<span class="an-lien rd-seule">Plus disponible</span>' : '') : boutonLivre(a, 'an-lien')}
         <details class="an-plus"><summary>Détails${reserve ? ` · ${reserve}` : ''}</summary>
@@ -1543,7 +1552,7 @@
         const corr = panneauCorrection(a, true), [sansPort, livre] = window.prixAnnonce(a.livre, a.nu, eur);
         return `<article class="rc-ligne${a.butin ? ' rc-butin' : ''}${a.vendu ? ' an-vendu' : ''}" style="--serie:${window.couleurSerie(a.ed.serie) || '#dededa'}">
         <a class="rc-titre" href="${esc(a.lien)}" target="_blank" rel="noopener noreferrer">${esc(a.ed.titre)}<span class="sr-only"> : ouvrir l'annonce (nouvel onglet)</span></a>
-        <b class="rc-prix">${sansPort}<span class="an-livre">${livre}</span></b>
+        <b class="rc-prix">${sansPort}<span class="an-livre">${window.iconeZone(zoneLivre(a.ed))} ${livre}</span></b>
         <span class="rc-ligne2">${a.vendu ? '<span class="an-pancarte-ligne">Vendu</span>' : ''}${a.nouveau && !a.vendu ? '<span class="an-new an-new-ligne">Nouveau</span>' : ''}${a.aberrant ? exclueHtml : ''}${nbLot(a) ? `<span class="an-lot-ligne" title="Annonce de lot : le prix est la part de ce livre">Lot de ${nbLot(a)} livres${totalLot(a) ? ' · ' + eurLot(totalLot(a)) : ''}</span>` : ''}${datesHtml(a, true)}${a.trouver ?'<span class="pp-trouver rc-trouver">★ À trouver</span>' : ''}${a.vendu ? `<span class="rc-vs">${venduLe(a.vendu)}</span>` : comparaison(a.prix, a.pub, a.v, a.lot, cleRadar(a)) + thermometre(a)}<span class="rc-src">${NOM[a.fam]}</span><span class="rc-meta">${esc(a.ed.serie)} ${esc(a.ed.version)} · ${ABR_ETAT[a.cle]}${a.partie ? ' · plus vue' : ''}</span><span class="rc-actions">${corr ? (a.vendu ? '' : '<button type="button" class="vendu-bouton">Vendu</button>') + '<button type="button" class="corr-bouton" aria-expanded="false">Corriger</button>' : ''}<a class="rc-fiche" href="etagere.html#fiche=${encodeURIComponent(a.ed.id)}" aria-label="Ouvrir la fiche du livre : ${esc(a.ed.titre)}">Fiche ↗</a>${a.vendu ? '' : boutonLivre(a, 'rc-fiche')}</span></span>
         ${corr}
       </article>`;
@@ -1892,7 +1901,7 @@
     else if (niveau2 && ancre === '#captures-recues' && !recuesOuvertes) { recuesOuvertes = true; ouvrirOnglet('recues'); }
     if (niveau2 && (location.hash || '') === '#pepites' && !pepitesOuvertes) { pepitesOuvertes = true; ouvrirOnglet('pepites'); }   // lien direct du menu du compte : le rôle arrive après le chargement
     restaurerOnglet();
-    if (niveau2) chargerButin().then(() => dessinerPepites());
+    if (niveau2) chargerButin().then(() => { dessinerPepites(); dessinerRecues(); });
     if (niveau2) chargerAnnonces().then(() => { if (ANN && EDITIONS.length) afficher(); if (ANN && BUT) dessinerPepites(); dessinerRecues(); });
     else if (EDITIONS.length) afficher();
   }

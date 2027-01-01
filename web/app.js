@@ -1454,19 +1454,14 @@
     'moyen/moyen': "Rien d'extrême : l'offre et le prix sont dans la moyenne des livres du guide.",
     'aucune/cher': 'Aucun vendeur ne le propose, et sa cote est élevée.', 'aucune/bas': 'Aucun vendeur ne le propose, et sa cote est basse.', 'aucune/moyen': 'Aucun vendeur ne le propose en ce moment.' };
   // Zone 1 à 4 du guide PDF : annonces et cote comparées aux médianes de tous les livres (au-dessus de la médiane : « beaucoup », « cher »)
-  const ZONES_FICHE = { 2: ['Zone 1', 'La rareté', 'Peu d\'annonces, cher'], 3: ['Zone 2', 'Cher et liquide', 'Beaucoup d\'annonces, cher'], 0: ['Zone 3', 'Un marché calme', 'Peu d\'annonces, bon marché'], 1: ['Zone 4', 'Le courant', 'Beaucoup d\'annonces, bon marché'] };
+  const ZONES_FICHE = window.ZONES_LIVRE, ORDRE_ZONES = window.ORDRE_ZONES;
   // Rend la fonction « livre → zone » (0 à 3, null si non classé), ou null sans relevé d'annonces
   function classeurZones() {
-    if (!OFFRE || !OFFRE.offre) return null;
-    const cote = (x) => (x.prix && (x.prix.tres_bon || x.prix.bon)) || 0, nb = (x) => { const o = OFFRE.offre[x.isbn13]; return o ? (o.ebay || 0) + (o.lbc || 0) + (o.vin || 0) + (o.lib || 0) + (o.rev || 0) : 0; };
-    const suivis = DATA.filter((x) => x.isbn13 && cote(x) > 0);
-    if (!suivis.length) return null;
-    const mediane = (l) => { const t = [...l].sort((u, v) => u - v), m = t.length >> 1; return t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2; };
-    const medN = mediane(suivis.map(nb)), medC = mediane(suivis.map(cote));
-    return (b) => (b.isbn13 && cote(b) ? (nb(b) > medN ? 1 : 0) + (cote(b) > medC ? 2 : 0) : null);
+    const cote = (x) => (x.prix && (x.prix.tres_bon || x.prix.bon)) || 0;
+    const zone = OFFRE && window.classeurZones(OFFRE.offre, DATA.map((x) => ({ isbn: x.isbn13, cote: cote(x) })));
+    return zone ? (b) => zone(b.isbn13, cote(b)) : null;
   }
   // Damier de la collection : exemplaires et valeur par zone, dans l'ordre de lecture (zones 1 à 4)
-  const ORDRE_ZONES = [2, 3, 0, 1];
   function compterZones(lignes) {
     const zoneDe = classeurZones();
     if (!zoneDe) return null;
