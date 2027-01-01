@@ -815,6 +815,19 @@
       `<a class="pp-ouvrir" href="${esc(p.lien)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir l'annonce${lieu} (nouvel onglet) : ${esc(p.titre)}">Ouvrir l'annonce ↗</a>` +
       (estNiveau3() ? `<button type="button" class="bouton-lien pp-offrir" data-offrir="${esc(p.ed.id)}|${esc(p.cle)}|${esc(p.lien)}">Offrir</button>` : '') + `</article>`;
   }
+  // Retour de la fiche : la carte consultée revient à la même hauteur d'écran, même si la page finit de se charger ensuite
+  const cleCarte = (c) => [...c.querySelectorAll('a.ouvrir, a.couv, a.rc-fiche, a[target="_blank"]')].map((a) => a.getAttribute('href')).join('|');
+  const reperCarte = (e) => { const c = e.target.closest('article'); return c ? { cle: cleCarte(c), haut: c.getBoundingClientRect().top } : null; };
+  const revenirA = (liste, o) => {
+    const placer = () => {
+      const c = o.carte && [...liste.querySelectorAll('article')].find((x) => cleCarte(x) === o.carte.cle);
+      window.scrollTo({ top: c ? window.scrollY + c.getBoundingClientRect().top - o.carte.haut : o.y, behavior: 'instant' });
+    };
+    const suivi = new ResizeObserver(placer), gestes = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    const arreter = () => { suivi.disconnect(); gestes.forEach((g) => window.removeEventListener(g, arreter)); };
+    gestes.forEach((g) => window.addEventListener(g, arreter, { passive: true }));          // le visiteur reprend la main : on ne bouge plus
+    requestAnimationFrame(placer); suivi.observe(document.body); setTimeout(arreter, 4000);
+  };
   function initPepites() {
     const liste = $('#pp-liste'), etat = $('#pp-etat'), solides = $('#pp-solides'), tri = $('#pp-tri'), trouver = $('#pp-trouver');
     if (!liste) return;
@@ -824,7 +837,7 @@
     liste.addEventListener('click', (e) => {
       if (!e.target.closest('a.couv, a.titre, a.ouvrir')) return;
       try {
-        sessionStorage.setItem('cdh-butin-etat', JSON.stringify({ t: Date.now(), y: window.scrollY, tri: tri.value, sol: solides.checked, tr: trouver.checked }));
+        sessionStorage.setItem('cdh-butin-etat', JSON.stringify({ t: Date.now(), y: window.scrollY, carte: reperCarte(e), tri: tri.value, sol: solides.checked, tr: trouver.checked }));
         sessionStorage.setItem('cdh-retour-fiche', 'butin.html#pepites');
       } catch (er) { /* tant pis */ }
     });
@@ -1056,7 +1069,7 @@
       if (etatARestaurer) {
         const o = etatARestaurer; etatARestaurer = null;
         if ([...tri.options].some((x) => x.value === o.tri)) tri.value = o.tri;
-        solides.checked = !!o.sol; trouver.checked = !!o.tr; defilementEnAttente = o.y;
+        solides.checked = !!o.sol; trouver.checked = !!o.tr; defilementEnAttente = o;
       }
       const brutes = pepites(), groupes = new Map(); brutes.forEach((p) => { const k = p.ed.isbn + '|' + p.cle; if (!groupes.has(k)) groupes.set(k, []); groupes.get(k).push(p.prix); });
       const sw = souhaits(), avecTrouver = (l) => l.map((p) => Object.assign(p, { trouver: !!sw[p.ed.id] })).filter((p) => !trouver.checked || p.trouver), toutes = avecTrouver(brutes);
@@ -1067,7 +1080,7 @@
       try { localStorage.setItem('cdh-butin-vu', String(Date.now())); } catch (e) { /* tant pis */ }          // les nouveautés comptées sur l'accueil repartent de zéro
       liste.innerHTML = vues.length ? (carteButin ? '<div class="rayon an-rayon">' + vues.map((p) => carteButin(p, groupes.get(p.ed.isbn + '|' + p.cle))).join('') + '</div>' : '<div class="rayon pp-rayon">' + vues.map(cartePepite).join('') + '</div>') : '<p>Aucune bonne affaire pour ce filtre.</p>';
       const pane = document.getElementById('pane-pepites');
-      if (defilementEnAttente != null && pane && !pane.hidden) { const y = defilementEnAttente; defilementEnAttente = null; requestAnimationFrame(() => window.scrollTo(0, y)); setTimeout(() => window.scrollTo(0, y), 400); }
+      if (defilementEnAttente != null && pane && !pane.hidden) { const o = defilementEnAttente; defilementEnAttente = null; revenirA(liste, o); }
     };
     // Pépite du jour : le Zagor choisit l'annonce offerte aux Héros (fichier public écrit par le service technique)
     liste.addEventListener('click', (e) => {
@@ -1104,20 +1117,20 @@
     const CTRL_RC = ['rc-q', 'rc-tri', 'rc-source', 'rc-verdict', 'rc-serie', 'rc-edition', 'rc-editeur', 'rc-etatf', 'rc-temp', 'rc-pmin', 'rc-pmax'], CASES_RC = ['rc-trouver', 'rc-pep', 'rc-bon', 'rc-sans', 'rc-verif', 'rc-enligne', 'rc-aberr'];
     let etatARestaurer = null, defilementEnAttente = null;
     try { const o = JSON.parse(sessionStorage.getItem('cdh-annonces-etat') || 'null'); if (o && Date.now() - o.t < 2 * 3600 * 1000) etatARestaurer = o; sessionStorage.removeItem('cdh-annonces-etat'); } catch (e) { /* sans stockage : retour à la liste de départ */ }
-    const sauverEtatRc = () => {
+    const sauverEtatRc = (ev) => {
       try {
-        const o = { t: Date.now(), y: window.scrollY, lim: limite, per: periode, v: {}, c: {} };
+        const o = { t: Date.now(), y: window.scrollY, carte: reperCarte(ev), lim: limite, per: periode, pre: presetActif, preTxt: txtPreset ? txtPreset.textContent : '', v: {}, c: {} };
         CTRL_RC.forEach((i) => { const e = document.getElementById(i); if (e) o.v[i] = e.value; });
         CASES_RC.forEach((i) => { const e = document.getElementById(i); if (e) o.c[i] = e.checked; });
         sessionStorage.setItem('cdh-annonces-etat', JSON.stringify(o)); sessionStorage.setItem('cdh-retour-fiche', 'butin.html#recues');
       } catch (e) { /* tant pis */ }
     };
-    liste.addEventListener('click', (e) => { if (e.target.closest('a.ouvrir, a.rc-fiche')) sauverEtatRc(); });
+    liste.addEventListener('click', (e) => { if (e.target.closest('a.ouvrir, a.rc-fiche')) sauverEtatRc(e); });
     const appliquerDefilement = () => {
       const pane = document.getElementById('pane-recues');
       if (defilementEnAttente == null || !pane || pane.hidden) return;
-      const y = defilementEnAttente; defilementEnAttente = null;
-      requestAnimationFrame(() => window.scrollTo(0, y)); setTimeout(() => window.scrollTo(0, y), 400);
+      const o = defilementEnAttente; defilementEnAttente = null;
+      revenirA(liste, o);
     };
     const boutonsQuand = [...document.querySelectorAll('#rc-quand [data-quand]')], boutonsVue = [...document.querySelectorAll('#rc-vue [data-vue]')];
     let modeVue = 'grille', periode = 'tout';
@@ -1501,7 +1514,8 @@
         CTRL_RC.forEach((i) => { const e = document.getElementById(i); if (e && o.v[i] != null) e.value = o.v[i]; });
         CASES_RC.forEach((i) => { const e = document.getElementById(i); if (e && o.c[i] != null) e.checked = o.c[i]; });
         periode = o.per || 'tout'; boutonsQuand.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.quand === periode)));
-        limite = o.lim || 60; defilementEnAttente = o.y;
+        if (o.pre) marquerPreset(o.pre, o.preTxt);
+        limite = o.lim || 60; defilementEnAttente = o;
       }
       cacheRc = { cle, toutes, vendues };
       }
