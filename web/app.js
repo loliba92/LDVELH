@@ -132,7 +132,7 @@
     construireHero();
     brancherDes();
     brancherParcours();
-    brancherFiche();
+    brancherFermeture();
     if (window.Compte && window.Compte.pret()) window.Compte.accueillir();
     afficher();
     ouvrirInventaire();
@@ -226,7 +226,7 @@
     brancherOnglets();
     $('#reinit').addEventListener('click', () => { const { h, vue, tri, g, onglet } = S; S = { ...defaut(), h, vue, tri, g, onglet }; synchroniser(); changer(); });
     $('#bascule').addEventListener('click', () => basculerSelecteur());
-    brancherFiche();
+    brancherFermeture();
     window.addEventListener('hashchange', () => {
       const h = location.hash.slice(1);
       if (h && !h.includes('=')) return;      // simple ancre de section (#cote, #apropos…) : les filtres restent
@@ -238,7 +238,7 @@
     window.addEventListener('resize', () => { if (innerWidth === largeurVue) return; largeurVue = innerWidth; clearTimeout(attente); attente = setTimeout(afficher, 150); });
   }
 
-  function brancherFiche() {
+  function brancherFermeture() {
     $('#fiche').addEventListener('click', (e) => { if (e.target === $('#fiche')) $('#fiche').close(); });
     $('#fiche').addEventListener('close', () => { inviterApresFiches(); if (RETOUR_PAGE) { const v = RETOUR_PAGE; RETOUR_PAGE = ''; location.replace(v); return; } const id = RETOUR_FICHE; RETOUR_FICHE = ''; if (!id) return; setTimeout(() => { const el = document.querySelector(`[data-id="${id.replace(/"/g, '')}"]`); if (el) el.focus({ preventScroll: true }); }, 0); });
   }
