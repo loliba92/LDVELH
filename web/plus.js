@@ -10,6 +10,25 @@
   window.couleurSerie = (s) => COULEUR_SERIE[s] || '';
   // Verdict d'une annonce, le même partout : prix sans le port comparé à la cote ; 2 € ou moins : toujours une pépite
   window.prixNu = (livre, nu) => (nu == null || nu > livre ? livre : nu);
+  // Matrice prix / annonces : quatre zones séparées par les médianes de tous les livres (bit 1 : beaucoup d'annonces, bit 2 : cher)
+  window.ZONES_LIVRE = { 2: ['Zone 1', 'La rareté', 'Peu d\'annonces, cher'], 3: ['Zone 2', 'Cher et liquide', 'Beaucoup d\'annonces, cher'], 0: ['Zone 3', 'Un marché calme', 'Peu d\'annonces, bon marché'], 1: ['Zone 4', 'Le courant', 'Beaucoup d\'annonces, bon marché'] };
+  window.ORDRE_ZONES = [2, 3, 0, 1];          // ordre de lecture : zones 1 à 4
+  // livres : [{ isbn, cote }]. Rend la fonction (isbn, cote) → zone (0 à 3, null si non classé), ou null sans relevé d'annonces
+  window.classeurZones = (offre, livres) => {
+    if (!offre) return null;
+    const nb = (isbn) => { const o = offre[isbn]; return o ? (o.ebay || 0) + (o.lbc || 0) + (o.vin || 0) + (o.lib || 0) + (o.rev || 0) : 0; };
+    const suivis = livres.filter((x) => x.isbn && x.cote > 0);
+    if (!suivis.length) return null;
+    const mediane = (l) => { const t = [...l].sort((u, v) => u - v), m = t.length >> 1; return t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2; };
+    const medN = mediane(suivis.map((x) => nb(x.isbn))), medC = mediane(suivis.map((x) => x.cote));
+    return (isbn, cote) => (isbn && cote ? (nb(isbn) > medN ? 1 : 0) + (cote > medC ? 2 : 0) : null);
+  };
+  // Petite matrice : un point dans la case du livre
+  window.iconeZone = (q) => {
+    if (q == null) return '';
+    const [, nom, sens] = window.ZONES_LIVRE[q], texte = `${nom} : ${sens.toLowerCase()}`;
+    return `<span class="mz" role="img" aria-label="${texte}" title="${texte}">${window.ORDRE_ZONES.map((z, i) => `<i class="dz${i + 1}${z === q ? ' ici' : ''}"></i>`).join('')}</span>`;
+  };
   window.verdictPrix = (prix, cote) => {
     if (cote == null || !(prix > 0)) return null;
     const affaire = cote - prix >= 3;
