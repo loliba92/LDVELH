@@ -210,6 +210,23 @@ class TestImporter(unittest.TestCase):
             imp.importer(corps(ligne(prix="10")), JOUR, d, CONNUES)             # un relevé en retard la redonne « active » : elle reste vendue
             self.assertFalse((Path(d) / "annonces-leboncoin-2026-10-24.csv").exists())
 
+    def test_retiree_quitte_les_actives_sans_compter_comme_une_vente(self):
+        with tempfile.TemporaryDirectory() as d:
+            imp.importer(corps(ligne(prix="10")), JOUR, d, CONNUES)
+            self.assertEqual(imp.importer(corps(ligne(prix="10", statut="retire")), JOUR, d, CONNUES)["acceptees"], 1)
+            imp.importer(corps(ligne(prix="10")), JOUR, d, CONNUES)             # un relevé en retard ne la ramène pas
+            self.assertEqual(sorted(f.name for f in Path(d).iterdir()), ["retires-leboncoin-2026-10-24.csv"])
+
+    def test_l_heure_de_la_vente_est_celle_du_premier_signalement(self):
+        with tempfile.TemporaryDirectory() as d:
+            imp.importer(corps(ligne(prix="10", statut="vendu")), JOUR, d, CONNUES)
+            f = Path(d) / "vendus-leboncoin-2026-10-24.csv"
+            heure = lire(d, f.name)[0]["heure"]
+            self.assertRegex(heure, r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+            f.write_text(f.read_text(encoding="utf-8").replace(heure, "2026-10-24T08:00:00Z"), encoding="utf-8")
+            imp.importer(corps(ligne(prix="10", statut="vendu")), JOUR, d, CONNUES)
+            self.assertEqual(lire(d, f.name)[0]["heure"], "2026-10-24T08:00:00Z")
+
     def test_trop_de_lignes_et_texte_libre(self):
         with tempfile.TemporaryDirectory() as d:
             b = imp.importer(corps(*[ligne(lien=f"https://www.leboncoin.fr/ad/livres/{i}") for i in range(imp.MAX_LIGNES + 1)]), JOUR, d, CONNUES)

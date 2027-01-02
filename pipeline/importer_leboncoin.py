@@ -14,6 +14,7 @@ Sans cette colonne : 0 pour Leboncoin (retrait possible), protection acheteurs +
 Ce script contrôle chaque ligne, puis écrit, dans data/raw/occasion/ :
   - annonces-leboncoin-AAAA-MM-JJ.csv  : annonces actives avec titre et lien (même format que annonces-*.csv d'eBay) -> onglet Butin ;
   - vendus-leboncoin-AAAA-MM-JJ.csv    : annonces vendues, gardées pour contrôle (jamais dans le Butin) ;
+  - retires-leboncoin-AAAA-MM-JJ.csv   : annonces supprimées par leur vendeur (statut « retire ») : elles quittent le site, sans compter comme une vente ;
   - leboncoin-AAAA-MM-JJ.csv           : agrégat des actives (nb, min, médiane, max par livre, état et jour de publication) -> cote, comme eBay ;
   - leboncoin-vendus-AAAA-MM-JJ.csv    : agrégat des vendues -> cote, comme « vente probable » ;
   - incertaines-leboncoin-AAAA-MM-JJ.csv : annonces « à vérifier » (verif = 1), montrées dans la fiche, jamais dans la cote ni dans le Butin.
@@ -30,7 +31,7 @@ import os
 import re
 import statistics
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -42,7 +43,7 @@ from prix_neuf import prix_livre_vinted
 DOSSIER = editions.ROOT / "data" / "raw" / "occasion"
 LOTS = editions.ROOT / "data" / "manual" / "lots_annonces.json"
 ETATS = ("convenable", "bon", "tres_bon")
-STATUTS = ("actif", "vendu")
+STATUTS = ("actif", "vendu", "retire")
 CONFIRMATIONS = ("confirmé", "semi-confirmé")
 MAX_LIVRES_LOT = 40
 MAX_LIGNES = 300
@@ -86,9 +87,10 @@ def lien_conforme(source, lien, isbn):
 
 def nom_fichier(genre, source, jour):
     """annonces-/vendus-/incertaines-<source>-JOUR.csv (annonces) ; <source>-JOUR.csv et <source>-vendus-JOUR.csv (agrégats pour la cote)."""
-    return {"annonces": f"annonces-{source}-{jour}.csv", "vendus": f"vendus-{source}-{jour}.csv", "incertaines": f"incertaines-{source}-{jour}.csv",
+    return {"annonces": f"annonces-{source}-{jour}.csv", "vendus": f"vendus-{source}-{jour}.csv", "retires": f"retires-{source}-{jour}.csv", "incertaines": f"incertaines-{source}-{jour}.csv",
             "agregat": f"{source}-{jour}.csv", "agregat_vendus": f"{source}-vendus-{jour}.csv"}[genre]
 COLONNES_ANNONCES = ["isbn13", "etat", "prix", "titre", "lien", "age_jours", "trouvee_par", "fdp", "lot", "confirmation", "etat_suppose"]       # etat_suppose : 1 si l'état n'a pas été lu dans l'annonce (valeur par défaut du bot), 0 s'il a été lu ; fdp : frais ajoutés au prix (Vinted : protection acheteurs et port)
+COLONNES_VENDUS = COLONNES_ANNONCES + ["heure"]          # instant où le site reçoit la vente (UTC) : la pancarte « Vendu » dure 24 heures
 COLONNES_AGREGAT = ["isbn13", "date", "etat", "nb_annonces", "prix_min", "prix_median", "prix_max"]
 
 
@@ -417,15 +419,20 @@ def importer(corps, aujourdhui=None, dossier=None, connues=None):
     for (source, jour), nouvelles in sorted(par_jour.items()):
         actives = _lire(dossier / nom_fichier("annonces", source, jour))
         vendues = _lire(dossier / nom_fichier("vendus", source, jour))
+        retirees = _lire(dossier / nom_fichier("retires", source, jour))
         for r in nouvelles:                              # la ligne la plus récente d'une annonce l'emporte ; vendue, elle quitte les actives
             if r["statut"] == "vendu":
                 actives.pop(r["lien"], None)
-                vendues[r["lien"]] = r
-            elif r["lien"] not in vendues:
+                vendues[r["lien"]] = {**r, "heure": (vendues.get(r["lien"]) or {}).get("heure") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+            elif r["statut"] == "retire":
+                actives.pop(r["lien"], None)
+                retirees[r["lien"]] = r
+            elif r["lien"] not in vendues and r["lien"] not in retirees:
                 actives[r["lien"]] = r
         dossier.mkdir(parents=True, exist_ok=True)
         _ecrire(dossier / nom_fichier("annonces", source, jour), COLONNES_ANNONCES, list(actives.values()))
-        _ecrire(dossier / nom_fichier("vendus", source, jour), COLONNES_ANNONCES, list(vendues.values()))
+        _ecrire(dossier / nom_fichier("vendus", source, jour), COLONNES_VENDUS, list(vendues.values()))
+        _ecrire(dossier / nom_fichier("retires", source, jour), COLONNES_ANNONCES, list(retirees.values()))
         lots = charger_lots()
         tbe = prix_aberrants.charger_tbe()
         _ecrire(dossier / nom_fichier("agregat", source, jour), COLONNES_AGREGAT, _agreger(actives.values(), jour, lots, datees=True, tbe=tbe))
