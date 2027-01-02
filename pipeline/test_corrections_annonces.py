@@ -30,6 +30,12 @@ class TestCorrectionsAnnonces(unittest.TestCase):
         l = ca.corriger([{"lien": LIEN, "isbn13": "9782070000001"}], corr("confirmee", "9782070000001"))
         self.assertEqual(l[0]["isbn13"], "9782070000001")
 
+    def test_heure_de_vente_gardee_si_elle_est_valable(self):
+        vente = {**corr("vendue", "9782070000001")[LIEN], "heure": "2026-11-07T09:30:00Z"}
+        self.assertEqual(ca._propre(LIEN, vente)["heure"], "2026-11-07T09:30:00Z")
+        self.assertNotIn("heure", ca._propre(LIEN, {**vente, "heure": "hier"}))
+        self.assertNotIn("heure", ca._propre(LIEN, {**vente, "statut": "confirmee"}))
+
     def test_vendue_reste_affichee_avec_son_edition(self):
         l = ca.corriger([{"lien": LIEN, "isbn13": "9782070000001"}], corr("vendue", "9782070000001"))
         self.assertEqual(l, [{"lien": LIEN, "isbn13": "9782070000001"}])

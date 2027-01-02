@@ -226,6 +226,7 @@ RECUES_PANNEAU = '''<div class="rv-pane" id="pane-recues" role="tabpanel" hidden
           <label class="case"><input type="checkbox" id="rc-bon"><span>Pas cher et mieux</span></label>
           <label class="case"><input type="checkbox" id="rc-sans"><span>Sans réserve</span></label>
           <label class="case"><input type="checkbox" id="rc-verif"><span>À vérifier seulement</span></label>
+          <label class="case"><input type="checkbox" class="sans-vendus"><span>Masquer les vendus</span></label>
           <label class="case"><input type="checkbox" id="rc-aberr"><span>Masquer les prix aberrants (2 fois le très bon état ou plus) <b id="rc-aberr-nb"></b></span></label>
           <label class="case"><input type="checkbox" id="rc-enligne" checked><span>Revues au dernier relevé seulement</span></label>
           </div>
@@ -544,6 +545,7 @@ REVUE = '''<h1>Prix et corrections</h1>
         <div class="formulaire rc-cases">
           <label class="case"><input type="checkbox" id="pp-trouver"><span>Mes « à trouver » seulement</span></label>
           <label class="case"><input type="checkbox" id="pp-solides"><span>Sans point à vérifier</span></label>
+          <label class="case"><input type="checkbox" class="sans-vendus"><span>Masquer les vendus</span></label>
         </div>
       </details>
     </aside>

@@ -1,12 +1,12 @@
 """Corrections d'annonces faites par le propriétaire (Analyse, Annonces, fiche : « Corriger l'édition »).
 
 Une annonce est reconnue à son lien. Le fichier `data/manual/annonces_corrigees.json` a la forme
-  {"annonces": {"<lien>": {"statut": "confirmee" | "reaffectee" | "exclue" | "vendue", "isbn13": "<édition retenue>", "le": "AAAA-MM-JJ", "par": "nom", "note": "..."}}}
+  {"annonces": {"<lien>": {"statut": "confirmee" | "reaffectee" | "exclue" | "vendue", "isbn13": "<édition retenue>", "le": "AAAA-MM-JJ", "par": "nom", "note": "...", "heure": "AAAA-MM-JJTHH:MM:SSZ"}}}
 - confirmee : l'édition (isbn13) est bonne, l'annonce n'est plus « à vérifier ». Pour une annonce d'édition incertaine, c'est l'édition choisie : l'annonce
   devient certaine et entre dans les annonces et la cote ;
 - reaffectee : l'annonce va à une autre édition (isbn13) ; ses prix et sa place dans la cote suivent ;
 - exclue : l'annonce n'est pas ce livre (autre livre, lot, hors sujet) ; elle sort des annonces et de la cote ;
-- vendue : l'annonce reste affichée deux jours avec la pancarte « Vendu » ; son édition (isbn13) suit le même traitement que confirmee.
+- vendue : l'annonce reste affichée 24 heures avec la pancarte « Vendu » (`heure` : instant de la saisie, UTC) ; son édition (isbn13) suit le même traitement que confirmee.
 Une annonce de lot se corrige livre par livre : la clé est alors « <lien>|<ISBN d'origine du livre dans le lot> ». Une clé sans ISBN vaut pour l'annonce entière.
 La correction s'applique aux relevés à chaque reconstruction (annonces, cote eBay, agrégats Leboncoin et Vinted) : elle tient pour les relevés
 passés et futurs, et un nouveau relevé ne la défait pas. Elle se saisit par le lot « Corriger des cotes » (lignes « annonce ; lien ; édition ; note »).
@@ -43,6 +43,8 @@ def _propre(cle, v):
         net["isbn13"] = isbn
     par = re.sub(r"[\x00-\x1f|;\s]+", " ", str(v.get("par") or "")).strip()[:30]
     note = re.sub(r"[\x00-\x1f|;\s]+", " ", str(v.get("note") or "")).strip()[:120]
+    if statut == "vendue" and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", str(v.get("heure") or "")):
+        net["heure"] = v["heure"]
     if par:
         net["par"] = par
     if note:

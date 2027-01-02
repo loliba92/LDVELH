@@ -648,8 +648,8 @@
     const entiere = t[a.lien] || null;          // correction de l'annonce entière : pour un lot, une édition choisie ne vaut pas pour les autres livres
     return { c: entiere && nbLot(a) && (entiere.statut === 'reaffectee' || entiere.statut === 'confirmee') ? null : entiere, origine: '' };
   };
-  const JOURS_PANCARTE = 2;          // une annonce vendue reste affichée avec la pancarte « Vendu » le jour même et le lendemain
-  const jourVente = (k = 0) => new Date(Date.now() - k * 86400000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+  const DUREE_PANCARTE = 24 * 3600000;          // une annonce vendue reste affichée 24 heures avec la pancarte « Vendu »
+  const jourDe = (t) => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
   // Ventes signalées depuis cet appareil : gardées une heure, le temps que le site les enregistre
   const VENTES_ICI = 'cdh-vendues-ici';
   const ventesIci = () => { try { const v = JSON.parse(localStorage.getItem(VENTES_ICI) || '{}'); return Object.fromEntries(Object.entries(v).filter(([, t]) => Date.now() - t < 3600000)); } catch (e) { return {}; } };
@@ -658,16 +658,26 @@
     if (oui) v[k] = Date.now(); else delete v[k];
     try { localStorage.setItem(VENTES_ICI, JSON.stringify(v)); } catch (e) { /* sans stockage */ }
   };
-  // Vente d'une annonce : null, ou son jour (vide s'il n'est pas connu)
+  // Vente d'une annonce : null, ou son instant, à défaut son jour (vide s'il n'est pas connu)
   const vente = (a, t, ici = ventesIci()) => {
-    if (ici[`${a.lien}|${a.ed.isbn}`]) return jourVente();
+    const t0 = ici[`${a.lien}|${a.ed.isbn}`];
+    if (t0) return new Date(t0).toISOString();
     const c = corrCarte(a, t).c;
-    if (c && c.statut === 'vendue') return c.le || '';
+    if (c && c.statut === 'vendue') return c.heure || c.le || '';
     return (ANN && ANN.vendues && ANN.vendues[a.lien]) || (BUT && BUT.vendues && BUT.vendues[a.lien]) || null;
   };
   const estVendue = (a, t, ici) => vente(a, t, ici) !== null;
-  const avecPancarte = (jour) => !!jour && jour >= jourVente(JOURS_PANCARTE - 1);
-  const venduLe = (jour) => `Vendu le ${new Date(jour + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}`;
+  const avecPancarte = (v) => !!v && (v.length > 10 ? Date.now() - Date.parse(v) < DUREE_PANCARTE : v >= jourDe(Date.now()));          // heure inconnue : le jour même
+  const venduLe = (v) => `Vendu le ${new Date(v.length > 10 ? v : v + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' })}`;
+  // « Masquer les vendus » : un seul choix pour le Butin et les Annonces, gardé sur l'appareil
+  const casesVendus = [...document.querySelectorAll('.sans-vendus')];
+  let sansVendus = false;
+  try { sansVendus = localStorage.getItem('cdh-sans-vendus') === '1'; } catch (e) { /* sans stockage : vendus affichés */ }
+  casesVendus.forEach((c) => { c.checked = sansVendus; c.addEventListener('change', () => {
+    sansVendus = c.checked; casesVendus.forEach((x) => { x.checked = sansVendus; });
+    try { localStorage.setItem('cdh-sans-vendus', sansVendus ? '1' : '0'); } catch (e) { /* tant pis */ }
+    dessinerPepites(); dessinerRecues();
+  }); });
   let NB_CORR = 0;
   // Panneau « Corriger l'édition » d'une annonce : les jaquettes des éditions du livre à comparer avec la photo de l'annonce, puis un choix
   // En mode lite (liste Annonces), le panneau reste replié : le bouton « Corriger » de la ligne l'ouvre
@@ -1083,7 +1093,7 @@
       const brutes = pepites(), groupes = new Map(); brutes.forEach((p) => { const k = p.ed.isbn + '|' + p.cle; if (!groupes.has(k)) groupes.set(k, []); groupes.get(k).push(p.prix); });
       const sw = souhaits(), avecTrouver = (l) => l.map((p) => Object.assign(p, { trouver: !!sw[p.ed.id] })).filter((p) => !trouver.checked || p.trouver), toutes = avecTrouver(brutes);
       // Solides d'abord, puis à vérifier, chacun trié par économie ; une annonce vendue garde sa place
-      const rang = (p) => (p.raisons.length ? 1 : 0), affichees = toutes.concat(avecTrouver(pepites(true))).filter((p) => !solides.checked || !p.raisons.length);
+      const rang = (p) => (p.raisons.length ? 1 : 0), affichees = toutes.concat(sansVendus ? [] : avecTrouver(pepites(true))).filter((p) => !solides.checked || !p.raisons.length);
       const vues = ordonner(affichees.sort((x, y) => rang(x) - rang(y) || (y.pub - y.prix) - (x.pub - x.prix)), tri.value);
       etat.textContent = `${toutes.length} bonne${toutes.length > 1 ? 's' : ''} affaire${toutes.length > 1 ? 's' : ''} · mis à jour le ${jour(BUT.date)}`;
       try { localStorage.setItem('cdh-butin-vu', String(Date.now())); } catch (e) { /* tant pis */ }          // les nouveautés comptées sur l'accueil repartent de zéro
@@ -1418,7 +1428,7 @@
     // La liste complète des annonces n'est reconstruite que si les données changent ; un filtre ne fait que trier et filtrer cette liste
     const reperes = new WeakMap(); let nbReperes = 0, cacheRc = null, dernieresVues = null;
     const reperer = (o) => { if (!o) return 0; if (!reperes.has(o)) reperes.set(o, ++nbReperes); return reperes.get(o); };
-    const cleRc = () => { let sw = ''; try { sw = localStorage.getItem('cote-souhaits-v1') || ''; } catch (e) { /* sans stockage */ } return [reperer(ANN), reperer(BUT), reperer(EDITIONS), Object.keys(INFO_ED).length, sw, Object.keys(ventesIci()).join(), jourVente()].join('|'); };
+    const cleRc = () => { let sw = ''; try { sw = localStorage.getItem('cote-souhaits-v1') || ''; } catch (e) { /* sans stockage */ } return [reperer(ANN), reperer(BUT), reperer(EDITIONS), Object.keys(INFO_ED).length, sw, Object.keys(ventesIci()).join(), jourDe(Date.now())].join('|'); };
     const libelleSuite = (n, total) => `Afficher plus (${n.toLocaleString('fr-FR')} sur ${total.toLocaleString('fr-FR')})`;
     // « Afficher plus » ajoute les cartes suivantes sans redessiner celles déjà à l'écran
     const ajouterPage = () => {
@@ -1533,7 +1543,7 @@
       // ou à une lettre près pour les mots de 4 lettres et plus (« sorcir » trouve « sorcier »)
       const mots = norm(rechercheRc ? rechercheRc.value : '').split(/\s+/).filter(Boolean);
       const proche = (mot, a) => a.rech.includes(mot) || (mot.length >= 4 && (a.rechMots || (a.rechMots = a.rech.split(/[^a-z0-9]+/))).some((x) => Math.abs(x.length - mot.length) <= 1 && distance(mot, x) <= 1));
-      const vues = toutes.concat(cacheRc.vendues).filter((a) => !/^Lot de /.test(a.titre) && (!mots.length || mots.every((m) => proche(m, a))) && (source.value === 'tout' || a.fam === source.value) && (verdict.value === 'tout' || a.v === verdict.value || (verdict.value === 'pepite' && a.v === 'super')) && (!trouverRc.checked || a.trouver) && (!sansRc || !sansRc.checked || !a.points.length) && (!verifRc || !verifRc.checked || a.points.length > 0) && dansPeriode(a) && !(enligne.checked && a.partie) && !(aberrRc && aberrRc.checked && a.aberrant)
+      const vues = toutes.concat(sansVendus ? [] : cacheRc.vendues.filter((a) => avecPancarte(a.vendu))).filter((a) => !/^Lot de /.test(a.titre) && (!mots.length || mots.every((m) => proche(m, a))) && (source.value === 'tout' || a.fam === source.value) && (verdict.value === 'tout' || a.v === verdict.value || (verdict.value === 'pepite' && a.v === 'super')) && (!trouverRc.checked || a.trouver) && (!sansRc || !sansRc.checked || !a.points.length) && (!verifRc || !verifRc.checked || a.points.length > 0) && dansPeriode(a) && !(enligne.checked && a.partie) && !(aberrRc && aberrRc.checked && a.aberrant)
         && (!pepRc || !pepRc.checked || ((a.v === 'pepite' || a.v === 'super') && !(a.fam === 'librairie' && a.cle === 'convenable') && (!a.partie || plusVueRecente(a.vue, ANN.date_ebay)))) && (!bonRc || !bonRc.checked || ['dessous', 'pepite', 'super'].includes(a.v))
         && (!serieRc || !serieRc.value || a.ed.serie === serieRc.value) && (!editionRc || !editionRc.value || a.ed.version === editionRc.value)
         && (!editeurRc || !editeurRc.value || (INFO_ED[a.ed.id] || {}).editeur === editeurRc.value) && (!etatfRc || !etatfRc.value || a.cle === etatfRc.value)

@@ -23,6 +23,7 @@ import os
 import re
 import sys
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -105,6 +106,7 @@ def appliquer(texte, chemin=validations.CHEMIN, base=None, auteur="", chemin_ann
                     bilan.append(("refuse", e["lien"], "annonce : édition absente de la base"))
                     continue
             nouvelle = {"statut": e["statut"], "le": jour, **({"par": par} if par else {}), **({"note": e["note"]} if e["note"] else {}),
+                        **({"heure": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")} if e["statut"] == "vendue" else {}),
                         **({"isbn13": isbn_cible} if e["statut"] != "exclue" else {})}
             if not corrections_annonces._propre(e["lien"], nouvelle):
                 bilan.append(("refuse", e["lien"], "annonce : lien, statut ou édition incorrect"))
