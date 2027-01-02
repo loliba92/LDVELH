@@ -279,6 +279,20 @@ class TestVendues(unittest.TestCase):
             self.assertEqual(liens_vendus_le(Path(d), "leboncoin"), {"u1": "2026-11-05"})
             self.assertEqual(liens_vendus_le(Path(d), "vinted"), {"v1": "2026-11-09"})
 
+    def test_l_heure_de_vente_est_gardee_et_une_annonce_retiree_n_est_plus_en_ligne(self):
+        import tempfile
+        from pathlib import Path
+        from export_site import annonces_marche, liens_retires
+        with tempfile.TemporaryDirectory() as d:
+            jour = date.today().isoformat()
+            entete = "isbn13,etat,prix,titre,lien,age_jours,trouvee_par,fdp"
+            Path(d, f"annonces-vinted-{jour}.csv").write_text(entete + "\n" + "".join(f"111,bon,{p},t,{u},0,vinted,0\n" for p, u in ((5, "u1"), (6, "u2"), (7, "u3"))), encoding="utf-8")
+            Path(d, f"vendus-vinted-{jour}.csv").write_text(entete + f",heure\n111,bon,5,t,u1,0,vinted,0,{jour}T09:30:00Z\n", encoding="utf-8")
+            Path(d, f"retires-vinted-{jour}.csv").write_text(entete + "\n111,bon,6,t,u2,0,vinted,0\n", encoding="utf-8")
+            self.assertEqual(liens_vendus_le(Path(d), "vinted"), {"u1": f"{jour}T09:30:00Z"})
+            self.assertEqual(liens_retires(Path(d), "vinted"), {"u2"})
+            self.assertEqual(annonces_marche(Path(d)), {"111": {"bon": [7.0]}})
+
     def test_une_annonce_vendue_nest_plus_comptee_en_ligne(self):
         ann = {"111": {"bon": [[9, "d", "u4", "leboncoin", "2026-10-27", None], [8, "e", "u5", "leboncoin", "2026-10-27", None]]}}
         self.assertEqual(calculer_offre(ann, {}, None, "2026-10-27", {"u4": "2026-11-12"})["111"]["lbc"], 1)

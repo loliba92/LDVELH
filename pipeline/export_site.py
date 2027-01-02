@@ -99,13 +99,22 @@ JOURS_VENDUES = 7          # une annonce signalée vendue par le bot reste affic
 
 
 def liens_vendus_le(dossier, source):
-    """{lien: jour} : premier relevé qui signale l'annonce vendue (jour lu dans le nom du fichier vendus-<source>-AAAA-MM-JJ.csv)."""
+    """{lien: instant} : premier relevé qui signale l'annonce vendue (colonne « heure », UTC ; à défaut le jour du fichier vendus-<source>-AAAA-MM-JJ.csv)."""
     jours = {}
     for f in sorted(dossier.glob(f"vendus-{source}-20*.csv")):
         with open(f, newline="", encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
-                jours.setdefault(r["lien"], f.stem[-10:])
+                jours.setdefault(r["lien"], r.get("heure") or f.stem[-10:])
     return jours
+
+
+def liens_retires(dossier, source):
+    """Liens des annonces supprimées par leur vendeur (fichiers retires-<source>-AAAA-MM-JJ.csv) : plus en ligne, sans vente."""
+    liens = set()
+    for f in dossier.glob(f"retires-{source}-20*.csv"):
+        with open(f, newline="", encoding="utf-8") as fh:
+            liens.update(r["lien"] for r in csv.DictReader(fh))
+    return liens
 
 
 def annonces_marche(dossier):
@@ -121,11 +130,8 @@ def annonces_marche(dossier):
     if fichiers_ebay:
         dernier = fichiers_ebay[-1].stem[-10:]
         ajouter({isbn: {e: [l for l in lignes if l[4] >= dernier] for e, lignes in par_etat.items()} for isbn, par_etat in annonces_cumulees(fichiers_ebay).items()})
-    for source, jours, fichier_vendus in (("leboncoin", JOURS_LEBONCOIN, "vendus-leboncoin-20*.csv"), ("vinted", JOURS_VINTED, "vendus-vinted-20*.csv")):
-        vendus = set()
-        for f in dossier.glob(fichier_vendus):
-            with open(f, newline="", encoding="utf-8") as fh:
-                vendus.update(r["lien"] for r in csv.DictReader(fh))
+    for source, jours in (("leboncoin", JOURS_LEBONCOIN), ("vinted", JOURS_VINTED)):
+        vendus = set(liens_vendus_le(dossier, source)) | liens_retires(dossier, source)
         ajouter({isbn: {e: [l for l in lignes if l[2] not in vendus] for e, lignes in par_etat.items()}
                  for isbn, par_etat in annonces_cumulees(sorted(dossier.glob(f"annonces-{source}-20*.csv")), jours=jours).items()})
     return sortie
@@ -788,7 +794,7 @@ def main():
     lots = importer_leboncoin.charger_lots()
     limite_vendues = (datetime.now(timezone.utc).date() - timedelta(days=JOURS_VENDUES)).isoformat()
     vendus_lbc = liens_vendus_le(dossier_occasion, "leboncoin")          # annonces Leboncoin signalées vendues par le bot : plus en ligne, barrées pendant JOURS_VENDUES jours
-    liens_vendus = set(vendus_lbc)
+    liens_vendus = set(vendus_lbc) | liens_retires(dossier_occasion, "leboncoin")
     vendues_recentes = {l: j for l, j in vendus_lbc.items() if j >= limite_vendues}
     for isbn, par_etat in annonces_cumulees(fichiers_lbc, jours=JOURS_LEBONCOIN, publiees=publiees).items():
         for etat, liste in par_etat.items():
@@ -799,7 +805,7 @@ def main():
     # comparé à la cote nue ; le prix nu reste celui de l'annonce dans le fichier d'import.
     fichiers_vinted = sorted(dossier_occasion.glob("annonces-vinted-20*.csv"))
     vendus_vinted = liens_vendus_le(dossier_occasion, "vinted")
-    liens_vendus_vinted = set(vendus_vinted)
+    liens_vendus_vinted = set(vendus_vinted) | liens_retires(dossier_occasion, "vinted")
     vendues_recentes.update({l: j for l, j in vendus_vinted.items() if j >= limite_vendues})
     for isbn, par_etat in annonces_cumulees(fichiers_vinted, jours=JOURS_VINTED, publiees=publiees).items():
         for etat, liste in par_etat.items():
