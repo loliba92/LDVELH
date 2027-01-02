@@ -1,39 +1,39 @@
 {
- "date": "2027-01-01",
- "precedent": "2026-12-31",
+ "date": "2027-01-02",
+ "precedent": "2027-01-01",
  "nb_comparees": 1557,
- "nb_modifiees": 1147,
+ "nb_modifiees": 1133,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 0,
  "hausses": [
   {
-   "id": "9782070336227",
-   "isbn13": "9782070336227",
-   "titre": "Meurtre au Club Diogène",
-   "serie": "Sherlock Holmes",
-   "numero": "622",
+   "id": "9782070335749",
+   "isbn13": "9782070335749",
+   "titre": "La Forêt du Dragon",
+   "serie": "Le Maître du Destin",
+   "numero": "574",
    "version": "V1",
    "etat": "tres_bon",
-   "avant": 19.5,
-   "apres": 23.36,
-   "pct": 0.198,
+   "avant": 27.66,
+   "apres": 32.41,
+   "pct": 0.172,
    "nature": "annonces",
-   "nb": 25,
+   "nb": 7,
    "recalibre": false
   },
   {
-   "id": "9782070512669",
-   "isbn13": "9782070512669",
-   "titre": "La Métropole de la Peur",
-   "serie": "Loup Solitaire",
-   "numero": "472",
-   "version": "V2",
+   "id": "9782070573226",
+   "isbn13": "9782070573226",
+   "titre": "L'Œil d'émeraude",
+   "serie": "Défis Fantastiques",
+   "numero": "000",
+   "version": "V3",
    "etat": "bon",
-   "avant": 8.74,
-   "apres": 9.9,
-   "pct": 0.133,
+   "avant": 4.18,
+   "apres": 4.71,
+   "pct": 0.127,
    "nature": "annonces",
-   "nb": 8,
+   "nb": 13,
    "recalibre": false
   }
  ],
@@ -42,8 +42,8 @@
  "modele": {
   "actif": false,
   "n_paires": 346,
-  "gain": 0.021,
+  "gain": 0.018,
   "raison": "le modèle ne bat pas assez les archives (gain 2%, 15% exigés)",
-  "rapport_global": 1.015
+  "rapport_global": 1.017
  }
 }
