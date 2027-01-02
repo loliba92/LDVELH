@@ -2,10 +2,25 @@
  "date": "2027-01-02",
  "precedent": "2027-01-01",
  "nb_comparees": 1557,
- "nb_modifiees": 1139,
+ "nb_modifiees": 1141,
  "mediane_variation": 0.0,
  "nouvelles_cotes": 3,
  "hausses": [
+  {
+   "id": "9782070660667",
+   "isbn13": "9782070660667",
+   "titre": "Le Pirate de l'au-delà",
+   "serie": "Défis Fantastiques",
+   "numero": "000",
+   "version": "V4",
+   "etat": "bon",
+   "avant": 7.0,
+   "apres": 8.43,
+   "pct": 0.204,
+   "nature": "ventes",
+   "nb": 5,
+   "recalibre": false
+  },
   {
    "id": "9782070335749",
    "isbn13": "9782070335749",
@@ -38,7 +53,7 @@
   }
  ],
  "baisses": [],
- "nb_grands_mouvements": 2,
+ "nb_grands_mouvements": 3,
  "modele": {
   "actif": false,
   "n_paires": 346,
